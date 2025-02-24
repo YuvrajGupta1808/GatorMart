@@ -6,5 +6,21 @@ app = Flask(__name__, static_folder="../frontend/static", template_folder="../fr
 def home():
     return render_template('index.html')
 
+@app.route('/yuvraj')
+def yuvraj():
+    return render_template('yuvraj.html')
+
+@app.route('/daejun')
+def daejun():
+    return render_template('daejun.html')
+
+@app.route('/kenderick')
+def kenderick():
+    return render_template('kenderick.html')
+
+@app.route('/ivan')
+def ivan():
+    return render_template('ivan.html')
+
 if __name__ == "__main__":
 	app.run()

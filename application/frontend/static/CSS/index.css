@@ -1,0 +1,81 @@
+/* 🎨 General Styles */
+body {
+    font-family: 'Nunito', sans-serif;
+    background: #f4f4f4;
+    color: #333;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+.title h3 {
+    font-size: 4.0rem;
+    font-weight: 600;
+    color: #000000;
+    margin-bottom: 15px;
+}
+
+.title h2 {
+    font-size: 3.0rem;
+    font-weight: 500;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+/* 🎯 Title Styling */
+.title {
+    margin-top: 20px;
+}
+
+/* 📌 Team Section - Perfect Center Alignment */
+.team-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Centers vertically */
+    gap: 50px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto; /* Centers horizontally */
+    text-align: center;
+}
+
+/* ➤ Row 1: Three Members */
+.team-row {
+    display: flex;
+    justify-content: center;
+    gap: 200px; /* Adjust spacing between members */
+    width: 100%;
+}
+
+/* ➤ Row 2: Two Members (Perfect Center Alignment) */
+.team-row.two-members {
+    justify-content: center;
+    gap: 300px; /* More spacing to align it below properly */
+    margin-top: -10px;
+}
+
+/* 👤 Member Profiles */
+.member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #000;
+    font-size: 2.5rem;
+    transition: transform 0.3s ease-in-out;
+}
+
+/* 🖼 Fixed Size Profile Images */
+.member img {
+    width: 350px; /* Fixed width */
+    height: 350px; /* Fixed height */
+    border-radius: 50%;
+    object-fit: cover; /* Ensures no stretching */
+    border: 4px solid transparent; /* Optional border */
+}
+
+/* 🔥 Hover Effect */
+.member:hover {
+    transform: scale(1.05);
+}
