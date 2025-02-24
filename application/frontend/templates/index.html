@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/styles.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com"> 
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> 
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital@1&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+   <div class="top-container">
+       <img class="top-cloud" src="{{ url_for('static', filename='IMAGES/cloud.png') }}" alt="cloud-img">
+       <h1>I'm Dae'juan.</h1>
+       <p class="programmer">a 
+           <span class="pro">pro</span>grammer
+        </p>
+       <img class="bottom-cloud" src="{{ url_for('static', filename='IMAGES/cloud.png') }}" alt="cloud-img">
+       <img src="{{ url_for('static', filename='IMAGES/mountain.png') }}" alt="mountain-img">
+   </div>
+
+   <div class="middle-container">
+    <div class="img-border">
+        <img class="profile-image" src="{{ url_for('static', filename='IMAGES/me.jpeg') }}" alt="Protait-img">
+      </div>
+    <div class="profile">`
+      <h2>Hello.</h2>
+      <p>Lorem ipsum dolor sit amet, vitae volutpat, dui conubia, dolor urna. Non auctor, montes nulla distinctio.</p>
+    </div>
+    <hr>
+    <div class="skills">
+      <h2>Who I Am.</h2>
+      <div class="skill-row">
+        <h3>Lorem & Ipsum</h3>
+        <p>Lorem ipsum dolor sit amet, quis in duis, iaculis id felis. Consectetuer vestibulum, nunc urna lectus, erat ligula. Hendrerit nam, lectus ante, ut lorem eros.</p>
+      </div>
+      <div class="skill-row">
+        <img class="computer-skill" src="https://media2.giphy.com/media/QssGEmpkyEOhBCb7e1/200w.webp?cid=ecf05e47vdymb42hob1yhk2y7n0r4u3kcslbvrwyxdx9fakm&rid=200w.webp&ct=s" alt="computer-img">
+        <h3>Comp Skills </h3>
+        <p> Java || Python || JavaScript || HTML || CSS || SQL || C# || C++ || C </p>
+      </div>
+    </div>
+    <hr>
+    <div class="contact-me">
+      <h2>Get In Touch</h2>
+      <h3>Lorem ipsum dolor sit amet, non elit.</h3>
+      <p>Lorem ipsum dolor sit amet, in quis, aenean amet. Phasellus sodales, tellus donec dui, ornare erat.</p>
+      <a href="mailto:daejuan.graham@yahoo.com"><img src="{{ url_for('static', filename='IMAGES/Email.png') }}" alt="email" class="email-link" ></img></a>
+    </div>
+  </div>
+  
+  
+  <div class="bottom-container">
+    <a href="https://www.linkedin.com/in/dae-juan-graham-62a584225"><img src="{{ url_for('static', filename='IMAGES/Linkedln.png') }}" alt="linkedin" class="LinkedIn-link"></img></a>
+    <a href="https://github.com/dgdagreat"><img src="{{ url_for('static', filename='IMAGES/github.jpeg') }}" al class="github-link" ></img></a>
+    <p>© Dae'Juan Graham.</p>
+  </div>
+</body>
+</html>
