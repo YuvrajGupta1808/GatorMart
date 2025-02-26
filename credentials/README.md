@@ -1,11 +1,11 @@
 # Credentials Folder
 
 ## 🔐 **Server Credentials**
-1. Server URL / IP:** `http://50.18.34.65`
+1. Server URL / IP:** `http://54.67.102.12`
 2. SSH Username:** `ubuntu`
 3. SSH Port:** `5000`
 4. SSH Key:** Stored separately in `finalproject.pem`
-5. ssh -i finalproject.pem ubuntu@50.18.34.65
+5. ssh -i finalproject.pem ubuntu@54.67.102.12
 
 ## The purpose of this folder is to store all credentials needed to log into your server and databases. This is important for many reasons. But the two most important reasons is
     1. Grading , servers and databases will be logged into to check code and functionality of application. Not changes will be unless directed and coordinated with the team.
