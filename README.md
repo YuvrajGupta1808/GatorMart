@@ -19,6 +19,6 @@
 | Daejun Graham       | dgraham@sfsu.edu | dgdagreat       |
 | Felix-James Okugbe  | fokugbe@sfsu.edu |                 |
 | Ivan Wu             | iwul@sfsu.edu    | iouyp           |
-| Kendrick Zhang      | kzhang@sfsu.edu  | zhangkenderick  |
+| Kenderick Zhang     | kzhang@sfsu.edu  | zhangkenderick  |
 
 ## NO code needs to be stored in the root of your repository. You may rename the application folder if you like to your team's application name. But all source code related to your team's application should be stored inside the application folder.
