@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/about.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com"> 
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> 
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="container">
+    <!-- Left Section -->
+    <div class="left-section">
+        <img src="{{ url_for('static', filename='IMAGES/felix.jpg') }}" alt="Profile Image" class="profile-image">
+    </div>
+
+    <!-- Right Section -->
+    <div class="right-section">
+      <a href="{{ url_for('home') }}" class="back-button">← Back</a>
+      <h1>Felix-James Okugbe</h1>
+        <h2>Frontend Lead</h2>
+        <!-- 
+        <a href="#" class="btn">Visit My Website</a>-->
+        <p><br>Hi!  I'm Felix. I am a third year cs student at SFSU. I have a passion for machine learning and numerology, limited proficiency with SWE systems but a quick learner, experienced with frontend frameworks (Angular, Bootstrap). I play saxophone at jazz bars for fun.!</p>
+        <br>
+        <!-- Social Icons -->
+        <div class="social-icons">
+            <a href="https://linkedin.com/in/felix-james-okugbe-3a3b09239"><img src="{{ url_for('static', filename='IMAGES/LinkedIn.png') }}" alt="LinkedIn"></a>
+            <a href="https://github.com/Yehurek"><img src="{{ url_for('static', filename='IMAGES/github.jpeg') }}" alt="Github"></a>
+            <a href="mailto:fokugbe@sfsu.edu"><img src="{{ url_for('static', filename='IMAGES/email.png') }}" alt="Email"></a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
