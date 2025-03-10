@@ -5,11 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Team Members</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='CSS/index.css') }}">
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body>
     <div class="title">
         <h3>Software Engineering Class SFSU    Spring 2025</h3>
         <h2>Section 3 | Team 05</h2>
+        {% if session.get('user') %}
+        <div class="flex items-center justify-center">
+          <span class="text-gray-800 px-3 py-2 text-sm font-medium">Welcome, {{ session['user'] }}</span>
+          <a href="{{ url_for('logout') }}" class="ml-4 text-gray-800 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Logout</a>
+        </div>
+      {% else %}
+        <div class="flex items-center justify-center">
+          <a href="{{ url_for('login') }}" class="text-gray-800 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Login</a>
+          <a href="{{ url_for('signup') }}" class="ml-4 text-gray-800 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Signup</a>
+        </div>
+      {% endif %}
     </div>
     <br><br><br><br>
         <div class="team-container">
