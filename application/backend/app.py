@@ -101,10 +101,6 @@ def yuvraj():
 def daejun():
     return render_template('daejun.html')
 
-@app.route('/felix')
-def felix():
-    return render_template('felix.html')
-
 @app.route('/kenderick')
 def kenderick():
     return render_template('kenderick.html')
