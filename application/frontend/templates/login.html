@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Gator Mart</title>
+  <!-- Google Fonts: Roboto for headings, Lato for body text -->
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700|Lato:400,700&display=swap" rel="stylesheet">
+  <!-- Link to CSS in your static folder -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='CSS/account.css') }}" />
+</head>
+<body>
+
+      <!-- Header -->
+  <header>
+    <div class="header-container">
+      <!-- Left: Logo -->
+      <div class="logo">
+        <a href="{{ url_for('home') }}">
+          <img src="{{ url_for('static', filename='IMAGES/logo.png') }}" alt="Your Logo">
+          <h2>&nbsp;&nbsp;Gator Mart</h2>
+        </a>
+      </div>
+
+      <!-- Center: Search Bar -->
+      <div class="search-bar">
+        <div class="search-category">
+          <select name="category">
+            <option value="all" selected>All</option>
+            <option value="clothing">Clothing</option>
+            <option value="electronics">Electronics</option>
+            <option value="books">Books</option>
+            <option value="furniture">Furniture</option>
+            <option value="accessories">Accessories</option>
+            <option value="stationery">Stationery</option>
+            <option value="home-appliances">Home Appliances</option>
+            <option value="others">Others</option>
+          </select>
+        </div>
+        <input type="text" placeholder="Search..." />
+        <button type="button" class="search-btn">
+          <img src="{{ url_for('static', filename='IMAGES/search-icon.png') }}" alt="Search">
+        </button>
+      </div>
+
+      <!-- Right: Nav Links -->
+      <div class="nav-links">
+        <!-- Home and Register -->
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('register') }}">Register</a></li>
+        <!-- About / Sell Dropdown -->
+                <div class="dropdown">
+                    <button class="dropbtn"><img src="{{ url_for('static', filename='IMAGES/dropdown.png') }}" alt="Product Image"></button>
+                    <div class="dropdown-content">
+                      <a href="{{ url_for('index') }}">About</a>
+                      <a href="{{ url_for('index') }}">Sell</a>
+                    </div>
+                  </div>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- Main Content: Login Form -->
+  <main>
+    <section class="form-section">
+      <h1>Login</h1>
+      <form action="{{ url_for('login') }}" method="post">
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" placeholder="you@sfsu.edu" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password:</label>
+          <input type="password" id="password" name="password" placeholder="Enter password" required>
+        </div>
+        <button type="submit" class="btn">Login</button>
+      </form>
+      <p class="form-footer">
+        Don't have an account? <a href="{{ url_for('register') }}">Register here</a>.
+      </p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-logo">Gator Mart</div>
+      <div class="footer-links">
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
