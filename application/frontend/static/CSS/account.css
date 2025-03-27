@@ -1,0 +1,297 @@
+/* ============================= */
+/* Full-Page & Body Settings     */
+/* ============================= */
+/* Make the html/body take full height for sticky footer */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #f2f2f2;
+    color: #333;
+    font-family: 'Lato', sans-serif; /* Body text */
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* We still use Roboto for headings */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Roboto', sans-serif;
+  }
+  
+  /* ============================= */
+  /* Header / Navigation           */
+  /* ============================= */
+  header {
+    background-color: #fff;
+    border-bottom: 1px solid #ddd;
+    padding: 0.75rem 1rem;
+  }
+  
+  /* The header doesn't need flex: 0 specifically, but it's automatically sized */
+  .header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  /* Logo Container */
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem; /* spacing between image and text */
+  }
+  
+  /* Remove underline and use inherited color for the entire link */
+  .logo a {
+    text-decoration: none;
+    color: inherit; 
+    display: flex; /* ensures the image + text align horizontally */
+    align-items: center;
+  }
+  
+  /* Logo Image */
+  .logo img {
+    height: 40px;
+    object-fit: contain;
+  }
+  
+  /* Logo Text */
+  .logo h2 {
+    font-size: 1.2rem;
+    font-family: 'Roboto', sans-serif; /* heading font */
+    color: #333;
+    margin: 0;
+    line-height: 1.2;
+  }
+  
+  /* Search Bar (Compact Amazon-like style) */
+  .search-bar {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #fff;
+    overflow: hidden;
+    margin: 0 1rem; /* space between logo and nav-links */
+    flex-grow: 1;
+    max-width: 600px;
+  }
+  
+  .search-category select {
+    border: none;
+    background-color: #eee;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.85rem;
+    outline: none;
+    cursor: pointer;
+  }
+  
+  .search-bar input {
+    border: none;
+    flex-grow: 1;
+    padding: 0.4rem;
+    font-size: 0.85rem;
+    outline: none;
+  }
+  
+  .search-btn {
+    background-color: #febd69; /* Amazon-like orange */
+    border: none;
+    padding: 0.4rem 0.6rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .search-btn img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+  }
+  
+  /* Right-side Nav Links + Dropdown */
+  .nav-links {
+    /* Remove bullet points */
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0; /* remove default ul margin if used */
+    padding: 0; /* remove default ul padding if used */
+  }
+  
+  .nav-links a {
+    text-decoration: none; /* remove underline */
+    color: #333;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
+  }
+  
+  .nav-links a:hover {
+    color: #000;
+  }
+  
+  /* Dropdown Container */
+  .dropdown {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .dropbtn {
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 0.4rem 0.6rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .dropbtn img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+  
+  /* Dropdown Menu */
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 2.2rem;
+    right: 0;
+    min-width: 80px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    z-index: 10;
+  }
+  
+  .dropdown-content a {
+    display: block;
+    padding: 0.4rem 0.8rem;
+    color: #333;
+    text-decoration: none;
+    font-size: 0.85rem;
+  }
+  
+  .dropdown-content a:hover {
+    background-color: #eee;
+  }
+  
+  /* Show dropdown on hover */
+  .dropdown:hover .dropdown-content {
+    display: block;
+  }
+  
+  /* ============================= */
+  /* Main Content                  */
+  /* ============================= */
+  /* Use flex: 1 so it expands to fill remaining space,
+     ensuring the footer stays at the bottom. */
+     main {
+        flex: 1;
+        display: flex;
+        align-items: center;      /* vertical centering */
+        justify-content: center;  /* horizontal centering */
+        padding: 1rem;
+      }
+  
+  /* ========== Form Section (Centered) ========== */
+  .form-section {
+    width: 90%;
+    max-width: 400px;
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 6px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .form-section h1 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  
+  .form-group {
+    margin-bottom: 1.2rem;
+  }
+  
+  .form-group label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: bold;
+  }
+  
+  .form-group input {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  
+  .btn {
+    width: 100%;
+    padding: 0.8rem;
+    background-color: #333;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: background-color 0.3s ease;
+  }
+  
+  .btn:hover {
+    background-color: #555;
+  }
+  
+  .form-footer {
+    text-align: center;
+    margin-top: 1.2rem;
+    font-size: 0.9rem;
+  }
+  
+  .form-footer a {
+    color: #333;
+    text-decoration: none;
+  }
+  
+  .form-footer a:hover {
+    text-decoration: underline;
+  }
+  
+  /* ============================= */
+  /* Footer (Sticky at bottom)     */
+  /* ============================= */
+  footer {
+    background-color: #fff;
+    border-top: 1px solid #ddd;
+    padding: 1rem;
+    margin-top: 2rem;
+  }
+  
+  .footer-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .footer-logo {
+    font-family: 'Roboto', sans-serif;
+    font-weight: bold;
+    font-size: 1.2rem;
+  }
+  
+  .footer-links a {
+    color: #333;
+    text-decoration: none;
+    margin-left: 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .footer-links a:hover {
+    text-decoration: underline;
+  }

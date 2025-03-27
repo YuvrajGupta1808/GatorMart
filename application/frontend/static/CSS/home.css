@@ -1,0 +1,337 @@
+/* ============================= */
+/* Base Reset & Font Styling     */
+/* ============================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  background-color: #f9f9f9;
+  color: #333;
+  font-family: 'Lato', sans-serif; /* Body text */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Roboto', sans-serif; /* Headings */
+}
+
+/* ============================= */
+/* Header / Navigation           */
+/* ============================= */
+header {
+  background-color: #fff;
+  border-bottom: 1px solid #ddd;
+  padding: 0.75rem 1rem;
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo Container */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem; /* spacing between image and text */
+}
+
+/* Remove underline and use inherited color for the entire link */
+.logo a {
+  text-decoration: none;
+  color: inherit; 
+  display: flex; /* ensures the image + text align horizontally */
+  align-items: center;
+}
+
+/* Logo Image */
+.logo img {
+  height: 40px;
+  object-fit: contain;
+}
+
+/* Logo Text */
+.logo h2 {
+  font-size: 1.2rem;
+  font-family: 'Roboto', sans-serif; /* heading font */
+  color: #333;
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* Search Bar (Compact Amazon-like style) */
+.search-bar {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fff;
+  overflow: hidden;
+  margin: 0 1rem; /* space between logo and nav-links */
+  flex-grow: 1;
+  max-width: 600px;
+}
+
+.search-category select {
+  border: none;
+  background-color: #eee;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.85rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.search-bar input {
+  border: none;
+  flex-grow: 1;
+  padding: 0.4rem;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.search-btn {
+  background-color: #febd69; /* Amazon-like orange */
+  border: none;
+  padding: 0.4rem 0.6rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-btn img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+/* Right-side Nav Links + Dropdown */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #000;
+}
+
+/* Dropdown Container */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropbtn {
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 0.4rem 0.6rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dropbtn img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+/* Dropdown Menu */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 2.2rem;
+  right: 0;
+  min-width: 80px;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  z-index: 10;
+}
+
+.dropdown-content a {
+  display: block;
+  padding: 0.4rem 0.8rem;
+  color: #333;
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.dropdown-content a:hover {
+  background-color: #eee;
+}
+
+/* Show dropdown on hover */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* ============================= */
+/* Main Content Layout           */
+/* ============================= */
+main {
+  flex: 1;
+  display: flex;
+  align-items: center;      /* vertical centering */
+  justify-content: center;  /* horizontal centering */
+  padding: 1rem;
+}
+
+.main-container {
+  display: grid;
+  /* Left sidebar (220px) + product area (rest of the space) */
+  grid-template-columns: 220px 1fr;
+  gap: 1rem;
+}
+
+/* Left Sidebar (Categories) */
+.left-sidebar {
+  border-radius: 4px;
+  padding: 1rem;
+}
+
+.left-sidebar h2 {
+  margin-bottom: 0.8rem;
+  font-family: 'Roboto', sans-serif;
+  font-size: 1.1rem;
+}
+
+.left-sidebar ul {
+  list-style: none;
+  margin-top: 0.5rem;
+}
+
+.left-sidebar li {
+  margin-bottom: 0.5rem;
+}
+
+.left-sidebar a {
+  text-decoration: none;
+  color: #333;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.left-sidebar a:hover {
+  text-decoration: underline;
+}
+
+/* Product Area on the right */
+.product-area {
+  display: flex;
+  flex-direction: column; /* Sort section on top, product grid below */
+  gap: 1rem;
+}
+
+/* Sort Section aligned to the right */
+.sort-section {
+  display: flex;
+  justify-content: flex-end; /* Moves sort elements to the right */
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+}
+
+.sort-section label {
+  font-weight: 500;
+}
+
+.sort-section select {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.9rem;
+  outline: none;
+  cursor: pointer;
+}
+
+/* Product Grid */
+.product-grid {
+  display: grid;
+  max-width: 900px;  /* or any width you prefer */
+  margin: 0 auto;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+/* Product Card styling */
+.product-card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 1rem;
+  text-align: center;
+  transition: box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.product-card img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  margin-bottom: 0.5rem;
+  border-radius: 4px;
+}
+
+.product-card h3 {
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+  font-family: 'Roboto', sans-serif;
+}
+
+.product-card p {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 0;
+}
+
+/* ============================= */
+/* Footer                        */
+/* ============================= */
+footer {
+  background-color: #fff;
+  border-top: 1px solid #ddd;
+  padding: 1rem;
+  margin-top: 2rem;
+}
+
+.footer-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-logo {
+  font-family: 'Roboto', sans-serif;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.footer-links a {
+  color: #333;
+  text-decoration: none;
+  margin-left: 1rem;
+  font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}

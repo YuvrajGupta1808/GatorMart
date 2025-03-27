@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home Page</title>
+  <!-- Google Fonts: Roboto (headings) and Lato (body) -->
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700|Lato:400,700&display=swap" rel="stylesheet">
+  <!-- Link to your CSS file -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='CSS/home.css') }}">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <!-- Left: Logo -->
+      <div class="logo">
+        <a href="{{ url_for('home') }}">
+          <img src="{{ url_for('static', filename='IMAGES/logo.png') }}" alt="Your Logo">
+          <h2>&nbsp;&nbsp;Gator Mart</h2>
+        </a>
+      </div>
+
+      <!-- Center: Search Bar -->
+      <div class="search-bar">
+        <div class="search-category">
+          <select name="category">
+            <option value="all" selected>All</option>
+            <option value="clothing">Clothing</option>
+            <option value="electronics">Electronics</option>
+            <option value="books">Books</option>
+            <option value="furniture">Furniture</option>
+            <option value="accessories">Accessories</option>
+            <option value="stationery">Stationery</option>
+            <option value="home-appliances">Home Appliances</option>
+            <option value="others">Others</option>
+          </select>
+        </div>
+        <input type="text" placeholder="Search..." />
+        <button type="button" class="search-btn">
+          <img src="{{ url_for('static', filename='IMAGES/search-icon.png') }}" alt="Search">
+        </button>
+      </div>
+
+      <!-- Right: Nav Links -->
+      <div class="nav-links">
+        <!-- Account / Dashboard -->
+        <a href="{{ url_for('register') }}">Account / Dashboard</a>
+                <!-- About / Sell Dropdown -->
+                <div class="dropdown">
+                    <button class="dropbtn"><img src="{{ url_for('static', filename='IMAGES/dropdown.png') }}" alt="Product Image"></button>
+                    <div class="dropdown-content">
+                      <a href="{{ url_for('index') }}">About</a>
+                      <a href="{{ url_for('index') }}">Sell</a>
+                    </div>
+                  </div>
+      </div>
+    </div>
+  </header>
+
+<!-- Main Content -->
+<main>
+    <div class="main-container">
+      <!-- Categories on the Left -->
+      <aside class="left-sidebar">
+        <h2>Categories</h2>
+        <ul>
+          <li><a href="#">Clothing</a></li>
+          <li><a href="#">Electronics</a></li>
+          <li><a href="#">Books</a></li>
+          <li><a href="#">Furniture</a></li>
+          <li><a href="#">Accessories</a></li>
+          <li><a href="#">Stationery</a></li>
+          <li><a href="#">Home Appliances</a></li>
+          <li><a href="#">Others</a></li>
+        </ul>
+      </aside>
+  
+      <!-- Product Area on the Right -->
+      <div class="product-area">
+        <!-- Sort Section at the top of product side -->
+        <div class="sort-section">
+          <label for="sort-by">Sort by:</label>
+          <select id="sort-by">
+            <option value="popularity">Popularity</option>
+            <option value="newest">Newest</option>
+            <option value="price-low-high">Price (Low to High)</option>
+            <option value="price-high-low">Price (High to Low)</option>
+          </select>
+        </div>
+  
+        <!-- Product Grid -->
+        <section class="product-grid">
+        <!-- Product Grid -->
+        <section class="product-grid">
+            {% for item in items %}
+            <div class="product-card">
+              <img src="{{ url_for('static', filename=item.image_path) }}" alt="{{ item.title }}">
+              <h3>{{ item.title }}</h3>
+              <p>${{ item.price }}</p>
+            </div>
+            {% endfor %}
+  
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-logo">Gator Mart</div>
+      <div class="footer-links">
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
