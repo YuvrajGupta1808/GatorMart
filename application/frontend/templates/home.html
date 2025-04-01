@@ -23,25 +23,25 @@
       </div>
 
       <!-- Center: Search Bar -->
-      <div class="search-bar">
+      <form method="POST" class="search-bar">
         <div class="search-category">
           <select name="category">
-            <option value="all" selected>All</option>
-            <option value="clothing">Clothing</option>
-            <option value="electronics">Electronics</option>
-            <option value="books">Books</option>
-            <option value="furniture">Furniture</option>
-            <option value="accessories">Accessories</option>
-            <option value="stationery">Stationery</option>
-            <option value="home-appliances">Home Appliances</option>
-            <option value="others">Others</option>
+            <option value="all" {% if category_filter == 'all' %} selected {% endif %}>All</option>
+            <option value="clothing" {% if category_filter == 'clothing' %} selected {% endif %}>Clothing</option>
+            <option value="electronics" {% if category_filter == 'electronics' %} selected {% endif %}>Electronics</option>
+            <option value="books" {% if category_filter == 'books' %} selected {% endif %}>Books</option>
+            <option value="furniture" {% if category_filter == 'furniture' %} selected {% endif %}>Furniture</option>
+            <option value="accessories" {% if category_filter == 'accessories' %} selected {% endif %}>Accessories</option>
+            <option value="stationery" {% if category_filter == 'stationery' %} selected {% endif %}>Stationery</option>
+            <option value="home-appliances" {% if category_filter == 'home-appliances' %} selected {% endif %}>Home Appliances</option>
+            <option value="others" {% if category_filter == 'others' %} selected {% endif %}>Others</option>
           </select>
         </div>
-        <input type="text" placeholder="Search..." />
+        <input type="text" placeholder="Search..." value="{{ search_query or '' }}" />
         <button type="button" class="search-btn">
           <img src="{{ url_for('static', filename='IMAGES/search-icon.png') }}" alt="Search">
         </button>
-      </div>
+      </form>
 
       <!-- Right: Nav Links -->
       <div class="nav-links">

@@ -39,16 +39,39 @@ def close_db(error):
     if db is not None:
         db.close()
 
-@app.route('/')
+@app.route('/', methods=['GET', 'POST'])
 def home():
+    search_query = request.form.get('search', '').strip()
+    category_filter = request.form.get('category', 'all')
+
     conn = get_db()
     cursor = conn.cursor(dictionary=True)
-    cursor.execute("SELECT * FROM items ORDER BY posted_at DESC")
+
+    # Base query
+    query = "SELECT * FROM items"
+    filters = []
+    params = []
+
+    # Add filters dynamically
+    if category_filter and category_filter != 'all':
+        filters.append("category = %s")
+        params.append(category_filter)
+
+    if search_query:
+        filters.append("title LIKE %s")
+        params.append(f"%{search_query}%")
+
+    if filters:
+        query += " WHERE " + " AND ".join(filters)
+
+    query += " ORDER BY posted_at DESC"
+
+    cursor.execute(query, tuple(params))
     items = cursor.fetchall()
     cursor.close()
     conn.close()
-    db = get_db()
-    return render_template('home.html', items=items)
+    
+    return render_template('home.html', items=items, search_query=search_query, category_filter=category_filter)
 
 @app.route('/index')
 def index():
@@ -135,3 +158,4 @@ def ivan():
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
+
