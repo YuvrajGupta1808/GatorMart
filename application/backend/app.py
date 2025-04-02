@@ -43,16 +43,38 @@ def close_db(error):
 def home():
     conn = get_db()
     cursor = conn.cursor(dictionary=True)
+
     cursor.execute("SELECT * FROM items ORDER BY posted_at DESC")
     items = cursor.fetchall()
+
     cursor.close()
     conn.close()
-    db = get_db()
     return render_template('home.html', items=items)
 
 @app.route('/index')
 def index():
     return render_template('index.html')
+
+@app.route('/search', methods=['POST'])
+def search():
+    conn = get_db()
+    cursor = conn.cursor(dictionary=True)
+    search_query = request.form.get['search_query']
+    category_id = request.form.get('category_id')
+   
+    query = """
+        SELECT * FROM items
+        WHERE (%s IS NULL OR category_id = %s)
+        AND CONCAT(title, ' ', description) LIKE %s
+    """
+    like_pattern = f"%{search_query}%"
+
+    cursor.execute(query, (category_id if category_id else None, category_id, like_pattern))
+    items = cursor.fetchall()
+    
+    cursor.close()
+    conn.close()
+    return render_template('search_results.html', items=items, search_query=search_query)
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
