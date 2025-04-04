@@ -24,28 +24,26 @@
       </div>
 
       <!-- Center: Search Bar -->
-      <form method="POST" class="search-bar">
+      <div class="search-bar">
+      <form action="{{ url_for('home') }}" method="POST" style="display: flex; width: 100%;">
         <div class="search-category">
           <select name="category">
-            <option value="all" {% if category_filter == 'all' %} selected {% endif %}>All</option>
-            <option value="clothing" {% if category_filter == 'clothing' %} selected {% endif %}>Clothing</option>
-            <option value="electronics" {% if category_filter == 'electronics' %} selected {% endif %}>Electronics</option>
-            <option value="books" {% if category_filter == 'books' %} selected {% endif %}>Books</option>
-            <option value="furniture" {% if category_filter == 'furniture' %} selected {% endif %}>Furniture</option>
-            <option value="accessories" {% if category_filter == 'accessories' %} selected {% endif %}>Accessories</option>
-            <option value="stationery" {% if category_filter == 'stationery' %} selected {% endif %}>Stationery</option>
-            <option value="home-appliances" {% if category_filter == 'home-appliances' %} selected {% endif %}>Home Appliances</option>
-            <option value="others" {% if category_filter == 'others' %} selected {% endif %}>Others</option>
+            <option value="all" {% if category_filter == 'all' %}selected{% endif %}>All</option>
+            <option value="Books" {% if category_filter == 'Books' %}selected{% endif %}>Books</option>
+            <option value="Electronics" {% if category_filter == 'Electronics' %}selected{% endif %}>Electronics</option>
+            <option value="Clothing" {% if category_filter == 'Clothing' %}selected{% endif %}>Clothing</option>
+            <option value="Stationery" {% if category_filter == 'Stationery' %}selected{% endif %}>Stationery</option>
+            <option value="Home Appliances" {% if category_filter == 'Home Appliances' %}selected{% endif %}>Home Appliances</option>
+            <option value="Furniture" {% if category_filter == 'Furniture' %}selected{% endif %}>Furniture</option>
+            <option value="Accessories" {% if category_filter == 'Accessories' %}selected{% endif %}>Accessories</option>
           </select>
         </div>
-        <input type="text" placeholder="Search..." value="{{ search_query or '' }}" />
-        <!-- <button type="button" class="search-btn">
-          <img src="{{ url_for('static', filename='IMAGES/search-icon.png') }}" alt="Search">
-        </button> -->
+        <input type="text" name="search_query" placeholder="Search..." value="{{ search_query }}">
         <button type="submit" class="search-btn">
-          <i class="fa fa-search"></i>
+          <i class="fa fa-search" src="{{ url_for('static', filename='IMAGES/search-icon.png') }}"></i>
         </button>
       </form>
+      </div>
 
       <!-- Right: Nav Links -->
       <div class="nav-links">
@@ -76,7 +74,7 @@
         </div>
         <div class="info-bar">
           <div class="results-info">
-            <p>{{ items|length }} items found</p>
+            <p>{{ items|length }} items available</p>
           </div>
           <div class="sort-section">
             <label for="sort-by">Sort by:</label>
