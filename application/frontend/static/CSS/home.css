@@ -49,14 +49,14 @@ header {
 
 /* Logo Image */
 .logo img {
-  height: 40px;
+  height: 50px;
   object-fit: contain;
 }
 
 /* Logo Text */
 .logo h2 {
-  font-size: 1.2rem;
-  font-family: 'Roboto', sans-serif; /* heading font */
+  font-size: 1.5rem;
+  font-family: 'Helvetica', sans-serif; /* heading font */
   color: #333;
   margin: 0;
   line-height: 1.2;
@@ -78,34 +78,38 @@ header {
 .search-category select {
   border: none;
   background-color: #eee;
-  padding: 0.4rem 0.6rem;
-  font-size: 0.85rem;
+  padding: 0.55rem 0.6rem;
+  font-size: 0.9rem;
   outline: none;
   cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.search-category:hover {
+  background-color: #757575; /* A slightly darker shade on hover */
 }
 
 .search-bar input {
   border: none;
   flex-grow: 1;
   padding: 0.4rem;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   outline: none;
 }
 
-.search-btn {
+.search-btn{
   background-color: #febd69; /* Amazon-like orange */
   border: none;
-  padding: 0.4rem 0.6rem;
+  padding: 0.7rem 0.8rem;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: background-color 0.3s ease;
 }
 
-.search-btn img {
-  width: 16px;
-  height: 16px;
-  object-fit: contain;
+.search-btn:hover {
+  background-color: #e9ae60; /* A slightly darker shade on hover */
 }
 
 /* Right-side Nav Links + Dropdown */
@@ -193,48 +197,34 @@ main {
 
 .main-container {
   display: grid;
-  /* Left sidebar (220px) + product area (rest of the space) */
-  grid-template-columns: 220px 1fr;
-  gap: 1rem;
 }
 
-/* Left Sidebar (Categories) */
-.left-sidebar {
-  border-radius: 4px;
-  padding: 1rem;
-}
-
-.left-sidebar h2 {
-  margin-bottom: 0.8rem;
-  font-family: 'Roboto', sans-serif;
-  font-size: 1.1rem;
-}
-
-.left-sidebar ul {
-  list-style: none;
-  margin-top: 0.5rem;
-}
-
-.left-sidebar li {
-  margin-bottom: 0.5rem;
-}
-
-.left-sidebar a {
-  text-decoration: none;
-  color: #333;
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-
-.left-sidebar a:hover {
-  text-decoration: underline;
-}
-
-/* Product Area on the right */
+/* Product Area */
 .product-area {
   display: flex;
   flex-direction: column; /* Sort section on top, product grid below */
   gap: 1rem;
+}
+
+.title-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+}
+
+.title-section > * {
+  flex-basis: 100%;
+  text-align: center;   /* Optional: centers the text */
+}
+
+.info-bar {
+  display: flex;
+  justify-content: space-between; /* Distribute space evenly between children */
+  align-items: center; /* Vertically center the items */
+  padding: 0.5rem 1rem; /* Adjust padding as needed */
 }
 
 /* Sort Section aligned to the right */
@@ -263,18 +253,19 @@ main {
 /* Product Grid */
 .product-grid {
   display: grid;
-  max-width: 900px;  /* or any width you prefer */
+  max-width: 1080px;  /* or any width you prefer */
   margin: 0 auto;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  
+  grid-template-columns: repeat(auto-fill, minmax(203px, 1fr));
   gap: 1rem;
 }
 
 /* Product Card styling */
 .product-card {
-  background-color: #fff;
+  height: 300px;
+  background-color: #e7e7e7;
   border: 1px solid #ddd;
   border-radius: 4px;
-  padding: 1rem;
   text-align: center;
   transition: box-shadow 0.2s ease;
 }
@@ -284,23 +275,31 @@ main {
 }
 
 .product-card img {
-  width: 100%;
+  display: block;
+  background-color: #fff;
+  margin: 0 auto;
+  width: auto;
   height: auto;
-  object-fit: cover;
-  margin-bottom: 0.5rem;
+  width: 201px;
+  height: 201px;
+  object-fit: contain;
   border-radius: 4px;
+}
+
+.card-text {
+  text-align: left;
+  padding: 0.8rem;
+}
+
+.product-card p {
+  font-size: 1.3rem;
+  font-family: 'Roboto', sans-serif;
 }
 
 .product-card h3 {
   font-size: 1rem;
-  margin-bottom: 0.4rem;
-  font-family: 'Roboto', sans-serif;
-}
-
-.product-card p {
-  font-size: 0.9rem;
   color: #666;
-  margin-bottom: 0;
+  margin-bottom: 0.4rem;
 }
 
 /* ============================= */
