@@ -24,23 +24,25 @@
 
       <!-- Center: Search Bar -->
       <div class="search-bar">
-        <div class="search-category">
-          <select name="category">
-            <option value="all" selected>All</option>
-            <option value="clothing">Clothing</option>
-            <option value="electronics">Electronics</option>
-            <option value="books">Books</option>
-            <option value="furniture">Furniture</option>
-            <option value="accessories">Accessories</option>
-            <option value="stationery">Stationery</option>
-            <option value="home-appliances">Home Appliances</option>
-            <option value="others">Others</option>
-          </select>
-        </div>
-        <input type="text" placeholder="Search..." />
-        <button type="button" class="search-btn">
-          <img src="{{ url_for('static', filename='IMAGES/search-icon.png') }}" alt="Search">
-        </button>
+        <form action="{{ url_for('search') }}" method="POST" style="display: flex; width: 100%;">
+          <div class="search-category">
+            <select name="category">
+              <option value="all" selected>All</option>
+              <option value="clothing">Clothing</option>
+              <option value="electronics">Electronics</option>
+              <option value="books">Books</option>
+              <option value="furniture">Furniture</option>
+              <option value="accessories">Accessories</option>
+              <option value="stationery">Stationery</option>
+              <option value="home-appliances">Home Appliances</option>
+              <option value="others">Others</option>
+            </select>
+          </div>
+          <input type="text" name="search_query" placeholder="Search..." />
+          <button type="submit" class="search-btn">
+            <img src="{{ url_for('static', filename='IMAGES/search-icon.png') }}" alt="Search">
+          </button>
+        </form>
       </div>
 
       <!-- Right: Nav Links -->
