@@ -8,6 +8,7 @@
   <link href="https://fonts.googleapis.com/css?family=Roboto:400,700|Lato:400,700&display=swap" rel="stylesheet">
   <!-- Link to your CSS file -->
   <link rel="stylesheet" href="{{ url_for('static', filename='CSS/home.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
 <body>
 
@@ -38,8 +39,11 @@
           </select>
         </div>
         <input type="text" placeholder="Search..." value="{{ search_query or '' }}" />
-        <button type="button" class="search-btn">
+        <!-- <button type="button" class="search-btn">
           <img src="{{ url_for('static', filename='IMAGES/search-icon.png') }}" alt="Search">
+        </button> -->
+        <button type="submit" class="search-btn">
+          <i class="fa fa-search"></i>
         </button>
       </form>
 
@@ -62,33 +66,29 @@
 <!-- Main Content -->
 <main>
     <div class="main-container">
-      <!-- Categories on the Left -->
-      <aside class="left-sidebar">
-        <h2>Categories</h2>
-        <ul>
-          <li><a href="#">Clothing</a></li>
-          <li><a href="#">Electronics</a></li>
-          <li><a href="#">Books</a></li>
-          <li><a href="#">Furniture</a></li>
-          <li><a href="#">Accessories</a></li>
-          <li><a href="#">Stationery</a></li>
-          <li><a href="#">Home Appliances</a></li>
-          <li><a href="#">Others</a></li>
-        </ul>
-      </aside>
-  
-      <!-- Product Area on the Right -->
+      
+      <!-- Product Area -->
       <div class="product-area">
         <!-- Sort Section at the top of product side -->
-        <div class="sort-section">
-          <label for="sort-by">Sort by:</label>
-          <select id="sort-by">
-            <option value="popularity">Popularity</option>
-            <option value="newest">Newest</option>
-            <option value="price-low-high">Price (Low to High)</option>
-            <option value="price-high-low">Price (High to Low)</option>
-          </select>
+        <div class="title-section">
+          <h2>Software Engineering Class SFSU Spring 2025<br></h2>
+          <h3>CSC648-03 | Team 5</h3>
         </div>
+        <div class="info-bar">
+          <div class="results-info">
+            <p>{{ items|length }} items found</p>
+          </div>
+          <div class="sort-section">
+            <label for="sort-by">Sort by:</label>
+            <select id="sort-by">
+              <!-- <option value="popularity">Popularity</option> -->
+              <option value="latest">Latest</option>
+              <option value="price-low-high">Price (Low to High)</option>
+              <option value="price-high-low">Price (High to Low)</option>
+            </select>
+          </div>
+        </div>
+        
   
         <!-- Product Grid -->
         <section class="product-grid">
@@ -97,8 +97,10 @@
             {% for item in items %}
             <div class="product-card">
               <img src="{{ url_for('static', filename=item.image_path) }}" alt="{{ item.title }}">
-              <h3>{{ item.title }}</h3>
-              <p>${{ item.price }}</p>
+              <div class="card-text">
+                <h3>{{ item.title }}</h3>
+                <p>${{ item.price }}</p>
+              </div>
             </div>
             {% endfor %}
   
