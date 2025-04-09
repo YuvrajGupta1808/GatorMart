@@ -334,3 +334,112 @@ footer {
 .footer-links a:hover {
   text-decoration: underline;
 }
+
+/* ============================= */
+/* Responsive Design             */
+/* ============================= */
+
+/* General Mobile Styling for Small Screens */
+@media (max-width: 768px) {
+  html, body {
+    font-size: 14px; /* Slightly smaller font for mobile */
+  }
+
+  header {
+    padding: 0.5rem;
+  }
+
+  .header-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .search-bar {
+    margin: 0; /* Remove margin to fit better */
+    max-width: 100%; /* Take full width */
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .main-container {
+    grid-template-columns: 1fr; /* Stack sidebar and product area */
+  }
+
+  .left-sidebar {
+    padding: 0.5rem;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); /* Adjust grid for smaller cards */
+  }
+
+  .product-card img {
+    height: 120px; /* Limit image height for smaller cards */
+  }
+
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
+
+/* Tablet Styling for Medium Screens */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .header-container {
+    flex-direction: row;
+    gap: 1rem;
+  }
+
+  .search-bar {
+    margin: 0 0.5rem;
+    max-width: 80%; /* Shrink slightly */
+  }
+
+  .main-container {
+    grid-template-columns: 200px 1fr; /* Adjust sidebar width */
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+}
+
+/* Larger Mobile (e.g., Phones in Landscape Mode) */
+@media (max-width: 600px) {
+  .header-container {
+    gap: 0.5rem;
+  }
+
+  .search-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-category select,
+  .search-bar input,
+  .search-btn {
+    width: 100%; /* Full width for search bar components */
+    margin-bottom: 0.5rem; /* Add spacing between elements */
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr; /* Single column for products */
+  }
+}
+
+/* Extra Large Screens */
+@media (min-width: 1200px) {
+  .main-container {
+    grid-template-columns: 250px 1fr; /* Wider sidebar for large screens */
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Larger product cards */
+  }
+}
