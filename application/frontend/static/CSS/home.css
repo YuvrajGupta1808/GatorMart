@@ -266,7 +266,7 @@ main {
   max-width: 900px;  /* or any width you prefer */
   margin: 0 auto;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 1rem;
+  gap: 20px;
 }
 
 /* Product Card styling */
