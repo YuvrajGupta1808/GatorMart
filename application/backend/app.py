@@ -41,31 +41,36 @@ def close_db(error):
 
 @app.route('/', methods=['GET', 'POST'])
 def home():
-    search_query = request.form.get('search', '').strip()
+    # Retrieve search parameters from the form (if submitted)
+    search_query = request.form.get('search_query', '').strip()
     category_filter = request.form.get('category', 'all')
-
+    
     conn = get_db()
     cursor = conn.cursor(dictionary=True)
-
-    # Base query
-    query = "SELECT * FROM items"
+    
+    # Build the base query
+    query = "SELECT * FROM items JOIN categories ON items.category_id = categories.id"
     filters = []
     params = []
-
-    # Add filters dynamically
+    
+    # Add filter for category name if not "all"
     if category_filter and category_filter != 'all':
-        filters.append("category = %s")
+        filters.append("categories.name = %s")
         params.append(category_filter)
 
+    
+    # Add search query filter if provided
     if search_query:
         filters.append("title LIKE %s")
         params.append(f"%{search_query}%")
-
+    
+    # Append filters to query if any exist
     if filters:
         query += " WHERE " + " AND ".join(filters)
-
+    
     query += " ORDER BY posted_at DESC"
-
+    
+    # Execute the query
     cursor.execute(query, tuple(params))
     items = cursor.fetchall()
     cursor.close()
