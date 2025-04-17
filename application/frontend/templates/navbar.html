@@ -1,0 +1,64 @@
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+        <div class="title-section">
+            <h3>Software Engineering Class SFSU Spring 2025 CSC648-03 | Team 5</h3>
+        </div>
+
+        <div class="mobile">
+      <!-- Left: Logo -->
+      <div class="logo">
+        <a href="{{ url_for('home') }}">
+          <img src="{{ url_for('static', filename='IMAGES/logo.png') }}" alt="Your Logo">
+          <h2>&nbsp;&nbsp;Gator Mart</h2>
+        </a>
+      </div>
+
+      <div class="dropdown">
+        <button class="dropbtn"><img src="{{ url_for('static', filename='IMAGES/dropdown.png') }}" alt="Product Image"></button>
+        <div class="dropdown-content">
+          <a href="{{ url_for('index') }}">About</a>
+          <a href="{{ url_for('index') }}">Sell</a>
+        </div>
+        </div>
+        </div>
+      <!-- Center: Search Bar -->
+      <div class="search-bar">
+      <form action="{{ url_for('home') }}" method="POST" style="display: flex; width: 100%;">
+        <div class="search-category">
+          <select name="category">
+            <option value="all" {% if category_filter == 'all' %}selected{% endif %}>All</option>
+            <option value="Books" {% if category_filter == 'Books' %}selected{% endif %}>Books</option>
+            <option value="Electronics" {% if category_filter == 'Electronics' %}selected{% endif %}>Electronics</option>
+            <option value="Clothing" {% if category_filter == 'Clothing' %}selected{% endif %}>Clothing</option>
+            <option value="Stationery" {% if category_filter == 'Stationery' %}selected{% endif %}>Stationery</option>
+            <option value="Home Appliances" {% if category_filter == 'Home Appliances' %}selected{% endif %}>Home Appliances</option>
+            <option value="Furniture" {% if category_filter == 'Furniture' %}selected{% endif %}>Furniture</option>
+            <option value="Accessories" {% if category_filter == 'Accessories' %}selected{% endif %}>Accessories</option>
+          </select>
+        </div>
+        <input type="text" name="search_query" placeholder="Search..." value="{{ search_query }}">
+        <button type="submit" class="search-btn">
+          <i class="fa fa-search" src="{{ url_for('static', filename='IMAGES/search-icon.png') }}"></i>
+        </button>
+      </form>
+      </div>
+
+      <!-- Right: Nav Links -->
+      <div class="nav-links">
+        <!-- Account / Dashboard -->
+        <a href="{{ url_for('register') }}">Account / Dashboard</a>
+        <a href="{{ url_for('index') }}">About</a>
+        <a href="{{ url_for('index') }}">Sell</a>
+                <!-- About / Sell Dropdown -->
+                <!--<div class="dropdown">
+                    <button class="dropbtn"><img src="{{ url_for('static', filename='IMAGES/dropdown.png') }}" alt="Product Image"></button>
+                    <div class="dropdown-content">
+                      <a href="{{ url_for('index') }}">About</a>
+                      <a href="{{ url_for('index') }}">Sell</a>
+                    </div>
+                </div> -->
+      </div>
+    </div>
+  </header>
+  <link rel="stylesheet" href="{{ url_for('static', filename='CSS/navbar.css') }}">

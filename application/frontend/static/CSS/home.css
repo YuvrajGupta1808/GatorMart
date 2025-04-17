@@ -22,8 +22,8 @@ h1, h2, h3, h4, h5, h6 {
 /* ============================= */
 header {
   background-color: #fff;
-  border-bottom: 1px solid #ddd;
-  padding: 0.75rem 1rem;
+  border-bottom: 1vh solid #ddd;
+  padding: 0.75vh 1vh;
 }
 
 .header-container {
@@ -37,7 +37,7 @@ header {
 .logo {
   display: flex;
   align-items: center;
-  gap: 0.5rem; /* spacing between image and text */
+  gap: 0.5vh; /* spacing between image and text */
 }
 
 /* Remove underline and use inherited color for the entire link */
@@ -56,7 +56,7 @@ header {
 
 /* Logo Text */
 .logo h2 {
-  font-size: 1.5rem;
+  font-size: 1.5vh;
   font-family: 'Helvetica', sans-serif; /* heading font */
   color: #333;
   margin: 0;
@@ -71,7 +71,7 @@ header {
   border-radius: 4px;
   background-color: #fff;
   overflow: hidden;
-  margin: 0 1rem; /* space between logo and nav-links */
+  margin: 0 1vh; /* space between logo and nav-links */
   flex-grow: 1;
   max-width: 600px;
 }
@@ -79,8 +79,8 @@ header {
 .search-category select {
   border: none;
   background-color: #eee;
-  padding: 0.55rem 0.6rem;
-  font-size: 0.9rem;
+  padding: 0.55vh 0.6vh;
+  font-size: 0.9vh;
   outline: none;
   cursor: pointer;
   transition: background-color 0.3s ease;
@@ -93,15 +93,15 @@ header {
 .search-bar input {
   border: none;
   flex-grow: 1;
-  padding: 0.4rem;
-  font-size: 0.9rem;
+  padding: 0.4vh;
+  font-size: 0.9vh;
   outline: none;
 }
 
 .search-btn{
   background-color: #febd69; /* Amazon-like orange */
   border: none;
-  padding: 0.7rem 0.8rem;
+  padding: 0.7vh 0.8vh;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -117,14 +117,14 @@ header {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1vh;
 }
 
 .nav-links a {
   text-decoration: none;
   color: #333;
   font-weight: 500;
-  font-size: 0.9rem;
+  font-size: 0.9vh;
   transition: color 0.2s ease;
 }
 
@@ -142,7 +142,7 @@ header {
   background-color: #fff;
   border: 1px solid #ccc;
   border-radius: 4px;
-  padding: 0.4rem 0.6rem;
+  padding: 0.4vh 0.6vh;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -159,21 +159,21 @@ header {
 .dropdown-content {
   display: none;
   position: absolute;
-  top: 2.2rem;
+  top: 2.2vh;
   right: 0;
   min-width: 80px;
   background-color: #fff;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+  border: 1vh solid #ddd;
+  border-radius: 0.3vh
   z-index: 10;
 }
 
 .dropdown-content a {
   display: block;
-  padding: 0.4rem 0.8rem;
+  padding: 0.4vh 0.8vh;
   color: #333;
   text-decoration: none;
-  font-size: 0.85rem;
+  font-size: 0.85vh;
 }
 
 .dropdown-content a:hover {
@@ -193,7 +193,7 @@ main {
   display: flex;
   align-items: center;      /* vertical centering */
   justify-content: center;  /* horizontal centering */
-  padding: 1rem;
+  padding: 1vh;
   flex-wrap: wrap;
   flex-direction: column;
 }
@@ -206,7 +206,7 @@ main {
 .product-area {
   display: flex;
   flex-direction: column; /* Sort section on top, product grid below */
-  gap: 1rem;
+  gap: 1vh;
 }
 
 .title-section {
@@ -214,8 +214,8 @@ main {
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
+  gap: 0.5vh;
+  padding: 0.5vh 1vh;
 }
 
 .title-section > * {
@@ -227,7 +227,7 @@ main {
   display: flex;
   justify-content: space-between; /* Distribute space evenly between children */
   align-items: center; /* Vertically center the items */
-  padding: 0.5rem 1rem; /* Adjust padding as needed */
+  padding: 0.5vh 1vh; /* Adjust padding as needed */
 }
 
 /* Sort Section aligned to the right */
@@ -235,9 +235,9 @@ main {
   display: flex;
   justify-content: flex-end; /* Moves sort elements to the right */
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
+  gap: 0.5vh;
+  padding: 0.5vh 1vh;
+  border-radius: 0.1vh;
 }
 
 .sort-section label {
@@ -245,10 +245,10 @@ main {
 }
 
 .sort-section select {
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  padding: 0.3rem 0.5rem;
-  font-size: 0.9rem;
+  border: 0.2vh solid #ccc;
+  border-radius: 0.5vh;
+  padding: 0.3vh 0.5vh;
+  font-size: 2vh;
   outline: none;
   cursor: pointer;
 }
@@ -256,25 +256,25 @@ main {
 /* Product Grid */
 .product-grid {
   display: grid;
-  max-width: 1080px;  /* or any width you prefer */
+  max-width: 130vh;  /* or any width you prefer */
   margin: 0 auto;
   
-  grid-template-columns: repeat(auto-fill, minmax(203px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(30vh, 1fr));
+  gap: 3vh;
 }
 
 /* Product Card styling */
 .product-card {
-  height: 300px;
+  height: 40vh;
   background-color: #e7e7e7;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+  border: 0.5vh solid #ddd;
+  border-radius: 0.5vh;
   text-align: center;
   transition: box-shadow 0.2s ease;
 }
 
 .product-card:hover {
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  box-shadow: 0 2vh 8vh rgba(0,0,0,0.15);
 }
 
 .product-card img {
@@ -283,59 +283,26 @@ main {
   margin: 0 auto;
   width: auto;
   height: auto;
-  width: 201px;
-  height: 201px;
+  width: 25vh;
+  height: 25vh;
   object-fit: contain;
-  border-radius: 4px;
+  border-radius: 1vh;
 }
 
 .card-text {
   text-align: left;
-  padding: 0.8rem;
+  padding: 2vh;
 }
 
 .product-card p {
-  font-size: 1.3rem;
+  font-size: 2vh;
   font-family: 'Roboto', sans-serif;
 }
 
 .product-card h3 {
-  font-size: 1rem;
+  font-size: 2vh;
   color: #666;
-  margin-bottom: 0.4rem;
-}
-
-/* ============================= */
-/* Footer                        */
-/* ============================= */
-footer {
-  background-color: #fff;
-  border-top: 1px solid #ddd;
-  padding: 1rem;
-  margin-top: 2rem;
-}
-
-.footer-container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.footer-logo {
-  font-family: 'Roboto', sans-serif;
-  font-weight: bold;
-  font-size: 1.2rem;
-}
-
-.footer-links a {
-  color: #333;
-  text-decoration: none;
-  margin-left: 1rem;
-  font-size: 0.9rem;
-}
-
-.footer-links a:hover {
-  text-decoration: underline;
+  margin-bottom: 0.4vh;
 }
 
 /* changes product grid columns based on screen width */
@@ -345,37 +312,28 @@ footer {
     grid-template-columns: repeat(1, 1fr);
   }
 }
-@media (max-width: 835px) {
-  .search-bar {
-    max-width: 320px;
-  }
 
-  .search-category select {
-    max-width: 75px;
-  }
-  .search-bar input {
-    max-width: 143px;
-  }
-}
-@media (min-width: 450px) {
+@media (min-width: 430px) {
 
   .product-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (min-width: 700px) {
+@media (min-width: 650px) {
 
   .product-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
-@media (min-width: 900px) {
+@media (min-width: 875px) {
 
   .product-grid {
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+/*
 @media (min-width: 1100px) {
 
   .product-grid {
