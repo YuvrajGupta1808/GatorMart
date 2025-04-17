@@ -29,7 +29,7 @@ header {
 .header-container {
   display: flex;
   align-items: center;
-  justify-content: space-around;
+  justify-content: space-between;
   flex-wrap: wrap;
 }
 
@@ -339,7 +339,25 @@ footer {
 }
 
 /* changes product grid columns based on screen width */
-@media (min-width: 100px) {
+@media (min-width: 10px) {
+
+  .product-grid {
+    grid-template-columns: repeat(1, 1fr);
+  }
+}
+@media (max-width: 835px) {
+  .search-bar {
+    max-width: 320px;
+  }
+
+  .search-category select {
+    max-width: 75px;
+  }
+  .search-bar input {
+    max-width: 143px;
+  }
+}
+@media (min-width: 450px) {
 
   .product-grid {
     grid-template-columns: repeat(2, 1fr);
