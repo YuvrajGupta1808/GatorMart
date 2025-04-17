@@ -337,6 +337,8 @@ footer {
 .footer-links a:hover {
   text-decoration: underline;
 }
+
+/* changes product grid columns based on screen width */
 @media (min-width: 100px) {
 
   .product-grid {
