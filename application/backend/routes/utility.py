@@ -5,6 +5,28 @@ from flask import g, current_app
 import mysql.connector
 from mysql.connector import Error
 
+CATEGORY_KEYWORDS = {
+    'books': ['book', 'textbook', 'novel', 'study guide', 'academic'],
+    'electronics': ['phone', 'laptop', 'computer', 'charger', 'tablet', 'headphone', 'camera'],
+    'clothing': ['shirt', 'shoe', 'jacket', 'pants', 'hoodie', 'sweater', 'dress'],
+    'furniture': ['chair', 'table', 'desk', 'bed', 'couch', 'shelf', 'drawer'],
+    'stationery': ['pen', 'pencil', 'notebook', 'paper', 'folder', 'calculator'],
+    'accessories': ['watch', 'jewelry', 'bag', 'backpack', 'purse', 'wallet'],
+    'home-appliances': ['appliance', 'kitchen', 'fridge', 'microwave', 'fan', 'lamp']
+}
+
+def detect_category(title, description=''):
+    """
+    Automatically detect category based on item title and description
+    """
+    text = (title + ' ' + (description or '')).lower()
+    
+    for category, keywords in CATEGORY_KEYWORDS.items():
+        if any(keyword in text for keyword in keywords):
+            return category
+            
+    return 'others'
+
 def generate_strong_password():
     """Generate a random password that meets all requirements"""
     lowercase = string.ascii_lowercase

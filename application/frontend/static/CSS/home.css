@@ -271,10 +271,15 @@ main {
   gap: 0.5rem;
   padding: 0.5rem 1rem;
   border-radius: 4px;
+  margin-bottom: 20px;
+  padding: 10px;
+  background: #f8f8f8;
+  border-radius: 4px;
 }
 
 .sort-section label {
   font-weight: 500;
+  margin-right: 10px;
 }
 
 .sort-section select {
@@ -284,6 +289,22 @@ main {
   font-size: 0.9rem;
   outline: none;
   cursor: pointer;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background-color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.sort-section select:hover {
+  border-color: #febd69;
+}
+
+.sort-section select:focus {
+  outline: none;
+  border-color: #febd69;
+  box-shadow: 0 0 0 2px rgba(254, 189, 105, 0.2);
 }
 
 /* Product Grid */

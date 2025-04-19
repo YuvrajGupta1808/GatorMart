@@ -27,18 +27,18 @@
         <form action="{{ url_for('items.search') }}" method="POST" style="display: flex; width: 100%;">
           <div class="search-category">
             <select name="category">
-              <option value="all" selected>All</option>
-              <option value="clothing">Clothing</option>
-              <option value="electronics">Electronics</option>
-              <option value="books">Books</option>
-              <option value="furniture">Furniture</option>
-              <option value="accessories">Accessories</option>
-              <option value="stationery">Stationery</option>
-              <option value="home-appliances">Home Appliances</option>
-              <option value="others">Others</option>
+              <option value="all" {% if current_category == 'all' %}selected{% endif %}>All</option>
+              <option value="clothing" {% if current_category == 'clothing' %}selected{% endif %}>Clothing</option>
+              <option value="electronics" {% if current_category == 'electronics' %}selected{% endif %}>Electronics</option>
+              <option value="books" {% if current_category == 'books' %}selected{% endif %}>Books</option>
+              <option value="furniture" {% if current_category == 'furniture' %}selected{% endif %}>Furniture</option>
+              <option value="accessories" {% if current_category == 'accessories' %}selected{% endif %}>Accessories</option>
+              <option value="stationery" {% if current_category == 'stationery' %}selected{% endif %}>Stationery</option>
+              <option value="home-appliances" {% if current_category == 'home-appliances' %}selected{% endif %}>Home Appliances</option>
+              <option value="others" {% if current_category == 'others' %}selected{% endif %}>Others</option>
             </select>
           </div>
-          <input type="text" name="search_query" placeholder="Search..." />
+          <input type="text" name="search_query" placeholder="Search..." value="{{ search_query if search_query }}"/>
           <button type="submit" class="search-btn">
             <img src="{{ url_for('static', filename='IMAGES/search-icon.png') }}" alt="Search">
           </button>
@@ -68,34 +68,25 @@
       <aside class="left-sidebar">
         <h2>Categories</h2>
         <ul>
-          <li><a href="#">Clothing</a></li>
-          <li><a href="#">Electronics</a></li>
-          <li><a href="#">Books</a></li>
-          <li><a href="#">Furniture</a></li>
-          <li><a href="#">Accessories</a></li>
-          <li><a href="#">Stationery</a></li>
-          <li><a href="#">Home Appliances</a></li>
-          <li><a href="#">Others</a></li>
+            <li><a href="{{ url_for('items.filter_by_category', category='all') }}" 
+               class="{{ 'active' if current_category == 'all' else '' }}">All Items</a></li>
+            <li><a href="{{ url_for('items.filter_by_category', category='clothing') }}"
+               class="{{ 'active' if current_category == 'clothing' else '' }}">Clothing</a></li>
+            <li><a href="{{ url_for('items.filter_by_category', category='electronics') }}"
+               class="{{ 'active' if current_category == 'electronics' else '' }}">Electronics</a></li>
+            <li><a href="{{ url_for('items.filter_by_category', category='books') }}"
+               class="{{ 'active' if current_category == 'books' else '' }}">Books</a></li>
+            <li><a href="{{ url_for('items.filter_by_category', category='furniture') }}"
+               class="{{ 'active' if current_category == 'furniture' else '' }}">Furniture</a></li>
+            <li><a href="{{ url_for('items.filter_by_category', category='accessories') }}"
+               class="{{ 'active' if current_category == 'accessories' else '' }}">Accessories</a></li>
+            <li><a href="{{ url_for('items.filter_by_category', category='stationery') }}"
+               class="{{ 'active' if current_category == 'stationery' else '' }}">Stationery</a></li>
+            <li><a href="{{ url_for('items.filter_by_category', category='home-appliances') }}"
+               class="{{ 'active' if current_category == 'home-appliances' else '' }}">Home Appliances</a></li>
+            <li><a href="{{ url_for('items.filter_by_category', category='others') }}"
+               class="{{ 'active' if current_category == 'others' else '' }}">Others</a></li>
         </ul>
-        <div class="categories">
-          <h3>Categories</h3>
-          <ul class="category-list">
-              <li><a href="{{ url_for('items.filter_by_category', category='all') }}" 
-                 class="{{ 'active' if current_category == 'all' else '' }}">All Items</a></li>
-              <li><a href="{{ url_for('items.filter_by_category', category='clothing') }}"
-                 class="{{ 'active' if current_category == 'clothing' else '' }}">Clothing</a></li>
-              <li><a href="{{ url_for('items.filter_by_category', category='electronics') }}"
-                 class="{{ 'active' if current_category == 'electronics' else '' }}">Electronics</a></li>
-              <li><a href="{{ url_for('items.filter_by_category', category='books') }}"
-                 class="{{ 'active' if current_category == 'books' else '' }}">Books</a></li>
-              <li><a href="{{ url_for('items.filter_by_category', category='furniture') }}"
-                 class="{{ 'active' if current_category == 'furniture' else '' }}">Furniture</a></li>
-              <li><a href="{{ url_for('items.filter_by_category', category='accessories') }}"
-                 class="{{ 'active' if current_category == 'accessories' else '' }}">Accessories</a></li>
-              <li><a href="{{ url_for('items.filter_by_category', category='stationery') }}"
-                 class="{{ 'active' if current_category == 'stationery' else '' }}">Stationery</a></li>
-          </ul>
-        </div>
       </aside>
   
       <!-- Product Area on the Right -->
@@ -103,11 +94,11 @@
         <!-- Sort Section at the top of product side -->
         <div class="sort-section">
           <label for="sort-by">Sort by:</label>
-          <select id="sort-by">
-            <option value="popularity">Popularity</option>
-            <option value="newest">Newest</option>
-            <option value="price-low-high">Price (Low to High)</option>
-            <option value="price-high-low">Price (High to Low)</option>
+          <select id="sort-by" onchange="window.location.href='{{ url_for('items.sort_items', sort_by='') }}' + this.value">
+            <option value="newest" {% if current_sort == 'newest' %}selected{% endif %}>Newest</option>
+            <option value="popularity" {% if current_sort == 'popularity' %}selected{% endif %}>Popularity</option>
+            <option value="price-low-high" {% if current_sort == 'price-low-high' %}selected{% endif %}>Price (Low to High)</option>
+            <option value="price-high-low" {% if current_sort == 'price-high-low' %}selected{% endif %}>Price (High to Low)</option>
           </select>
         </div>
   
