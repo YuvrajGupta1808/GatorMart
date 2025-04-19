@@ -16,7 +16,7 @@
     <div class="header-container">
       <!-- Left: Logo -->
       <div class="logo">
-        <a href="{{ url_for('home') }}">
+        <a href="{{ url_for('items.home') }}">
           <img src="{{ url_for('static', filename='IMAGES/logo.png') }}" alt="Your Logo">
           <h2>&nbsp;&nbsp;Gator Mart</h2>
         </a>
@@ -46,14 +46,14 @@
       <!-- Right: Nav Links -->
       <div class="nav-links">
         <!-- Home and Register -->
-        <li><a href="{{ url_for('home') }}">Home</a></li>
-        <li><a href="{{ url_for('register') }}">Register</a></li>
+        <li><a href="{{ url_for('items.home') }}">Home</a></li>
+        <li><a href="{{ url_for('auth.register') }}">Register</a></li>
         <!-- About / Sell Dropdown -->
                 <div class="dropdown">
                     <button class="dropbtn"><img src="{{ url_for('static', filename='IMAGES/dropdown.png') }}" alt="Product Image"></button>
                     <div class="dropdown-content">
-                      <a href="{{ url_for('index') }}">About</a>
-                      <a href="{{ url_for('index') }}">Sell</a>
+                      <a href="{{ url_for('pages.index') }}">About</a>
+                      <a href="{{ url_for('pages.index') }}">Sell</a>
                     </div>
                   </div>
       </div>
@@ -65,7 +65,7 @@
   <main>
     <section class="form-section">
       <h1>Login</h1>
-      <form action="{{ url_for('login') }}" method="post">
+      <form action="{{ url_for('auth.login') }}" method="post">
         {% if error %}
         <div class="error-message" style="color: red; margin-bottom: 15px; text-align: center;">
             {{ error }}
@@ -82,7 +82,7 @@
         <button type="submit" class="btn">Login</button>
       </form>
       <p class="form-footer">
-        Don't have an account? <a href="{{ url_for('register') }}">Register here</a>.
+        Don't have an account? <a href="{{ url_for('auth.register') }}">Register here</a>.
       </p>
     </section>
   </main>

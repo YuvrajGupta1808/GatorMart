@@ -15,7 +15,7 @@
       <div class="header-container">
         <!-- Left: Logo -->
         <div class="logo">
-          <a href="{{ url_for('home') }}">
+          <a href="{{ url_for('items.home') }}">
             <img src="{{ url_for('static', filename='IMAGES/logo.png') }}" alt="Your Logo">
             <h2>&nbsp;&nbsp;Gator Mart</h2>
           </a>
@@ -45,14 +45,14 @@
         <!-- Right: Nav Links -->
         <div class="nav-links">
           <!-- Home and Register -->
-          <li><a href="{{ url_for('home') }}">Home</a></li>
-          <li><a href="{{ url_for('login') }}">Login</a></li>
+          <li><a href="{{ url_for('items.home') }}">Home</a></li>
+          <li><a href="{{ url_for('auth.login') }}">Login</a></li>
           <!-- About / Sell Dropdown -->
                   <div class="dropdown">
                       <button class="dropbtn"><img src="{{ url_for('static', filename='IMAGES/dropdown.png') }}" alt="Product Image"></button>
                       <div class="dropdown-content">
-                        <a href="{{ url_for('index') }}">About</a>
-                        <a href="{{ url_for('index') }}">Sell</a>
+                        <a href="{{ url_for('pages.index') }}">About</a>
+                        <a href="{{ url_for('pages.index') }}">Sell</a>
                       </div>
                     </div>
         </div>
@@ -68,7 +68,7 @@
           {{ error }}
       </div>
       {% endif %}
-      <form action="{{ url_for('register') }}" method="post">
+      <form action="{{ url_for('auth.register') }}" method="post">
         <div class="form-group">
           <label for="email">Email:</label>
           <input type="email" id="email" name="email" placeholder="@sfsu.edu" required>
@@ -87,7 +87,7 @@
         <button type="submit" class="btn">Sign Up</button>
       </form>
       <p class="form-footer">
-        Already have an account? <a href="{{ url_for('login') }}">Login here</a>.
+        Already have an account? <a href="{{ url_for('auth.login') }}">Login here</a>.
       </p>
     </section>
   </main>

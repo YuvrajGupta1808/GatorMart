@@ -230,6 +230,32 @@ main {
   text-decoration: underline;
 }
 
+.category-list {
+  list-style: none;
+  padding: 0;
+}
+
+.category-list li {
+  margin: 8px 0;
+}
+
+.category-list a {
+  text-decoration: none;
+  color: #333;
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+
+.category-list a.active {
+  background-color: #febd69;
+  color: #232f3e;
+  font-weight: bold;
+}
+
+.category-list a:hover {
+  background-color: #f0f0f0;
+}
+
 /* Product Area on the right */
 .product-area {
   display: flex;

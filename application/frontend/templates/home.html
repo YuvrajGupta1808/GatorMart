@@ -16,7 +16,7 @@
     <div class="header-container">
       <!-- Left: Logo -->
       <div class="logo">
-        <a href="{{ url_for('home') }}">
+        <a href="{{ url_for('items.home') }}">
           <img src="{{ url_for('static', filename='IMAGES/logo.png') }}" alt="Your Logo">
           <h2>&nbsp;&nbsp;Gator Mart</h2>
         </a>
@@ -24,7 +24,7 @@
 
       <!-- Center: Search Bar -->
       <div class="search-bar">
-        <form action="{{ url_for('search') }}" method="POST" style="display: flex; width: 100%;">
+        <form action="{{ url_for('items.search') }}" method="POST" style="display: flex; width: 100%;">
           <div class="search-category">
             <select name="category">
               <option value="all" selected>All</option>
@@ -48,15 +48,15 @@
       <!-- Right: Nav Links -->
       <div class="nav-links">
         <!-- Account / Dashboard -->
-        <a href="{{ url_for('register') }}">Account / Dashboard</a>
-                <!-- About / Sell Dropdown -->
-                <div class="dropdown">
-                    <button class="dropbtn"><img src="{{ url_for('static', filename='IMAGES/dropdown.png') }}" alt="Product Image"></button>
-                    <div class="dropdown-content">
-                      <a href="{{ url_for('index') }}">About</a>
-                      <a href="{{ url_for('index') }}">Sell</a>
-                    </div>
-                  </div>
+        <a href="{{ url_for('auth.register') }}">Account / Dashboard</a>
+        <!-- About / Sell Dropdown -->
+        <div class="dropdown">
+          <button class="dropbtn"><img src="{{ url_for('static', filename='IMAGES/dropdown.png') }}" alt="Product Image"></button>
+          <div class="dropdown-content">
+            <a href="{{ url_for('pages.index') }}">About</a>
+            <a href="{{ url_for('pages.index') }}">Sell</a>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -77,6 +77,25 @@
           <li><a href="#">Home Appliances</a></li>
           <li><a href="#">Others</a></li>
         </ul>
+        <div class="categories">
+          <h3>Categories</h3>
+          <ul class="category-list">
+              <li><a href="{{ url_for('items.filter_by_category', category='all') }}" 
+                 class="{{ 'active' if current_category == 'all' else '' }}">All Items</a></li>
+              <li><a href="{{ url_for('items.filter_by_category', category='clothing') }}"
+                 class="{{ 'active' if current_category == 'clothing' else '' }}">Clothing</a></li>
+              <li><a href="{{ url_for('items.filter_by_category', category='electronics') }}"
+                 class="{{ 'active' if current_category == 'electronics' else '' }}">Electronics</a></li>
+              <li><a href="{{ url_for('items.filter_by_category', category='books') }}"
+                 class="{{ 'active' if current_category == 'books' else '' }}">Books</a></li>
+              <li><a href="{{ url_for('items.filter_by_category', category='furniture') }}"
+                 class="{{ 'active' if current_category == 'furniture' else '' }}">Furniture</a></li>
+              <li><a href="{{ url_for('items.filter_by_category', category='accessories') }}"
+                 class="{{ 'active' if current_category == 'accessories' else '' }}">Accessories</a></li>
+              <li><a href="{{ url_for('items.filter_by_category', category='stationery') }}"
+                 class="{{ 'active' if current_category == 'stationery' else '' }}">Stationery</a></li>
+          </ul>
+        </div>
       </aside>
   
       <!-- Product Area on the Right -->
