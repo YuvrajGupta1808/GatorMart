@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Create Listing</title>
+  <link
+    href="https://fonts.googleapis.com/css?family=Roboto:400,700|Lato:400,700&display=swap"
+    rel="stylesheet"
+  >
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+  >
+  <!-- Dashboard CSS -->
+  <link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='CSS/dashboard.css') }}"
+  >
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='CSS/create_listing.css') }}"
+  >
+</head>
+</head>
+<body>
+
+      <!-- EXPORT MESSAGES TO JS (again!) -->
+  <script>
+    window.messagesData = "{{ messages | tojson }}";
+    window.STATIC_URL   = "{{ url_for('static', filename='') }}";
+  </script>
+
+    {% include 'navbar.html' %}
+
+    <div class="dashboard">
+    {% include 'sidepanel.html' %}
+    <!-- MAIN PANEL -->
+    <section class="main-panel">
+      <h2 class="form-title">Create a Listing</h2>
+      <form class="listing-form">
+        <div class="field-group">
+          <label for="title">Title:</label>
+          <input type="text" id="title" name="title" required>
+        </div>
+        <div class="field-group">
+          <label for="price">Price:</label>
+          <input type="number" id="price" name="price" step="0.01" required>
+        </div>
+        <div class="field-group full-width">
+          <label for="description">Description:</label>
+          <textarea id="description" name="description" rows="6" required></textarea>
+        </div>
+        <div class="button-group">
+          <button type="button">Choose Images</button>
+          <button type="button">Choose Thumbnail</button>
+          <button type="button">Choose Meeting Place</button>
+        </div>
+        <div class="action-buttons">
+          <button type="submit" class="submit-btn">Post Listing</button>
+          <button type="button" class="cancel-btn">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+  </div>
+  {% include 'footer.html' %}
+
+</body>
+</html>
