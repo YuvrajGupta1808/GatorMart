@@ -140,6 +140,31 @@ def register():
     # If GET request, just show the register form
     return render_template('register.html')
 
+@app.route('/product/<int:product_id>')
+def product_detail(product_id):
+    conn = get_db()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute("SELECT * FROM items WHERE id = %s", (product_id,))
+    product = cursor.fetchone()
+    cursor.close()
+    conn.close()
+
+    if not product:
+        return "Product not found", 404
+
+    return render_template('product.html', product=product)
+
+@app.route('/product', methods=['GET', 'POST'])
+def product():
+    show_warning = False
+
+    if request.method == 'POST':
+        show_warning = True  # User clicked the send button
+
+    return render_template('product.html', show_warning=show_warning)
+
+
+
 
 @app.route('/yuvraj')
 def yuvraj():
