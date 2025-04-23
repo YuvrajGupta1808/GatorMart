@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Home Page</title>
+    <!-- Google Fonts: Roboto (headings) and Lato (body) -->
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,700|Lato:400,700&display=swap" rel="stylesheet">
+    <!-- Link to your CSS file -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/product.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  </head>
+<body>
+  <!-- Header -->
+  {% include 'navbar.html' %}
+
+  <!-- Main Content -->
+  <main class="product-detail-page">
+    <div class="product-container">
+  
+      <!-- Left Image Gallery -->
+      <section class="image-gallery">
+        <div class="thumbnail-list">
+          <img src="{{ url_for('static', filename='IMAGES/thumb1.jpg') }}" alt="Thumb 1" />
+          <img src="{{ url_for('static', filename='IMAGES/thumb2.jpg') }}" alt="Thumb 2" />
+          <img src="{{ url_for('static', filename='IMAGES/thumb3.jpg') }}" alt="Thumb 3" />
+          <img src="{{ url_for('static', filename='IMAGES/thumb4.jpg') }}" alt="Thumb 4" />
+        </div>
+        <img src="{{ url_for('static', filename='itemsimage/keyboard.webp') }}" alt="Main Image" class="main-image" />
+      </section>
+  
+      <!-- Product Info -->
+      <section class="product-info">
+        <h2>Wireless Keyboard</h2>
+        <h4>Description:</h4>
+        <p class="description">
+          Lightly used wireless keyboard. In good working condition with
+           only a couple small scratches.
+        </p>
+      </section>
+  
+      <!-- Seller Info -->
+      <section class="seller-info">
+        <div class="price-section">
+          <h2>$29.99</h2>
+          <div class="seller-profile">
+            <img src="{{ url_for('static', filename='IMAGES/user.png') }}" alt="Seller Image" class="seller-img" />
+            <span>Seller Name</span>
+          </div>
+          <form method="POST" action="{{ url_for('product') }}">
+            <button type="submit" class="message-btn">Send Message</button>
+          </form>
+          
+          {% if show_warning %}
+          <div class="login-warning">
+            Please login or register to send a message.
+          </div>
+          {% endif %}
+          
+        </div>
+      </section>
+  
+    </div>
+  </main>
+  
+  <!-- Footer -->
+  {% include 'footer.html' %}
+
+</body>
+</html>
