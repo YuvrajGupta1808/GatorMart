@@ -5,15 +5,15 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
 }
 
 html, body {
   background-color: #f9f9f9;
   color: #333;
   font-family: 'Lato', sans-serif; /* Body text */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 h1, h2, h3, h4, h5, h6 {
