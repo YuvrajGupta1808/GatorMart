@@ -1,20 +1,37 @@
-from flask import Blueprint, render_template, request, redirect, url_for, session
-from routes.utility import get_db  
+from flask import Blueprint, render_template, request, redirect, url_for, session, current_app
+from routes.utility import get_db
 import mysql.connector
 from mysql.connector import Error
 from routes.utility import detect_category
+from contextlib import contextmanager
 
 items_bp = Blueprint('items', __name__)
 
+@contextmanager
+def get_cursor(dictionary=True):
+    """Context manager for database cursor"""
+    conn = get_db()
+    cursor = conn.cursor(dictionary=dictionary)
+    try:
+        yield cursor
+        conn.commit()
+    except mysql.connector.Error as err:
+        conn.rollback()
+        current_app.logger.error(f"Database error: {err}")
+        raise
+    finally:
+        cursor.close()
+        conn.close()
+
 @items_bp.route('/')
 def home():
-    conn = get_db()
-    cursor = conn.cursor(dictionary=True)
-    cursor.execute("SELECT * FROM items ORDER BY posted_at DESC")
-    items = cursor.fetchall()
-    cursor.close()
-    conn.close()
-    return render_template('home.html', items=items)
+    try:
+        with get_cursor() as cursor:
+            cursor.execute("SELECT * FROM items ORDER BY posted_at DESC")
+            items = cursor.fetchall()
+        return render_template('home.html', items=items)
+    except mysql.connector.Error:
+        return "Error loading items", 500
 
 @items_bp.route('/search', methods=['GET', 'POST'])
 def search():
@@ -22,92 +39,78 @@ def search():
         search_query = request.form['search_query']
         category = request.form['category']
         
-        conn = get_db()
-        cursor = conn.cursor(dictionary=True)
-        
-        if category == 'all':
-            cursor.execute(
-                "SELECT * FROM items WHERE title LIKE %s ORDER BY posted_at DESC", 
-                ('%' + search_query + '%',)
-            )
-        else:
-            cursor.execute(
-                "SELECT * FROM items WHERE title LIKE %s AND category = %s ORDER BY posted_at DESC",
-                ('%' + search_query + '%', category)
-            )
-        
-        items = cursor.fetchall()
-        cursor.close()
-        conn.close()
-        return render_template('home.html', items=items, search_query=search_query, current_category=category)
+        try:
+            with get_cursor() as cursor:
+                if category == 'all':
+                    cursor.execute(
+                        "SELECT * FROM items WHERE title LIKE %s ORDER BY posted_at DESC", 
+                        ('%' + search_query + '%',)
+                    )
+                else:
+                    cursor.execute(
+                        "SELECT * FROM items WHERE title LIKE %s AND category = %s ORDER BY posted_at DESC",
+                        ('%' + search_query + '%', category)
+                    )
+                items = cursor.fetchall()
+            return render_template('home.html', 
+                                items=items, 
+                                search_query=search_query, 
+                                current_category=category)
+        except mysql.connector.Error:
+            return "Error searching items", 500
     return redirect(url_for('items.home'))
 
 @items_bp.route('/item/<int:item_id>')
 def item_detail(item_id):
-    conn = get_db()
-    cursor = conn.cursor(dictionary=True)
-    
     try:
-        # Increment views
-        cursor.execute("UPDATE items SET views = views + 1 WHERE id = %s", (item_id,))
-        conn.commit()
-        
-        # Get item details
-        cursor.execute("SELECT * FROM items WHERE id = %s", (item_id,))
-        item = cursor.fetchone()
-        
-        if item:
-            return render_template('home.html', item=item)
-        else:
-            return "Item not found", 404
+        with get_cursor() as cursor:
+            # Increment views
+            cursor.execute("UPDATE items SET views = views + 1 WHERE id = %s", (item_id,))
             
-    except mysql.connector.Error as err:
-        print("DB Error:", err)
+            # Get item details
+            cursor.execute("SELECT * FROM items WHERE id = %s", (item_id,))
+            item = cursor.fetchone()
+            
+            if item:
+                return render_template('home.html', item=item)
+            return "Item not found", 404
+    except mysql.connector.Error:
         return "Error loading item", 500
-    finally:
-        cursor.close()
-        conn.close()
 
 @items_bp.route('/category/<category>')
 def filter_by_category(category):
-    conn = get_db()
-    cursor = conn.cursor(dictionary=True)
-    
-    if category.lower() == 'all':
-        cursor.execute("SELECT * FROM items ORDER BY posted_at DESC")
-    else:
-        cursor.execute("SELECT * FROM items WHERE category = %s ORDER BY posted_at DESC", (category,))
-    
-    items = cursor.fetchall()
-    cursor.close()
-    conn.close()
-    
-    return render_template('home.html', items=items, current_category=category)
+    try:
+        with get_cursor() as cursor:
+            if category.lower() == 'all':
+                cursor.execute("SELECT * FROM items ORDER BY posted_at DESC")
+            else:
+                cursor.execute(
+                    "SELECT * FROM items WHERE category = %s ORDER BY posted_at DESC", 
+                    (category,)
+                )
+            items = cursor.fetchall()
+        return render_template('home.html', items=items, current_category=category)
+    except mysql.connector.Error:
+        return "Error filtering items", 500
 
 @items_bp.route('/sort/<sort_by>')
 def sort_items(sort_by):
-    conn = get_db()
-    cursor = conn.cursor(dictionary=True)
+    valid_sorts = {
+        'price-low-high': 'price ASC',
+        'price-high-low': 'price DESC',
+        'popularity': 'views DESC',
+        'newest': 'posted_at DESC'
+    }
+    
+    sort_order = valid_sorts.get(sort_by, valid_sorts['newest'])
     
     try:
-        if sort_by == 'price-low-high':
-            cursor.execute("SELECT * FROM items ORDER BY price ASC")
-        elif sort_by == 'price-high-low':
-            cursor.execute("SELECT * FROM items ORDER BY price DESC")
-        elif sort_by == 'popularity':
-            cursor.execute("SELECT * FROM items ORDER BY views DESC")  # Sort by views
-        else:  # newest
-            cursor.execute("SELECT * FROM items ORDER BY posted_at DESC")
-        
-        items = cursor.fetchall()
+        with get_cursor() as cursor:
+            cursor.execute(f"SELECT * FROM items ORDER BY {sort_order}")
+            items = cursor.fetchall()
         return render_template('home.html', items=items, current_sort=sort_by)
-    
-    except mysql.connector.Error as err:
-        print("DB Error:", err)
+    except mysql.connector.Error:
         return "Error sorting items", 500
-    finally:
-        cursor.close()
-        conn.close()
 
 @items_bp.route('/create', methods=['POST'])
 def create_item():
@@ -117,22 +120,15 @@ def create_item():
     title = request.form.get('title')
     description = request.form.get('description')
     price = request.form.get('price')
-    
-    # Automatically detect category
     category = detect_category(title, description)
     
-    conn = get_db()
-    cursor = conn.cursor()
     try:
-        cursor.execute(
-            "INSERT INTO items (title, description, price, category, seller_id) VALUES (%s, %s, %s, %s, %s)",
-            (title, description, price, category, session['user_id'])
-        )
-        conn.commit()
+        with get_cursor() as cursor:
+            cursor.execute(
+                """INSERT INTO items (title, description, price, category, seller_id) 
+                   VALUES (%s, %s, %s, %s, %s)""",
+                (title, description, price, category, session['user_id'])
+            )
         return redirect(url_for('items.home'))
-    except mysql.connector.Error as err:
-        print("DB Error:", err)
+    except mysql.connector.Error:
         return render_template('create_item.html', error="Error creating item.")
-    finally:
-        cursor.close()
-        conn.close()
