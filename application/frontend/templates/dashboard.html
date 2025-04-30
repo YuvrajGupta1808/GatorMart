@@ -4,118 +4,47 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>Dashboard</title>
-  <!-- Google Fonts -->
-  <link
-    href="https://fonts.googleapis.com/css?family=Roboto:400,700|Lato:400,700&display=swap"
-    rel="stylesheet"
-  >
-  <!-- Font Awesome -->
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
-  >
-  <!-- Dashboard CSS -->
-  <link
-    rel="stylesheet"
-    href="{{ url_for('static', filename='CSS/dashboard.css') }}"
-  >
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700|Lato:400,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='CSS/navbar.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='CSS/dashboard.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='CSS/sidepanel.css') }}">
+
+
 </head>
 <body>
 
-  <!-- EXPORT MESSAGES TO JS -->
-    <script>
-        const messagesData = JSON.parse(`{{ messages | tojson | safe }}`);
-        const STATIC_URL = "{{ url_for('static', filename='') }}";
-    </script>
-    
-    {% include 'navbar.html' %}
+  {% include 'navbar.html' %}
 
-  <div class="dashboard">
+  <main style="padding: 0 2rem; margin-top: 1rem; flex: 1;">
+    <div class="dashboard-container">
+      
+      {% include 'sidepanel.html' %}
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-      <nav class="tabs">
-        <div class="tab active" data-target="pane-messages">Messages</div>
-        <div class="tab"        data-target="pane-listings">Listings</div>
-      </nav>
-
-      <div class="tab-content">
-
-        <!-- Messages summary -->
-        <div id="pane-messages" class="tab-pane active">
-          {% if messages %}
-            <ul class="message-list">
-              {% for m in messages %}
-                <li
-                  class="{{ 'unread' if not m.is_read else 'read' }}{% if loop.first %} active{% endif %}"
-                  data-index="{{ loop.index0 }}"
-                >
-                  {{ m.sender_email }} <br> {{ m.item_title }}
-                </li>
-              {% endfor %}
-            </ul>
-          {% else %}
-            <p class="empty">No messages.</p>
-          {% endif %}
+      <section class="profile-content">
+        <div class="profile-header">
+          <div class="profile-image">
+            <form method="POST" action="{{ url_for('upload_profile_picture') }}" enctype="multipart/form-data">
+              <label for="profile-pic-input" style="cursor: pointer;">
+              {% set profile_pic = user.profile_image if user and user.profile_image else 'IMAGES/logo.png' %}
+                <img src="{{ url_for('static', filename=profile_pic) }}" alt="User Profile"> <!--profile pic functionality-->
+              </label>
+              <input id="profile-pic-input" type="file" name="profile_picture" accept="image/*" style="display: none;" onchange="this.form.submit()">
+            </form>
+          </div>  
+          <div class="profile-name">
+            <h2>{{ session.get('display_name', 'Your Profile') }}</h2>
+          </div>
         </div>
-        <!-- Listings summary -->
-        <div id="pane-listings" class="tab-pane">
-                <div class="create-wrapper">
-                    <a href="{{ url_for('create_listing') }}">
-                        <button class="create-btn"> CREATE A LISTING</button>
-                    </a>
-                </div><br>
+
+        <hr style="margin: 2rem 0; border-top: 1px solid #ccc;">
+
+        <div class="product-grid">
           {% if listings %}
-            <ul class="message-list">
-              {% for l in listings %}
-                <li>{{ l.title }}</li>
-              {% endfor %}
-            </ul>
-          {% else %}
-            <p class="empty">No listings.</p>
-          {% endif %}
-        </div>
-
-      </div>
-    </aside>
-
-    <!-- MAIN PANEL -->
-    <section class="main-panel">
-
-      <!-- MESSAGE DETAIL PANEL -->
-      <div id="panel-messages" class="panel active">
-        {% if messages %}
-          {% set m = messages[0] %}
-          <div class="panel-header">
-            Message from <strong>{{ m.sender_email }}</strong> about
-            <em>{{ m.item_title }}</em>
-            <span class="timestamp">({{ m.sent_at.strftime('%Y-%m-%d %H:%M') }})</span>
-          </div>
-          <div class="message-detail-card">
-            <div class="message-image">
-                <img src="{{ url_for('static', filename=m.item_image) }}" alt="{{ m.item_title  }}">            </div>
-            <div class="message-info">
-              <div class="buyer-name">{{ m.sender_email }}</div>
-              <div class="item-name">{{ m.item_title }}</div>
-            </div>
-            <div class="message-content">
-              <p>{{ m.content }}</p>
-            </div>
-          </div>
-        {% else %}
-          <p class="empty">No message selected.</p>
-        {% endif %}
-      </div>
-
-      <!-- LISTINGS DETAIL PANEL -->
-      <div id="panel-listings" class="panel">
-        <div class="panel-header">Your Listings</div>
-        {% if listings %}
-          <div class="product-grid">
             {% for l in listings %}
               <div class="product-card">
                 <div class="product-image">
-                    <img src="{{ url_for('static', filename=l.image_path) }}" alt="{{ l.title }}">
+                  <img src="{{ url_for('static', filename=l.image_path) }}" alt="{{ l.title }}">
                 </div>
                 <div class="card-text">
                   <h3>{{ l.title }}</h3>
@@ -123,59 +52,43 @@
                 </div>
               </div>
             {% endfor %}
-          </div>
-        {% else %}
-          <p class="empty">You haven’t created any listings yet.</p>
-        {% endif %}
-      </div>
+          {% else %}
+            <p class="empty" style="padding: 1rem; font-style: italic; color: #888;">
+              You have no active listings.
+            </p>
+          {% endif %}
+        </div>
 
-    </section>
-  </div>
+      </section>
+    </div>
+  </main>
+
   {% include 'footer.html' %}
 
-  <!-- TABS & MESSAGE CLICK HANDLERS -->
+  {% if request.args.get('registered') == 'true' %}
+    <script>
+      if (!sessionStorage.getItem("loginSuccessShown") && window.location.search.includes("login_success=true")) {
+        alert("Login successful! Welcome back to Gator Mart.");
+        sessionStorage.setItem("loginSuccessShown", true);
+      }
+    </script>
+  {% endif %}
+
   <script>
-    // 1) Sidebar tab toggling
+    // Tab switching in side panel
     document.querySelectorAll('.tab').forEach(tab => {
-      tab.onclick = () => {
-        document.querySelectorAll('.tab, .tab-pane, .panel')
-                .forEach(el => el.classList.remove('active'));
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.message-list').forEach(list => list.style.display = 'none');
         tab.classList.add('active');
-        document.getElementById(tab.dataset.target).classList.add('active');
-        document.getElementById(
-          'panel-' + tab.dataset.target.split('-')[1]
-        ).classList.add('active');
-      };
+        document.getElementById(tab.dataset.target).style.display = 'flex';
+      });
     });
 
-    // 2) Clicking a message in the list swaps detail
-    document.querySelectorAll('.message-list li').forEach(li => {
-      li.addEventListener('click', () => {
-        // highlight
-        document.querySelectorAll('.message-list li')
-                .forEach(el => el.classList.remove('active'));
-        li.classList.add('active');
-
-        // get data
-        const m = messagesData[li.dataset.index];
-
-        // update header
-        document.querySelector('#panel-messages .panel-header').innerHTML =
-          `Message from <strong>${m.sender_email}</strong> about
-           <em>${m.item_title}</em>
-           <span class="timestamp">(${new Date(m.sent_at).toLocaleString()})</span>`;
-
-        // update image
-        const img = document.querySelector('.message-image img');
-        img.src = STATIC_URL + messagesData[li.dataset.index].item_image;
-        img.alt = messagesData[li.dataset.index].item_title;
-
-        // update buyer + title
-        document.querySelector('.buyer-name').textContent = m.sender_email;
-        document.querySelector('.item-name').textContent = m.item_title;
-
-        // update content
-        document.querySelector('.message-content p').textContent = m.content;
+    // Click-to-view message popup
+    document.querySelectorAll('.message-item').forEach(item => {
+      item.addEventListener('click', () => {
+        alert(`Message from: ${item.dataset.sender}\nAbout: ${item.dataset.title}\n\n${item.dataset.content}`);
       });
     });
   </script>

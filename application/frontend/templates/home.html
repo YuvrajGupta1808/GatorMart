@@ -10,11 +10,19 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='CSS/home.css') }}">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
+<!--redundant remove later-->
 <body>
+  {% if request.args.get('registered') == 'true' %}
+  <script>
+    alert("Registration successful! Welcome to Gator Mart."); 
+  </script>
+{% endif %}
+
   {% include 'navbar.html' %}
   <!-- Main Content -->
   <main>
     <div class="main-container">
+      
       <!-- Product Area -->
       <div class="product-area">
         <!-- Sort Section at the top of product side -->

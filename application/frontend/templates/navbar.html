@@ -1,64 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Dashboard</title>
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700|Lato:400,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='CSS/dashboard.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='CSS/navbar.css') }}">
+  <style>
+    :root {
+      --deep-blue: #231161;
+      --gold: #C99700;
+      --pale-gold: #E9D597;
+      --purple: #463077;
+    }
+    .nav-btn {
+      padding: 0.5rem 1rem;
+      margin-left: 1rem;
+      font-size: 1.6vh;
+      background-color: var(--deep-blue);
+      border: 1px solid var(--gold);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      text-decoration: none;
+      color: #fff;
+    }
+    .nav-btn:hover {
+      background-color: var(--gold);
+      color: #231161;
+    }
+    .welcome-msg {
+      font-size: 1.6vh;
+      font-weight: 600;
+      color: var(--deep-blue);
+      margin-right: 1rem;
+    }
+  </style>
+</head>
+<body style="display: flex; flex-direction: column; min-height: 100vh;">
+  
+
   <!-- Header -->
   <header>
     <div class="header-container">
-        <div class="title-section">
-            <h3>Software Engineering Class SFSU Spring 2025 CSC648-03 | Team 5</h3>
-        </div>
-
-        <div class="mobile">
-      <!-- Left: Logo -->
-      <div class="logo">
-        <a href="{{ url_for('home') }}">
-          <img src="{{ url_for('static', filename='IMAGES/logo.png') }}" alt="Your Logo">
-          <h2>&nbsp;&nbsp;Gator Mart</h2>
-        </a>
+      <div class="title-section">
+        <h3>Software Engineering Class SFSU Spring 2025 CSC648-03 | Team 5</h3>
       </div>
 
-      <div class="dropdown">
-        <button class="dropbtn"><img src="{{ url_for('static', filename='IMAGES/dropdown.png') }}" alt="Product Image"></button>
-        <div class="dropdown-content">
-          <a href="{{ url_for('index') }}">About</a>
-          <a href="{{ url_for('index') }}">Sell</a>
+      <div class="mobile">
+        <!-- Left: Logo -->
+        <div class="logo">
+          <a href="{{ url_for('home') }}">
+            <img src="{{ url_for('static', filename='IMAGES/logo.png') }}" alt="Your Logo">
+            <h2>&nbsp;&nbsp;Gator Mart</h2>
+          </a>
         </div>
+
+        <div class="dropdown">
+          <button class="dropbtn"><img src="{{ url_for('static', filename='IMAGES/dropdown.png') }}" alt="Dropdown"></button>
+          <div class="dropdown-content">
+            <a href="{{ url_for('index') }}">About</a>
+            <a href="{{ url_for('create_listing') }}">Sell</a>
+          </div>
         </div>
-        </div>
+      </div>
+
       <!-- Center: Search Bar -->
       <div class="search-bar">
-      <form action="{{ url_for('home') }}" method="POST" style="display: flex; width: 100%;">
-        <div class="search-category">
-          <select name="category">
-            <option value="all" {% if category_filter == 'all' %}selected{% endif %}>All</option>
-            <option value="Books" {% if category_filter == 'Books' %}selected{% endif %}>Books</option>
-            <option value="Electronics" {% if category_filter == 'Electronics' %}selected{% endif %}>Electronics</option>
-            <option value="Clothing" {% if category_filter == 'Clothing' %}selected{% endif %}>Clothing</option>
-            <option value="Stationery" {% if category_filter == 'Stationery' %}selected{% endif %}>Stationery</option>
-            <option value="Home Appliances" {% if category_filter == 'Home Appliances' %}selected{% endif %}>Home Appliances</option>
-            <option value="Furniture" {% if category_filter == 'Furniture' %}selected{% endif %}>Furniture</option>
-            <option value="Accessories" {% if category_filter == 'Accessories' %}selected{% endif %}>Accessories</option>
-          </select>
-        </div>
-        <input type="text" name="search_query" placeholder="Search..." value="{{ search_query }}">
-        <button type="submit" class="search-btn">
-          <i class="fa fa-search" src="{{ url_for('static', filename='IMAGES/search-icon.png') }}"></i>
-        </button>
-      </form>
+        <form action="{{ url_for('home') }}" method="POST" style="display: flex; width: 100%;">
+          <div class="search-category">
+            <select name="category">
+              <option value="all" {% if category_filter == 'all' %}selected{% endif %}>All</option>
+              <option value="Books" {% if category_filter == 'Books' %}selected{% endif %}>Books</option>
+              <option value="Electronics" {% if category_filter == 'Electronics' %}selected{% endif %}>Electronics</option>
+              <option value="Clothing" {% if category_filter == 'Clothing' %}selected{% endif %}>Clothing</option>
+              <option value="Stationery" {% if category_filter == 'Stationery' %}selected{% endif %}>Stationery</option>
+              <option value="Home Appliances" {% if category_filter == 'Home Appliances' %}selected{% endif %}>Home Appliances</option>
+              <option value="Furniture" {% if category_filter == 'Furniture' %}selected{% endif %}>Furniture</option>
+              <option value="Accessories" {% if category_filter == 'Accessories' %}selected{% endif %}>Accessories</option>
+            </select>
+          </div>
+          <input type="text" name="search_query" placeholder="Search..." value="{{ search_query }}">
+          <button type="submit" class="search-btn">
+            <i class="fa fa-search"></i>
+          </button>
+        </form>
       </div>
 
       <!-- Right: Nav Links -->
       <div class="nav-links">
-        <!-- Account / Dashboard -->
-        <a href="{{ url_for('register') }}">Account / Dashboard</a>
-        <a href="{{ url_for('index') }}">About</a>
-        <a href="{{ url_for('dashboard') }}">Sell</a>
-                <!-- About / Sell Dropdown -->
-                <!--<div class="dropdown">
-                    <button class="dropbtn"><img src="{{ url_for('static', filename='IMAGES/dropdown.png') }}" alt="Product Image"></button>
-                    <div class="dropdown-content">
-                      <a href="{{ url_for('index') }}">About</a>
-                      <a href="{{ url_for('index') }}">Sell</a>
-                    </div>
-                </div> -->
-      </div>
+  {% if session.get('user_id') %}
+    <span class="welcome-msg"> Hello, {{ session.get('display_name', 'User') }}</span>
+    <a href="{{ url_for('dashboard') }}" class="nav-btn">Dashboard</a>
+    <a href="{{ url_for('create_listing') }}" class="nav-btn">Sell</a>
+    <a href="{{ url_for('logout') }}" class="nav-btn">Logout</a>
+  {% else %}
+    <a href="{{ url_for('login') }}" class="nav-btn">Login / Register</a>
+    <a href="{{ url_for('login') }}" class="nav-btn">Sell</a>
+  {% endif %}
+  <a href="{{ url_for('index') }}" class="nav-btn">About</a>
+</div>
     </div>
-  </header>
-  <link rel="stylesheet" href="{{ url_for('static', filename='CSS/navbar.css') }}">
+
+<main style="padding: 0 2rem; margin-top: 1rem;">
+  {% block content %}
+  <!-- Page-specific content will go here -->
+  {% endblock %}
+</main>
+
+  {% if request.args.get('registered') == 'true' %}
+    <script>
+  if (!sessionStorage.getItem("loginSuccessShown") && window.location.search.includes("login_success=true")) {
+    alert("Login successful! Welcome back to Gator Mart.");
+    sessionStorage.setItem("loginSuccessShown", true);
+  }
+</script>
+  {% endif %}
+
+  
+  <script>
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.message-list').forEach(list => list.style.display = 'none');
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.target).style.display = 'block';
+      });
+    });
+  </script>
+</body>
+</html>

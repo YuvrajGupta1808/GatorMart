@@ -180,3 +180,18 @@ h1, h2, h3, h4, h5, h6 {
       transition: none !important;
   }
 }
+/* UX Improvements*/
+.requirement {
+  font-size: 0.85rem;
+  color: red;
+  margin-top: 5px;
+  transition: color 0.3s ease;
+}
+
+.requirement.valid {
+  color: green;
+}
+#password-requirements p,
+#match-message {
+  margin-left: 0.2rem;
+}

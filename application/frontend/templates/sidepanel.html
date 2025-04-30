@@ -1,114 +1,34 @@
-{# templates/sidepanel.html #}
 <aside class="sidebar">
-  <nav class="tabs">
-    <div
-      class="tab {% if active_tab=='messages' %}active{% endif %}"
-      data-target="pane-messages"
-    >Messages</div>
-    <div
-      class="tab {% if active_tab=='listings' %}active{% endif %}"
-      data-target="pane-listings"
-    >Listings</div>
-  </nav>
+  <div class="tabs">
+    <div class="tab active" data-target="buying-messages">Buying</div>
+    <div class="tab" data-target="selling-messages">Selling</div>
+  </div>
 
-  <div class="tab-content">
-
-    <!-- Messages list -->
-    <div
-      id="pane-messages"
-      class="tab-pane {% if active_tab=='messages' %}active{% endif %}"
-    >
-      {% if messages %}
-        <ul class="message-list">
-          {% for m in messages %}
-            <li
-              class="
-                {{ 'unread' if not m.is_read else 'read' }}
-                {% if loop.first and active_tab=='messages' %}active{% endif %}
-              "
-              data-index="{{ loop.index0 }}"
-            >
-              {{ m.sender_email }}<br>{{ m.item_title }}
-            </li>
-          {% endfor %}
-        </ul>
-      {% else %}
-        <p class="empty">No messages.</p>
-      {% endif %}
-    </div>
-
-    <!-- Listings list + “Create” button -->
-    <div
-      id="pane-listings"
-      class="tab-pane {% if active_tab=='listings' %}active{% endif %}"
-    >
-      <div class="create-wrapper">
-        <a href="{{ url_for('create_listing') }}">
-          <button class="create-btn">CREATE A LISTING</button>
-        </a>
+  <div id="buying-messages" class="message-list">
+    {% for m in messages if m.is_buying %}
+      <div class="message-item"
+           data-sender="{{ m.sender_name }}"
+           data-title="{{ m.item_title }}"
+           data-content="{{ m.content }}">
+        <strong>{{ m.sender_name }}</strong> <br>
+        <span>{{ m.item_title }}</span>
       </div>
+    {% else %}
+      <p class="empty">No buying messages</p>
+    {% endfor %}
+  </div>
 
-      {% if listings %}
-        <ul class="message-list">
-          {% for l in listings %}
-            <li
-              {% if loop.first and active_tab=='listings' %}class="active"{% endif %}
-            >
-              {{ l.title }}
-            </li>
-          {% endfor %}
-        </ul>
-      {% else %}
-        <p class="empty">No listings.</p>
-      {% endif %}
-    </div>
-
+  <div id="selling-messages" class="message-list" style="display: none;">
+    {% for m in messages if not m.is_buying %}
+      <div class="message-item"
+           data-sender="{{ m.sender_name }}"
+           data-title="{{ m.item_title }}"
+           data-content="{{ m.content }}">
+        <strong>{{ m.sender_name }}</strong> <br>
+        <span>{{ m.item_title }}</span>
+      </div>
+    {% else %}
+      <p class="empty">No selling messages</p>
+    {% endfor %}
   </div>
 </aside>
-
-<script>
-document.addEventListener('DOMContentLoaded', ()=> {
-  // 1) Tab toggling
-  document.querySelectorAll('.tabs .tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      document.querySelectorAll('.tabs .tab, .tab-pane').forEach(el=>{
-        el.classList.remove('active');
-      });
-      tab.classList.add('active');
-      document.getElementById(tab.dataset.target).classList.add('active');
-    });
-  });
-
-  // 2) Message‐click updating (only if messagesData is defined)
-  if (window.messagesData) {
-    document.querySelectorAll('#pane-messages .message-list li')
-      .forEach(el => el.addEventListener('click', () => {
-        // highlight
-        document.querySelectorAll('#pane-messages .message-list li')
-          .forEach(i => i.classList.remove('active'));
-        el.classList.add('active');
-
-        // grab record
-        const m = window.messagesData[el.dataset.index];
-
-        // update header
-        document.querySelector('#panel-messages .panel-header').innerHTML =
-          `Message from <strong>${m.sender_email}</strong> about
-           <em>${m.item_title}</em>
-           <span class="timestamp">
-             (${new Date(m.sent_at).toLocaleString()})
-           </span>`;
-
-        // update image
-        const img = document.querySelector('.message-image img');
-        img.src = window.STATIC_URL + m.item_image;
-        img.alt = m.item_title;
-
-        // update buyer/title/content
-        document.querySelector('.buyer-name').textContent = m.sender_email;
-        document.querySelector('.item-name').textContent  = m.item_title;
-        document.querySelector('.message-content p').textContent = m.content;
-      }));
-  }
-});
-</script>
