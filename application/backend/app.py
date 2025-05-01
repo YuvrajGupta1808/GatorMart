@@ -6,6 +6,7 @@ from flask import (
     Flask, render_template, request,
     redirect, url_for, session, g, jsonify
 )
+from flask import abort
 import mysql.connector
 from mysql.connector import Error
 from dotenv import load_dotenv
@@ -213,7 +214,7 @@ def register():
                 (email, hashed_password)
             )
             conn.commit()
-            return redirect(url_for('items.home'))
+            return redirect(url_for('home'))
         except mysql.connector.Error as err:
             print("DB Error:", err)
             return render_template('register.html', error="Registration error.")
@@ -374,19 +375,38 @@ def sort_items(sort_by):
         cursor.close()
         conn.close()
 
-@app.route('/product/<int:product_id>')
+@app.route('/product/<int:product_id>', methods=['GET', 'POST'])
 def product_detail(product_id):
+    # 1) fetch product + category + seller email
     conn = get_db()
     cursor = conn.cursor(dictionary=True)
-    cursor.execute("SELECT * FROM items WHERE id = %s", (product_id,))
+    cursor.execute("""
+        SELECT
+          i.*,
+          c.name  AS category_name,
+          u.email AS seller_email
+        FROM items i
+        LEFT JOIN categories c ON i.category_id = c.id
+        LEFT JOIN users      u ON i.user_id     = u.id
+        WHERE i.id = %s
+    """, (product_id,))
     product = cursor.fetchone()
     cursor.close()
     conn.close()
 
     if not product:
-        return "Product not found", 404
+        abort(404)
 
-    return render_template('product.html', product=product)
+    # 2) Handle "Send Message" click
+    show_warning = False
+    if request.method == 'POST':
+        # always show warning for now
+        show_warning = True
+
+    # 3) Render template with both product data and warning flag
+    return render_template('product.html',
+                           product=product,
+                           show_warning=show_warning)
 
 @app.route('/product', methods=['GET', 'POST'])
 def product():
