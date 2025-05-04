@@ -59,27 +59,27 @@ body {
 
 /*               HEADINGS                */
 h1 {
-    font-size: 3vw;
+    font-size:inherit;
     margin: 0;
     font-weight: bold;
     color: var(--black);
 }
 
 h2 {
-    font-size: 1.7vw;
+    font-size: inherit;
     font-weight: 500;
     color: var(--heading-color);
     margin-bottom: 15px;
 }
 
 h3 {
-    font-size: 1.5vw;
+    font-size: inherit;
     line-height: 1.6;
     color: var(--white);
 }
 
 p {
-    font-size: 1.5vw;
+    font-size: inherit;
     line-height: 1.6;
     color: #444;
 }
@@ -88,7 +88,7 @@ p {
     position: absolute;
     top: 20px;
     right: 30px;
-    font-size: 1.2vw;
+    font-size:inherit;
     text-decoration: none;
     color: #000000;
     transition: 0.3s;
@@ -108,7 +108,7 @@ p {
     border-radius: 8px;
     display: inline-block;
     text-decoration: none;
-    font-size: 1rem;
+    font-size: inherit;
     text-align: center;
     width: 50%;
     transition: var(--transition-speed);
@@ -137,4 +137,36 @@ p {
 
 .social-icons img:hover {
     transform: scale(1.1);
+}
+/* Responsive Design */
+@media (max-width: 900px) {
+    body {
+        height: auto;
+    }
+
+    .container {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .left-section {
+        height: auto;
+    }
+
+    .profile-image {
+        height: auto;
+    }
+
+    .right-section {
+        height: auto;
+        padding: 10px;
+    }
+
+    h1, h2, h3, p, .back-button, .btn {
+        font-size: inherit; /* Maintain text size */
+    }
+
+    .social-icons img {
+        width: 10vw; /* Adjust icon size for smaller screens */
+    }
 }

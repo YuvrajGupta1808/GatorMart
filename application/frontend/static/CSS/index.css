@@ -20,7 +20,7 @@ body {
 }
 
 .title h3 {
-    font-size: 4vw;
+    font-size: inherit;
     font-family: 'Lato', sans-serif; /* Lato for headings */
     font-weight: 700;
     color: #000;
@@ -28,7 +28,7 @@ body {
 }
 
 .title h2 {
-    font-size: 1.8vw;
+    font-size: inherit;
     font-family: 'Lato', sans-serif; /* Lato for subheadings */
     font-weight: 500;
     color: #666;
@@ -71,7 +71,7 @@ body {
     align-items: center;
     text-decoration: none;
     color: #000;
-    font-size: 1.2vw;
+    font-size: inherit;
     font-family: 'Roboto', sans-serif; /* Roboto for member names */
     font-weight: 500;
     transition: transform 0.3s ease-in-out;
@@ -79,8 +79,8 @@ body {
 
 /* 🖼 Fixed Size Profile Images */
 .member img {
-    width: 15vw;
-    height: 15vw;
+    width: 200px;
+    height: 200px;
     border-radius: 50%;
     object-fit: cover;
     border: 4px solid transparent;
@@ -94,7 +94,15 @@ body {
 /* ✨ Additional Styling for a Polished Look */
 p {
     font-family: 'Roboto', sans-serif;
-    font-size: 1.8vw;
+    font-size: inherit;
     color: #444;
     line-height: 1.6;
+}
+
+/* 📱 Responsive Design for Small Screens */
+@media (max-width: 700px) {
+    .team-row {
+        flex-direction: column;
+        gap: 2vw; /* Adjust vertical gap for single column */
+    }
 }
