@@ -28,7 +28,7 @@
 
       <!-- EXPORT MESSAGES TO JS (again!) -->
   <script>
-    window.messagesData = "{{ messages | tojson }}";
+    window.messagesData = {{ messages | tojson | safe }} || [];
     window.STATIC_URL   = "{{ url_for('static', filename='') }}";
   </script>
 

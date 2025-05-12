@@ -25,7 +25,7 @@
           <!-- Sort Section at the top of product side -->
           <div class="sort-section">
             <label for="sort-by">Sort by:</label>
-            <select id="sort-by" onchange="location = this.dataset.base + this.value;" data-base="{{ url_for('sort_items', sort_by='') }}">
+            <select id="sort-by" onchange="location = this.dataset.base + this.value;" data-base="{{ url_for('product.sort_items', sort_by='') }}">
               <option value="newest" {% if current_sort == 'newest' %}selected{% endif %}>Newest</option>
               <option value="popularity" {% if current_sort == 'popularity' %}selected{% endif %}>Popularity</option>
               <option value="price-low-high" {% if current_sort == 'price-low-high' %}selected{% endif %}>Price (Low to High)</option>
@@ -38,7 +38,7 @@
         <section class="product-grid">
             {% for item in items %}
             <div class="product-card">
-              <a href="{{ url_for('product_detail', product_id=item.id) }}">
+              <a href="{{ url_for('product.product_detail', product_id=item.id) }}">
               <img src="{{ url_for('static', filename=item.image_path) }}" alt="{{ item.title }}">
               </a>
               <div class="card-text">

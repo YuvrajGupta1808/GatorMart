@@ -44,7 +44,7 @@
         </div>
         <!-- Post back to the same URL -->
             <form method="POST"
-                  action="{{ url_for('product_detail', product_id=product.id) }}">
+                  action="{{ url_for('product.product_detail', product_id=product.id) }}">
               <button type="submit" class="message-btn">
                 Send Message
               </button>

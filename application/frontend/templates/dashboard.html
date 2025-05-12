@@ -61,7 +61,7 @@
         <!-- Listings summary -->
         <div id="pane-listings" class="tab-pane">
                 <div class="create-wrapper">
-                    <a href="{{ url_for('create_listing') }}">
+                    <a href="{{ url_for('dashboard.create_listing') }}">
                         <button class="create-btn"> CREATE A LISTING</button>
                     </a>
                 </div><br>
@@ -100,6 +100,14 @@
             </div>
             <div class="message-content">
               <p>{{ m.content }}</p>
+            </div>
+            <div class="message-reply">
+                <form id="replyForm" class="reply-form">
+                    <input type="hidden" name="receiver_id" value="{{ m.sender_id }}">
+                    <input type="hidden" name="item_id" value="{{ m.item_id }}">
+                    <textarea name="content" placeholder="Type your reply..." required></textarea>
+                    <button type="submit">Send Reply</button>
+                </form>
             </div>
           </div>
         {% else %}
@@ -177,6 +185,30 @@
         // update content
         document.querySelector('.message-content p').textContent = m.content;
       });
+    });
+
+    document.getElementById('replyForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        
+        try {
+            const response = await fetch("{{ url_for('dashboard.send_message') }}", {
+                method: 'POST',
+                body: new FormData(form)
+            });
+            
+            if (response.ok) {
+                form.reset();
+                // Optionally refresh messages
+                location.reload();
+            } else {
+                const data = await response.json();
+                alert(data.error || 'Error sending message');
+            }
+        } catch (err) {
+            console.error(err);
+            alert('Error sending message');
+        }
     });
   </script>
 </body>

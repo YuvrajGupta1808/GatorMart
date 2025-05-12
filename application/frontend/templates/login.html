@@ -18,7 +18,7 @@
   <main>
     <section class="form-section">
       <h1>Login</h1>
-      <form action="{{ url_for('login') }}" method="post">
+      <form action="{{ url_for('auth.login') }}" method="post">
         {% if error %}
         <div class="error-message" style="color: red; margin-bottom: 15px; text-align: center;">
             {{ error }}
@@ -33,12 +33,12 @@
           <input type="password" id="password" name="password" placeholder="Enter password" required>
         </div>
         <div class="form-links">
-          <a href="{{ url_for('login') }}">Forgot Password?</a>
+          <a href="{{ url_for('auth.login') }}">Forgot Password?</a>
         </div>
         <button type="submit" class="btn">Login</button>
       </form>
       <p class="form-footer">
-        Don't have an account? <a href="{{ url_for('register') }}">Register here</a>.
+        Don't have an account? <a href="{{ url_for('auth.register') }}">Register here</a>.
       </p>
     </section>
   </main>
