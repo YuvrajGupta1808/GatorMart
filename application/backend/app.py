@@ -310,10 +310,19 @@ def create_listing():
 
     return render_template("create_listing.html", messages=messages, listings=listings, active_tab="listings")
 
-@app.route("/delete_listing/<int:id>")
+@app.route("/delete_listing/<int:id>", methods=["POST"])
 def delete_listing(id):
-    # TODO: implement actual deletion logic
-    return redirect(url_for("dashboard"))
+    user_id = session.get("user_id")
+    if not user_id:
+        return redirect(url_for("login"))
+
+    conn = get_db()
+    cursor = conn.cursor()
+    cursor.execute("DELETE FROM items WHERE id = %s AND user_id = %s", (id, user_id))
+    conn.commit()
+    cursor.close()
+
+    return jsonify({"success": True})
 
 @app.route('/sort/<sort_by>')
 def sort_items(sort_by):
