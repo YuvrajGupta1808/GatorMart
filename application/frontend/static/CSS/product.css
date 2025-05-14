@@ -2,31 +2,36 @@
 /* Base Reset & Font Styling     */
 /* ============================= */
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-  
-  html, body {
-    background-color: #f5f6f8;
-    color: #333;
-    font-family: 'Lato', sans-serif;
-    min-height: 100vh;
-    width: 100%;
-  }
-  
-  /* Headings */
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Roboto', sans-serif;
-    color: #222;
-  }
-  
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  background-color: #f5f6f8;
+  color: #333;
+  font-family: 'Lato', sans-serif;
+  min-height: 100vh;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Roboto', sans-serif;
+  color: #222;
+}
+
 /* ============================= */
 /* Full-Width Main Container     */
 /* ============================= */
 .product-detail-page {
-  width: 100%;
-  padding: 8rem 6%;
+  padding: 2rem 6%;
+  flex: 1; /* take remaining space */
+  display: flex;
+  flex-direction: column;
+  justify-content: stretch;
 }
 
 /* ============================= */
@@ -37,6 +42,8 @@
   grid-template-columns: 1fr 1.2fr 0.8fr;
   gap: 2rem;
   align-items: start;
+  min-height: 100%;
+  max-width: 90%;
 }
 
 /* ============================= */
@@ -45,6 +52,7 @@
 .image-gallery {
   display: flex;
   gap: 1rem;
+  padding-right: 2rem;
 }
 
 .thumbnail-list {
@@ -70,11 +78,10 @@
 /* Make the main image fill the entire left column */
 .main-image {
   width: 100%;
-  height: auto;
-  max-height: none;
+  aspect-ratio: 1/1;
   object-fit: contain;
-  border-radius: 4px;
   background-color: #fafafa;
+  border-radius: 4px;
 }
 
 /* ============================= */
@@ -83,7 +90,7 @@
 .product-info {
   display: flex;
   flex-direction: column;
-  margin-left: 5rem;
+  margin-left: 3rem;
 }
 
 .product-info h2 {
@@ -91,12 +98,16 @@
   margin-bottom: 0.5rem;
   border-bottom: 1px solid #eee;
   padding-bottom: 0.5rem;
+  align-self: stretch;
 }
 
+.product-info, .seller-info {
+  align-self: stretch; /* makes children stretch vertically */
+}
 .product-info .description {
-  font-size: 1rem;
+  font-size: 1.1rem;
   line-height: 1.6;
-  margin-bottom: 1rem;
+  /* margin-bottom: 1rem; */
   color: #555;
 }
 
@@ -105,7 +116,7 @@
   padding-left: 0;
 }
 .details-list li {
-  font-size: 0.95rem;
+  font-size: 1rem;
   margin-bottom: 0.5rem;
   display: flex;
   align-items: center;
@@ -123,6 +134,8 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  border-left: 1px solid #ddd;
+  padding-left: 2rem;
 }
 
 .price-email {
@@ -170,68 +183,6 @@
   color: #a85d00;
 }
 
-.message-reply {
-  grid-column: 1 / -1;
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid #eee;
-}
-
-.reply-form {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.reply-form textarea {
-  width: 100%;
-  min-height: 100px;
-  padding: 0.75rem;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  resize: vertical;
-  font-family: inherit;
-}
-
-.reply-form button {
-  align-self: flex-end;
-  padding: 0.5rem 1rem;
-  background: #333;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.reply-form button:hover {
-  background: #444;
-}
-
-.message-thread {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.message-bubble {
-  max-width: 80%;
-  padding: 0.75rem;
-  border-radius: 1rem;
-}
-
-.message-bubble.sent {
-  align-self: flex-end;
-  background: #333;
-  color: white;
-}
-
-.message-bubble.received {
-  align-self: flex-start;
-  background: #f0f0f0;
-}
-
-
 /* ============================= */
 /* Responsive Adjustments        */
 /* ============================= */
@@ -252,5 +203,15 @@
   }
   .image-gallery, .product-info, .seller-info {
     margin-bottom: 1.5rem;
+  }
+  .seller-info {
+    margin-left: 1rem;
+  }
+  .main-image {
+    width: 100%;
+    max-width: 350px;
+    aspect-ratio: 1/1;
+    display: block;
+    margin: 0 auto;
   }
 }
