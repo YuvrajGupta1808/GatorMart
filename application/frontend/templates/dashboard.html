@@ -16,15 +16,9 @@
 
   <div class="dashboard-wrapper">
 
-    <!-- Top right profile pic -->
+   
     <div class="dashboard-header">
-      <form method="POST" action="{{ url_for('upload_profile_picture') }}" enctype="multipart/form-data">
-        <label for="profile-pic-input" class="profile-avatar" style="cursor: pointer;">
-          {% set profile_pic = user.profile_image if user and user.profile_image else 'IMAGES/user.png' %}
-          <img src="{{ url_for('static', filename=profile_pic) }}" alt="Profile">
-        </label>
-        <input id="profile-pic-input" type="file" name="profile_picture" accept="image/*" style="display: none;" onchange="this.form.submit()">
-      </form>
+      <a href="{{ url_for('create_listing') }}" class="create-listing-btn">+ Create Listing</a>
     </div>
 
     <!-- Tab Buttons -->
@@ -34,22 +28,23 @@
     </div>
 
     <!-- Tab Content: Messages -->
-    <div id="messages" class="tab-content active">
+    <div id="messages" class="tab-content active">`
       {% if messages %}
       <ul class="message-list">
         {% for m in messages %}
-          <li class="message-item" data-id="{{ m.id }}">
-            <div class="message-summary">
-              <strong>{{ m.sender_name }}</strong> — {{ m.item_title }}
+        <li class="message-item" data-id="{{ m.id }}">
+          <div class="message-flex">
+            <div class="message-image">
+              <img src="{{ url_for('static', filename=m.item_image) }}" alt="{{ m.item_title }}">
             </div>
-            <div class="message-details" style="display: none;">
-              <button class="close-msg" aria-label="Close Message">&times;</button>
+            <div class="message-details expanded">
               <p><strong>From:</strong> {{ m.sender_name }} ({{ m.sender_email }})</p>
               <p><strong>About:</strong> {{ m.item_title }}</p>
               <p><strong>Message:</strong><br>{{ m.content }}</p>
               <p><strong>Date:</strong> {{ m.sent_at.strftime('%Y-%m-%d %H:%M') }}</p>
             </div>
-          </li>
+          </div>
+        </li>
         {% endfor %}
       </ul>
       {% else %}
@@ -95,12 +90,6 @@
         document.getElementById(btn.dataset.tab).classList.add("active");
       });
     });
-
-    // Expand/Collapse message
-    document.querySelectorAll('.message-item').forEach(item => {
-      const summary = item.querySelector('.message-summary');
-      const details = item.querySelector('.message-details');
-      const closeBtn = item.querySelector('.close-msg');
 
       summary.addEventListener('click', () => {
         document.querySelectorAll('.message-details').forEach(d => d.style.display = 'none');

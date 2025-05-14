@@ -175,13 +175,23 @@ footer {
 .message-list {
   list-style: none;
   padding: 0;
+  margin: 0;
 }
 
 .message-item {
   border-bottom: 1px solid #ccc;
-  padding: 10px;
-  cursor: pointer;
-  position: relative;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.message-details {
+  background: #f9f9f9;
+  padding: 16px;
+  border-radius: 5px;
+  font-size: 0.95rem;
 }
 
 .message-item:hover {
@@ -192,12 +202,6 @@ footer {
   font-weight: bold;
 }
 
-.message-details {
-  margin-top: 10px;
-  background: #f9f9f9;
-  padding: 10px;
-  border-radius: 5px;
-}
 
 .close-msg {
   position: absolute;
@@ -222,6 +226,33 @@ footer {
   color: red;
 }
 
+.message-flex {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.message-image img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border: 2px solid var(--pale-gold);
+  border-radius: 4px;
+}
+.create-listing-btn {
+  padding: 0.6rem 1.2rem;
+  background-color: var(--gold);
+  color: white;
+  font-weight: bold;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: background-color 0.3s ease;
+}
+
+.create-listing-btn:hover {
+  background-color: #b38700;
+}
 .delete-btn:hover {
   color: darkred;
 }
