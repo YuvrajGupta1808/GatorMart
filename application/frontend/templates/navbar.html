@@ -1,16 +1,16 @@
-<!-- Header -->
-<header>
-  <div class="header-container">
-    <div class="title-section">
-      <h3>Software Engineering Class SFSU Spring 2025 CSC648-03 | Team 5</h3>
-    </div>
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+        <div class="title-section">
+            <h3>Software Engineering Class SFSU Spring 2025 CSC648-03 | Team 5</h3>
+        </div>
 
-    <div class="mobile">
+        <div class="mobile">
       <!-- Left: Logo -->
       <div class="logo">
         <a href="{{ url_for('main.home') }}">
           <img src="{{ url_for('static', filename='IMAGES/logo.png') }}" alt="Your Logo">
-          <h2>&nbsp;&nbsp;Gator Mart</h2>
+          <h2 class="nav">&nbsp;&nbsp;Gator Mart</h2>
         </a>
       </div>
 
@@ -18,13 +18,13 @@
         <button class="dropbtn"><img src="{{ url_for('static', filename='IMAGES/dropdown.png') }}" alt="Product Image"></button>
         <div class="dropdown-content">
           <a href="{{ url_for('main.index') }}">About</a>
-          <a href="{{ url_for('dashboard.dashboard') }}">Sell</a>
+          <a href="{{ url_for('dashboard.create_listing') }}">Sell</a>
+          <a href="{{ url_for('dashboard.dashboard') }}">Dashboard</a>
         </div>
-      </div>
-    </div>
-
-    <!-- Center: Search Bar -->
-    <div class="search-bar">
+        </div>
+        </div>
+      <!-- Center: Search Bar -->
+      <div class="search-bar">
       <form action="{{ url_for('main.home') }}" method="POST" style="display: flex; width: 100%;">
         <div class="search-category">
           <select name="category">
@@ -43,15 +43,15 @@
           <i class="fa fa-search" src="{{ url_for('static', filename='IMAGES/search-icon.png') }}"></i>
         </button>
       </form>
-    </div>
+      </div>
 
-    <!-- Right: Nav Links -->
-    <div class="nav-links">
-      <!-- Account / Dashboard -->
-      <a href="{{ url_for('auth.register') }}">Account / Dashboard</a>
-      <a href="{{ url_for('main.index') }}">About</a>
-      <a href="{{ url_for('dashboard.dashboard') }}">Sell</a>
+      <!-- Right: Nav Links -->
+      <div class="nav-links">
+        <!-- Account / Dashboard -->
+        <a href="{{ url_for('main.index') }}">About</a>
+        <a href="{{ url_for('dashboard.create_listing') }}">Sell</a>
+        <a href="{{ url_for('dashboard.dashboard') }}">Dashboard</a>
+      </div>
     </div>
-  </div>
-</header>
-<link rel="stylesheet" href="{{ url_for('static', filename='CSS/navbar.css') }}">
+  </header>
+  <link rel="stylesheet" href="{{ url_for('static', filename='CSS/navbar.css') }}">
