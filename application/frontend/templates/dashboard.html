@@ -15,6 +15,11 @@
   {% include 'navbar.html' %}
 
   <div class="dashboard-wrapper">
+    
+    <div class="dashboard-header">
+      <a href="{{ url_for('dashboard.create_listing') }}" class="create-listing-btn">+ Create Listing</a>
+    </div>
+
     <!-- Tab Buttons -->
     <div class="dashboard-tabs">
       <button class="dash-tab active" data-tab="messages">Messages</button>
@@ -26,18 +31,19 @@
       {% if messages %}
       <ul class="message-list">
         {% for m in messages %}
-          <li class="message-item" data-id="{{ m.id }}">
-            <div class="message-summary">
-              <strong>{{ m.sender_name }}</strong> — {{ m.item_title }}
+        <li class="message-item" data-id="{{ m.id }}">
+          <div class="message-flex">
+            <div class="message-image">
+              <img src="{{ url_for('static', filename=m.item_image) }}" alt="{{ m.item_title }}">
             </div>
-            <div class="message-details" style="display: none;">
-              <button class="close-msg" aria-label="Close Message">&times;</button>
-              <p><strong>From:</strong> {{ m.sender_name }} ({{ m.sender_email }})</p>
+            <div class="message-details expanded">
+              <p><strong>From:</strong> {{ m.sender_email }} </p>
               <p><strong>About:</strong> {{ m.item_title }}</p>
               <p><strong>Message:</strong><br>{{ m.content }}</p>
               <p><strong>Date:</strong> {{ m.sent_at.strftime('%Y-%m-%d %H:%M') }}</p>
             </div>
-          </li>
+          </div>
+        </li>
         {% endfor %}
       </ul>
       {% else %}
@@ -72,6 +78,7 @@
   </div>
 
   {% include 'footer.html' %}
+
   <script>
     // Tab Switching
     document.querySelectorAll(".dash-tab").forEach(btn => {
@@ -83,12 +90,6 @@
       });
     });
 
-    // Expand/Collapse message
-    document.querySelectorAll('.message-item').forEach(item => {
-      const summary = item.querySelector('.message-summary');
-      const details = item.querySelector('.message-details');
-      const closeBtn = item.querySelector('.close-msg');
-
       summary.addEventListener('click', () => {
         document.querySelectorAll('.message-details').forEach(d => d.style.display = 'none');
         details.style.display = 'block';
@@ -98,7 +99,7 @@
         e.stopPropagation();
         details.style.display = 'none';
       });
-    });
+    ;
 
     // Delete Listing
     document.querySelectorAll(".delete-btn").forEach(button => {
