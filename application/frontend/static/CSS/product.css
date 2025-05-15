@@ -26,7 +26,9 @@
   /* ============================= */
   .product-detail-page {
     width: 100%;
-    padding: 8rem 6%;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
   }
   
   /* ============================= */
@@ -34,8 +36,12 @@
   /* ============================= */
   .product-container {
     display: grid;
-    grid-template-columns: 1fr 1.2fr 0.8fr;
+    grid-template-columns: 1fr 2fr 1fr;
     gap: 2rem;
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     align-items: start;
   }
   
@@ -45,6 +51,7 @@
   .image-gallery {
     display: flex;
     gap: 1rem;
+    text-align: center;
   }
   
   .thumbnail-list {
@@ -71,6 +78,7 @@
   .main-image {
     width: 100%;
     height: auto;
+    max-width: 100%;
     max-height: none;
     object-fit: contain;
     border-radius: 4px;
@@ -91,18 +99,21 @@
     margin-bottom: 0.5rem;
     border-bottom: 1px solid #eee;
     padding-bottom: 0.5rem;
+    margin-top: 0;
+    color: #333;
   }
   
   .product-info .description {
     font-size: 1rem;
     line-height: 1.6;
     margin-bottom: 1rem;
-    color: #555;
+    color: #666;
   }
   
   .details-list {
     list-style: none;
     padding-left: 0;
+    padding: 0;
   }
   .details-list li {
     font-size: 0.95rem;
@@ -123,6 +134,7 @@
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    text-align: center;
   }
   
   .price-email {
@@ -134,11 +146,14 @@
   .price-email .price {
     font-size: 2rem;
     font-weight: 700;
+    color: #333;
+    margin-bottom: 1rem;
   }
   
   .price-email .seller-email {
     font-size: 0.9rem;
-    color: #777;
+    color: #666;
+    margin-bottom: 2rem;
   }
   
   /* ============================= */
@@ -146,19 +161,23 @@
   /* ============================= */
   .message-btn {
     width: 100%;
-    padding: 0.75rem;
-    background-color: #febd69;
+    padding: 1rem;
+    background: #333;
     border: none;
     border-radius: 4px;
     font-size: 1rem;
     font-family: 'Roboto', sans-serif;
-    color: #222;
+    color: white;
     cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.1s ease;
+    transition: all 0.2s ease;
+    font-weight: 500;
   }
   .message-btn:hover {
-    background-color: #e9ae60;
+    background: #444;
     transform: translateY(-1px);
+  }
+  .message-btn:active {
+    transform: translateY(0);
   }
   
   .login-warning {
@@ -167,7 +186,104 @@
     border: 1px solid #ffe0b2;
     border-radius: 4px;
     font-size: 0.9rem;
-    color: #a85d00;
+    color: #666;
+    margin-top: 1rem;
+  }
+  
+  .login-warning a {
+    color: #333;
+    text-decoration: underline;
+  }
+  
+  .message-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    padding: 15px;
+    margin-top: 15px;
+    animation: slideIn 0.3s ease;
+  }
+  
+  .message-input {
+    width: 100%;
+    min-height: 120px;
+    padding: 12px;
+    border: 1px solid #e4e4e4;
+    border-radius: 8px;
+    resize: none;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    transition: border-color 0.2s;
+  }
+  
+  .message-input:focus {
+    border-color: #0066cc;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0,102,204,0.2);
+  }
+  
+  .message-input::placeholder {
+    color: #999;
+  }
+  
+  .message-btn {
+    width: 100%;
+    padding: 12px;
+    background: #0066cc;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 10px;
+  }
+  
+  .message-btn:hover {
+    background: #0052a3;
+    transform: translateY(-1px);
+  }
+  
+  .message-btn:active {
+    transform: translateY(0);
+  }
+  
+  .message-status {
+    text-align: center;
+    margin-top: 10px;
+    padding: 8px;
+    border-radius: 4px;
+    font-size: 14px;
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+  
+  .message-status.success {
+    background: #e3f3e3;
+    color: #2e7d32;
+    display: block;
+  }
+  
+  .message-status.error {
+    background: #fde7e7;
+    color: #c62828;
+    display: block;
+  }
+  
+  .own-listing {
+    padding: 0.75rem;
+    background-color: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    color: #666;
+    text-align: center;
   }
   
   /* ============================= */
@@ -192,3 +308,93 @@
       margin-bottom: 1.5rem;
     }
   }
+
+  @media (max-width: 768px) {
+    .product-container {
+        grid-template-columns: 1fr;
+    }
+  }
+
+  .char-counter {
+    font-size: 12px;
+    color: #666;
+    text-align: right;
+    margin-top: 4px;
+}
+
+.btn-loader {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.message-input-container {
+    position: relative;
+    width: 100%;
+}
+
+.suggestions {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #e4e4e4;
+    border-radius: 8px;
+    margin-top: 4px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    z-index: 10;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.suggestion-item {
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    color: #666;
+    font-size: 14px;
+}
+
+.suggestion-item:hover {
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+.message-input:focus + .suggestions {
+    display: block;
+}
+
+.suggestions:empty {
+    display: none;
+}
