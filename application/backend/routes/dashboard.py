@@ -1,0 +1,188 @@
+import os
+from datetime import datetime
+from flask import (
+    Blueprint, flash, render_template,
+    request, session, redirect, url_for,
+    jsonify, current_app
+)
+from werkzeug.utils import secure_filename
+from mysql.connector import Error
+from utils.db import get_db
+
+dashboard_bp = Blueprint('dashboard', __name__, url_prefix='/dashboard')
+
+UPLOAD_SUBDIR = "itemsimage"
+ALLOWED_EXTS = {"png", "jpg", "jpeg", "gif", "webp", "avif"}
+
+INSERT_SQL = """
+  INSERT INTO items
+    (user_id, category_id, title, description, price, image_path, posted_at)
+  VALUES (%s, %s, %s, %s, %s, %s, %s)
+"""
+
+def allowed_file(filename):
+    ext = filename.rsplit(".", 1)[-1].lower()
+    return "." in filename and ext in ALLOWED_EXTS
+
+@dashboard_bp.route('/')
+def dashboard():
+    user_id = session.get("user_id")
+    if not user_id:
+        return redirect(url_for('auth.login'))
+
+    conn   = get_db()
+    cursor = conn.cursor(dictionary=True)
+
+    # 1) Fetch incoming messages
+    cursor.execute("""
+        SELECT
+          m.id,
+          sender.email     AS sender_email,
+          i.title          AS item_title,
+          i.image_path     AS item_image,
+          m.content,
+          m.sent_at,
+          m.is_read
+        FROM messages m
+        JOIN users  sender ON m.sender_id = sender.id
+        JOIN items  i      ON m.item_id   = i.id
+        WHERE m.receiver_id = %s
+        ORDER BY m.sent_at DESC
+    """, (user_id,))
+    messages = cursor.fetchall()
+
+    # 2) Fetch this user's listings
+    cursor.execute("""
+        SELECT id, title, price, image_path
+          FROM items
+         WHERE user_id = %s
+         ORDER BY posted_at DESC
+    """, (user_id,))
+    listings = cursor.fetchall()
+
+    cursor.close()
+    return render_template(
+        "dashboard.html",
+        messages=messages,
+        listings=listings,
+        active_tab="messages"
+    )
+
+@dashboard_bp.route('/create_listing', methods=['GET', 'POST'])
+def create_listing():
+    user_id = session.get("user_id")
+    if not user_id:
+        flash("Please log in to post.", "warning")
+        return redirect(url_for("auth.login"))
+
+    conn   = get_db()
+    cursor = conn.cursor(dictionary=True)
+
+    # 1) load categories
+    cursor.execute("SELECT id, name FROM categories ORDER BY name")
+    categories = cursor.fetchall()
+
+    if request.method == "POST":
+        # 2) form data
+        title       = request.form["title"].strip()
+        price       = float(request.form["price"])
+        description = request.form["description"].strip()
+        cat_id      = int(request.form["category"])
+
+        # 3) compute upload folder at runtime
+        upload_folder = os.path.join(current_app.static_folder, UPLOAD_SUBDIR)
+        os.makedirs(upload_folder, exist_ok=True)
+
+        files = request.files.getlist("images")
+        saved = []
+        for f in files:
+            if f and allowed_file(f.filename):
+                fn  = secure_filename(f.filename)
+                dst = os.path.join(upload_folder, fn)
+                f.save(dst)
+                saved.append(f"{UPLOAD_SUBDIR}/{fn}")
+
+        if not saved:
+            flash("Upload at least one image.", "danger")
+            cursor.close()
+            return render_template(
+                "create_listing.html",
+                categories=categories
+            )
+
+        # pick first image
+        image_path = saved[0]
+
+        # 4) insert
+        params = (
+            user_id,
+            cat_id,
+            title,
+            description,
+            price,
+            image_path,
+            datetime.utcnow()
+        )
+        try:
+            cursor.execute(INSERT_SQL, params)
+            conn.commit()
+            flash("Listing posted!", "success")
+            cursor.close()
+            return redirect(url_for("main.home"))
+        except Error as e:
+            conn.rollback()
+            dashboard_bp.logger.error("Insert failed: %s", e)
+            flash("Server error, try again.", "danger")
+
+    cursor.close()
+    return render_template(
+        "create_listing.html",
+        categories=categories
+    )
+
+@dashboard_bp.route('/delete_listing/<int:id>')
+def delete_listing(id):
+    if 'user_id' not in session:
+        return redirect(url_for('auth.login'))
+        
+    conn = get_db()
+    cursor = conn.cursor()
+    
+    cursor.execute("""
+        DELETE FROM items 
+        WHERE id = %s AND user_id = %s
+    """, (id, session['user_id']))
+    
+    conn.commit()
+    cursor.close()
+    
+    return redirect(url_for('dashboard.dashboard'))
+
+@dashboard_bp.route('/send_message', methods=['POST'])
+def send_message():
+    if 'user_id' not in session:
+        return jsonify({'error': 'Please login first'}), 401
+        
+    sender_id = session['user_id']
+    receiver_id = request.form.get('receiver_id')
+    item_id = request.form.get('item_id')
+    content = request.form.get('content')
+    
+    if not all([receiver_id, item_id, content]):
+        return jsonify({'error': 'Missing required fields'}), 400
+        
+    conn = get_db()
+    cursor = conn.cursor()
+    
+    try:
+        cursor.execute("""
+            INSERT INTO messages 
+            (sender_id, receiver_id, item_id, content, sent_at, is_read)
+            VALUES (%s, %s, %s, %s, NOW(), 0)
+        """, (sender_id, receiver_id, item_id, content))
+        conn.commit()
+        return jsonify({'success': True})
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+    finally:
+        cursor.close()

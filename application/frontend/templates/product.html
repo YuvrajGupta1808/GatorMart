@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{{ product.title }} – Gator Mart</title>
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700|Lato:400,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='CSS/product.css') }}">
+</head>
+<body>
+  {% include 'navbar.html' %}
+
+  <main class="product-detail-page">
+    <div class="product-container">
+
+      <!-- Left: Image Gallery -->
+      <section class="image-gallery">
+        <div class="thumbnail-list">
+          <!-- your thumbnails -->
+          <img src="{{ url_for('static', filename='IMAGES/thumb1.jpg') }}" alt="">
+          <img src="{{ url_for('static', filename='IMAGES/thumb2.jpg') }}" alt="">
+          <img src="{{ url_for('static', filename='IMAGES/thumb3.jpg') }}" alt="">
+          <img src="{{ url_for('static', filename='IMAGES/thumb4.jpg') }}" alt="">
+        </div>
+        <img src="{{ url_for('static', filename=product.image_path) }}"
+             alt="{{ product.title }}" class="main-image">
+      </section>
+
+      <!-- Center: Product Info -->
+      <section class="product-info">
+        <h2>{{ product.title }}</h2>
+        <p class="description">{{ product.description }}</p>
+        <ul class="details-list">
+          <li><strong>Category :&nbsp;</strong> {{ product.category_name or 'N/A' }}</li>
+          <li><strong>Posted :&nbsp;</strong> {{ product.posted_at }}</li>
+        </ul>
+      </section>
+
+      <!-- Right: Price & Action -->
+      <section class="seller-info">
+        <div class="price-email">
+          <div class="price">${{ product.price }}</div>
+          <div class="seller-email">{{ product.seller_email }}</div>
+        </div>
+        <!-- Post back to the same URL -->
+            <form method="POST"
+                  action="{{ url_for('product.product_detail', product_id=product.id) }}">
+              <button type="submit" class="message-btn">
+                Send Message
+              </button>
+            </form>
+  
+            {% if show_warning %}
+              <div class="login-warning">
+                Please log in or register to send a message.
+              </div>
+            {% endif %}
+      </section>
+
+    </div>
+  </main>
+
+  {% include 'footer.html' %}
+</body>
+</html>

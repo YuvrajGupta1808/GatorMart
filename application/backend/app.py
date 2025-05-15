@@ -1,24 +1,40 @@
+# app.py
+
 import os
-from flask import Flask, render_template, g, request, redirect, url_for, session
-import mysql.connector
-from mysql.connector import Error
-from dotenv import load_dotenv
-from werkzeug.security import generate_password_hash, check_password_hash
+from flask import Flask, g, redirect, url_for, render_template
+from config import Config
+from utils.db import get_db
 
+def create_app():
+    app = Flask(
+        __name__,
+        static_folder="../frontend/static",
+        template_folder="../frontend/templates"
+    )
+    # Load SECRET_KEY, DB_CONFIG, MAX_CONTENT_LENGTH, etc.
+    app.config.from_object(Config)
 
-# Load environment variables from .env file
-load_dotenv()
+    # ---- Register Blueprints ----
+    from routes.auth      import auth_bp
+    from routes.dashboard import dashboard_bp
+    from routes.product   import product_bp
+    from routes.team      import team_bp
+    from routes.main      import main_bp
 
-app = Flask(__name__, static_folder="../frontend/static", template_folder="../frontend/templates")
-app.secret_key = 'ABC123' 
+    app.register_blueprint(main_bp)
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(dashboard_bp)
+    app.register_blueprint(product_bp)
+    app.register_blueprint(team_bp)
 
-# Database configuration from environment variables
-app.config['DATABASE_HOST'] = os.getenv('DATABASE_HOST')
-app.config['DATABASE_USER'] = os.getenv('DATABASE_USER')
-app.config['DATABASE_PASSWORD'] = os.getenv('DATABASE_PASSWORD')
-app.config['DATABASE_DB'] = os.getenv('DATABASE_DB')
-app.config['DATABASE_PORT'] = os.getenv('DATABASE_PORT')
+    # ---- Teardown / Close DB Connection ----
+    @app.teardown_appcontext
+    def close_db(exc):
+        db = g.pop("db", None)
+        if db is not None:
+            db.close()
 
+<<<<<<< HEAD
 def get_db():
     if 'db' not in g:
         try:
@@ -160,7 +176,16 @@ def kenderick():
 @app.route('/ivan')
 def ivan():
     return render_template('ivan.html')
+=======
+    return app
+>>>>>>> createlisting
 
+# --- RUN APP ---
 if __name__ == "__main__":
+<<<<<<< HEAD
     app.run(host="0.0.0.0", port=5000, debug=True)
 
+=======
+    app = create_app()
+    app.run(host="0.0.0.0", port=5000, debug=True)
+>>>>>>> createlisting

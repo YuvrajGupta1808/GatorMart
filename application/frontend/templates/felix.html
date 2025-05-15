@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700&display=swap" rel="stylesheet">
 </head>
 <body>
-
+  {% include 'navbar.html' %}
   <div class="container">
     <!-- Left Section -->
     <div class="left-section">
@@ -20,7 +20,7 @@
 
     <!-- Right Section -->
     <div class="right-section">
-      <a href="{{ url_for('home') }}" class="back-button">← Back</a>
+      <a href="{{ url_for('main.home') }}" class="back-button">← Back</a>
       <h1>Felix-James Okugbe</h1>
         <h2>Frontend Lead</h2>
         <!-- 
@@ -35,6 +35,6 @@
         </div>
     </div>
 </div>
-
+{% include 'footer.html' %}
 </body>
 </html>

@@ -1,0 +1,257 @@
+:root {
+  --deep-blue: #231161;
+  --gold: #C99700;
+  --pale-gold: #E9D597;
+  --purple: #463077;
+}
+
+body {
+  font-family: 'Lato', sans-serif;
+  background: #f5f6f8;
+  color: #333;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Roboto', sans-serif;
+}
+
+.dashboard-container {
+  display: flex;
+  flex-grow: 1;
+  min-height: calc(100vh - 100px);
+  gap: 2rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.sidebar {
+  min-height: calc(100vh - 80px);
+}
+
+.profile-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.profile-image {
+  width: 150px;
+  height: 150px;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+}
+
+.profile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.profile-name h2 {
+  font-size: 2rem;
+  color: var(--deep-blue);
+  font-weight: 700;
+}
+
+/* Listings as product grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 2rem;
+}
+
+.product-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform;
+  position: relative;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.product-image {
+  position: relative;
+  padding: 1rem;
+  background-color: #f8f8f8;
+  text-align: center;
+}
+
+.product-image img {
+  max-width: 100%;
+  height: 140px;
+  object-fit: contain;
+}
+
+.card-text {
+  padding: 1rem;
+}
+
+.card-text h3 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.card-text .price {
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--gold);
+}
+
+.dashboard-wrapper {
+  padding: 2rem;
+  font-family: 'Lato', sans-serif;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+.profile-avatar img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--deep-blue);
+}
+
+/* Tab Buttons */
+.dashboard-tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.dash-tab {
+  padding: 0.6rem 1.2rem;
+  background-color: var(--deep-blue);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.dash-tab.active {
+  background-color: var(--gold);
+  color: var(--deep-blue);
+}
+
+/* Tab Content */
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* Message List */
+.message-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.message-item {
+  border-bottom: 1px solid #ccc;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.message-details {
+  background: #f9f9f9;
+  padding: 16px;
+  border-radius: 5px;
+  font-size: 0.95rem;
+}
+
+.message-item:hover {
+  background-color: #f0f0f0;
+}
+
+.message-summary {
+  font-weight: bold;
+}
+
+
+.close-msg {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  cursor: pointer;
+  color: #999;
+}
+
+/* Delete Button */
+.delete-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: red;
+}
+
+.message-flex {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.message-image img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border: 2px solid var(--pale-gold);
+  border-radius: 4px;
+}
+.create-listing-btn {
+  padding: 0.6rem 1.2rem;
+  background-color: var(--gold);
+  color: white;
+  font-weight: bold;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: background-color 0.3s ease;
+}
+
+.create-listing-btn:hover {
+  background-color: #b38700;
+}
+.delete-btn:hover {
+  color: darkred;
+}
+
+.delete-btn .fa-trash {
+  pointer-events: none;
+}
