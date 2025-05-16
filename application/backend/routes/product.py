@@ -12,61 +12,76 @@ def product_detail(product_id):
     conn = get_db()
     cursor = conn.cursor(dictionary=True)
     
-    # Get product details
-    cursor.execute("""
-        SELECT items.*, categories.name AS category_name, 
-               users.email AS seller_email, users.id AS seller_id
-        FROM items
-        JOIN categories ON items.category_id = categories.id
-        JOIN users ON items.user_id = users.id
-        WHERE items.id = %s
-    """, (product_id,))
-    
-    product = cursor.fetchone()
-    
-    if not product:
-        abort(404)
-    
-    # Handle message sending
-    if request.method == 'POST' and session.get('user_id'):
-        message = request.form.get('message')
-        if message:
-            try:
-                cursor.execute("""
-                    INSERT INTO messages 
-                    (sender_id, receiver_id, item_id, content, sent_at, is_read)
-                    VALUES (%s, %s, %s, %s, NOW(), 0)
-                """, (session['user_id'], product['seller_id'], product_id, message))
-                conn.commit()
-                return redirect(url_for('dashboard.dashboard', active_tab='messages'))
-            except Exception as e:
-                print(f"Error sending message: {e}")
-    
-    # Get suggestions when rendering the page
-    cursor.execute("""
-        SELECT price, category_id 
-        FROM items 
-        WHERE id = %s
-    """, (product_id,))
-    
-    product_info = cursor.fetchone()
-    
-    # Convert Decimal to float for price calculation
-    price = float(product_info['price'])
-    discounted_price = price * 0.9
-    
-    suggestions = [
-        "Hi! Is this still available?",
-        f"Would you accept ${discounted_price:.2f}?",
-        "Can we meet today?",
-        "Is the price negotiable?",
-        "Can you provide more pictures?"
-    ]
-    
-    cursor.close()
-    return render_template('product.html', 
-                         product=product,
-                         suggestions=suggestions)
+    try:
+        # Get product details
+        cursor.execute("""
+            SELECT items.*, categories.name AS category_name, 
+                   users.email AS seller_email, users.id AS seller_id
+            FROM items
+            JOIN categories ON items.category_id = categories.id
+            JOIN users ON items.user_id = users.id
+            WHERE items.id = %s
+        """, (product_id,))
+        
+        product = cursor.fetchone()
+        
+        if not product:
+            abort(404)
+        
+        # Handle message sending
+        if request.method == 'POST' and session.get('user_id'):
+            message = request.form.get('message')
+            if message:
+                try:
+                    # Insert message with explicit columns
+                    cursor.execute("""
+                        INSERT INTO messages 
+                        (sender_id, receiver_id, item_id, content, sent_at, is_read)
+                        VALUES (%s, %s, %s, %s, CURRENT_TIMESTAMP, 0)
+                    """, (session['user_id'], product['seller_id'], product_id, message))
+                    
+                    # Commit the transaction
+                    conn.commit()
+                    print(f"Message sent: {cursor.lastrowid}")  # Debug log
+                    
+                    return redirect(url_for('dashboard.dashboard', active_tab='messages'))
+                except Exception as e:
+                    print(f"Error sending message: {e}")  # Debug log
+                    conn.rollback()
+                    
+        # Get suggestions when rendering the page
+        cursor.execute("""
+            SELECT price, category_id 
+            FROM items 
+            WHERE id = %s
+        """, (product_id,))
+        
+        product_info = cursor.fetchone()
+        
+        # Convert Decimal to float for price calculation
+        price = float(product_info['price'])
+        discounted_price = price * 0.9
+        
+        suggestions = [
+            "Hi! Is this still available?",
+            f"Would you accept ${discounted_price:.2f}?",
+            "Can we meet today?",
+            "Is the price negotiable?",
+            "Can you provide more pictures?"
+        ]
+        
+        cursor.close()
+        return render_template('product.html', 
+                             product=product,
+                             suggestions=suggestions)
+        
+    except Exception as e:
+        print(f"Database error: {e}")  # Debug log
+        conn.rollback()
+        abort(500)
+    finally:
+        cursor.close()
+        conn.close()
 
 @product_bp.route('/sort/<sort_by>')
 def sort_items(sort_by):
