@@ -43,13 +43,29 @@
           <div class="seller-email">{{ product.seller_email }}</div>
         </div>
         
+        {% if conversation %}
+            <div class="message-history">
+                {% for message in conversation %}
+                    <div class="message {% if message.sender_id == session.user_id %}sent{% else %}received{% endif %}">
+                        <div class="message-header">
+                            <span class="sender">{{ message.sender_email }}</span>
+                            <span class="time">{{ message.formatted_time }}</span>
+                        </div>
+                        <div class="message-content">
+                            {{ message.content }}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
         {% if session.user_id %}
             {% if session.user_id != product.seller_id %}
                 <form method="POST" class="message-form" id="messageForm">
                     <div class="message-input-container">
                         <textarea 
                             name="message" 
-                            placeholder="Hi! I'm interested in your item. Is it still available?" 
+                            placeholder="Write your message..." 
                             required
                             class="message-input"
                             maxlength="1000"
@@ -62,82 +78,8 @@
                             {% endfor %}
                         </div>
                     </div>
-                    <div class="char-counter">1000 characters remaining</div>
-                    <button type="submit" class="message-btn">
-                        <span class="btn-text">Send Message</span>
-                        <div class="btn-loader" style="display: none;">
-                            <div class="spinner"></div>
-                        </div>
-                    </button>
-                    <div class="message-status"></div>
+                    <button type="submit" class="message-btn">Send Message</button>
                 </form>
-                <script>
-                    document.getElementById('messageForm').addEventListener('submit', async (e) => {
-                        e.preventDefault();
-                        
-                        const form = e.target;
-                        const button = form.querySelector('.message-btn');
-                        const btnText = button.querySelector('.btn-text');
-                        const btnLoader = button.querySelector('.btn-loader');
-                        const status = form.querySelector('.message-status');
-                        
-                        // Show loading state
-                        button.disabled = true;
-                        btnText.style.display = 'none';
-                        btnLoader.style.display = 'block';
-                        
-                        try {
-                            const response = await fetch(form.action, {
-                                method: 'POST',
-                                body: new FormData(form)
-                            });
-                            
-                            if (response.ok) {
-                                status.textContent = 'Message sent successfully!';
-                                status.className = 'message-status success';
-                                form.reset();
-                                setTimeout(() => {
-                                    window.location.href = "{{ url_for('dashboard.dashboard', active_tab='messages') }}";
-                                }, 1500);
-                            } else {
-                                throw new Error('Failed to send message');
-                            }
-                        } catch (err) {
-                            status.textContent = 'Failed to send message. Please try again.';
-                            status.className = 'message-status error';
-                        } finally {
-                            // Restore button state
-                            button.disabled = false;
-                            btnText.style.display = 'block';
-                            btnLoader.style.display = 'none';
-                        }
-                    });
-
-                    // Character counter
-                    const textarea = document.querySelector('.message-input');
-                    const counter = document.querySelector('.char-counter');
-                    const maxLength = textarea.getAttribute('maxlength');
-
-                    textarea.addEventListener('input', () => {
-                        const remaining = maxLength - textarea.value.length;
-                        counter.textContent = `${remaining} characters remaining`;
-                    });
-
-                    function usesuggestion(text) {
-                        document.querySelector('.message-input').value = text;
-                        document.querySelector('.suggestions').style.display = 'none';
-                    }
-
-                    document.querySelector('.message-input').addEventListener('focus', function() {
-                        document.querySelector('.suggestions').style.display = 'block';
-                    });
-
-                    document.addEventListener('click', function(e) {
-                        if (!e.target.closest('.message-input-container')) {
-                            document.querySelector('.suggestions').style.display = 'none';
-                        }
-                    });
-                </script>
             {% else %}
                 <div class="own-listing">This is your listing</div>
             {% endif %}

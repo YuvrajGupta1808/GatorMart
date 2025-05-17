@@ -11,72 +11,116 @@ def product_detail(product_id):
         
     conn = get_db()
     cursor = conn.cursor(dictionary=True)
+    error_message = None
     
     try:
-        # Get product details
+        # Get product details with existing conversation check
         cursor.execute("""
             SELECT items.*, categories.name AS category_name, 
-                   users.email AS seller_email, users.id AS seller_id
+                   users.email AS seller_email, users.id AS seller_id,
+                   (SELECT COUNT(*) FROM messages 
+                    WHERE item_id = items.id 
+                    AND ((sender_id = %s AND receiver_id = items.user_id)
+                    OR (sender_id = items.user_id AND receiver_id = %s))) as message_count
             FROM items
             JOIN categories ON items.category_id = categories.id
             JOIN users ON items.user_id = users.id
             WHERE items.id = %s
-        """, (product_id,))
+        """, (session.get('user_id'), session.get('user_id'), product_id))
         
         product = cursor.fetchone()
         
         if not product:
             abort(404)
-        
-        # Handle message sending
+            
+        # Get conversation history
+        conversation = []
+        if session.get('user_id'):
+            # Get existing conversation thread
+            cursor.execute("""
+                SELECT 
+                    m.*,
+                    sender.email as sender_email,
+                    receiver.email as receiver_email,
+                    DATE_FORMAT(m.sent_at, '%Y-%m-%d %H:%i') as formatted_time,
+                    i.title as item_title
+                FROM messages m
+                JOIN users sender ON m.sender_id = sender.id
+                JOIN users receiver ON m.receiver_id = receiver.id
+                JOIN items i ON m.item_id = i.id
+                WHERE m.item_id = %s 
+                AND (
+                    (m.sender_id = %s AND m.receiver_id = %s)
+                    OR 
+                    (m.sender_id = %s AND m.receiver_id = %s)
+                )
+                ORDER BY m.sent_at ASC
+            """, (product_id, session['user_id'], product['seller_id'], 
+                  product['seller_id'], session['user_id']))
+            
+            conversation = cursor.fetchall()
+            print(f"Found {len(conversation)} messages for product {product_id}")
+            
+            # Mark messages as read
+            cursor.execute("""
+                UPDATE messages 
+                SET is_read = 1 
+                WHERE item_id = %s 
+                AND receiver_id = %s
+                AND is_read = 0
+            """, (product_id, session['user_id']))
+            conn.commit()
+            
+        # Handle sending new message
         if request.method == 'POST' and session.get('user_id'):
             message = request.form.get('message')
             if message:
                 try:
-                    # Insert message with explicit columns
+                    # Check for existing conversation
+                    cursor.execute("""
+                        SELECT id FROM messages 
+                        WHERE item_id = %s 
+                        AND ((sender_id = %s AND receiver_id = %s)
+                        OR (sender_id = %s AND receiver_id = %s))
+                        LIMIT 1
+                    """, (product_id, session['user_id'], product['seller_id'],
+                          product['seller_id'], session['user_id']))
+                    
+                    # Insert message into existing thread
                     cursor.execute("""
                         INSERT INTO messages 
                         (sender_id, receiver_id, item_id, content, sent_at, is_read)
                         VALUES (%s, %s, %s, %s, CURRENT_TIMESTAMP, 0)
                     """, (session['user_id'], product['seller_id'], product_id, message))
                     
-                    # Commit the transaction
                     conn.commit()
-                    print(f"Message sent: {cursor.lastrowid}")  # Debug log
+                    print(f"Message added to conversation for product {product_id}")
                     
-                    return redirect(url_for('dashboard.dashboard', active_tab='messages'))
+                    return redirect(url_for('product.product_detail', product_id=product_id))
+                    
                 except Exception as e:
-                    print(f"Error sending message: {e}")  # Debug log
+                    print(f"Error sending message: {e}")
+                    error_message = "Failed to send message"
                     conn.rollback()
-                    
-        # Get suggestions when rendering the page
-        cursor.execute("""
-            SELECT price, category_id 
-            FROM items 
-            WHERE id = %s
-        """, (product_id,))
-        
-        product_info = cursor.fetchone()
-        
-        # Convert Decimal to float for price calculation
-        price = float(product_info['price'])
-        discounted_price = price * 0.9
-        
+
+        # Get suggestions
+        price = float(product['price'])
         suggestions = [
             "Hi! Is this still available?",
-            f"Would you accept ${discounted_price:.2f}?",
+            f"Would you accept ${price * 0.9:.2f}?",
             "Can we meet today?",
             "Is the price negotiable?",
             "Can you provide more pictures?"
         ]
         
-        cursor.close()
-        return render_template('product.html', 
+        return render_template('product.html',
                              product=product,
-                             suggestions=suggestions)
-        
+                             conversation=conversation,
+                             suggestions=suggestions,
+                             error=error_message)
+                             
     except Exception as e:
-        print(f"Database error: {e}")  # Debug log
+        print(f"Error: {e}") # Debug log
         conn.rollback()
         abort(500)
     finally:
