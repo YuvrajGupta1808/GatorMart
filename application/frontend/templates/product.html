@@ -15,13 +15,6 @@
 
       <!-- Left: Image Gallery -->
       <section class="image-gallery">
-        <div class="thumbnail-list">
-          <!-- your thumbnails -->
-          <img src="{{ url_for('static', filename='IMAGES/thumb1.jpg') }}" alt="">
-          <img src="{{ url_for('static', filename='IMAGES/thumb2.jpg') }}" alt="">
-          <img src="{{ url_for('static', filename='IMAGES/thumb3.jpg') }}" alt="">
-          <img src="{{ url_for('static', filename='IMAGES/thumb4.jpg') }}" alt="">
-        </div>
         <img src="{{ url_for('static', filename=product.image_path) }}"
              alt="{{ product.title }}" class="main-image">
       </section>
@@ -42,24 +35,60 @@
           <div class="price">${{ product.price }}</div>
           <div class="seller-email">{{ product.seller_email }}</div>
         </div>
-        <!-- Post back to the same URL -->
-            <form method="POST"
-                  action="{{ url_for('product.product_detail', product_id=product.id) }}">
-              <button type="submit" class="message-btn">
-                Send Message
-              </button>
-            </form>
-  
-            {% if show_warning %}
-              <div class="login-warning">
-                Please log in or register to send a message.
-              </div>
-            {% endif %}
+        {% if session.user_id %}
+        <form id="messageForm">
+          <input type="hidden" name="receiver_id" value="{{ product.seller_id }}">
+          <input type="hidden" name="item_id" value="{{ product.id }}">
+
+          <textarea name="content" rows="3" placeholder="Write your message to the seller..." required></textarea>
+          <br><br>
+          <button type="submit" class="message-btn">Send Message</button>
+          <p id="messageStatus" class="status-message"></p>
+        </form>
+        {% else %}
+        <div class="login-warning">
+          Please log in or register to send a message.
+        </div>
+        {% endif %}
       </section>
 
     </div>
   </main>
 
   {% include 'footer.html' %}
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const form = document.getElementById('messageForm');
+      const statusEl = document.getElementById('messageStatus');
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          const formData = new FormData(form);
+
+          fetch('/dashboard/send_message', {
+            method: 'POST',
+            body: formData
+          })
+          .then(response => response.json())
+          .then(data => {
+            if (data.success) {
+              statusEl.textContent = 'Message sent successfully!';
+              statusEl.style.color = 'green';
+              form.reset();
+            } else {
+              statusEl.textContent = data.error || 'Something went wrong.';
+              statusEl.style.color = 'red';
+            }
+          })
+          .catch(err => {
+            statusEl.textContent = 'Server error. Please try again.';
+            statusEl.style.color = 'red';
+          });
+        });
+      }
+    });
+  </script>
 </body>
 </html>

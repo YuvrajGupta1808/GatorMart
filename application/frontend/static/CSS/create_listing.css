@@ -105,6 +105,20 @@ html, body {
   cursor: pointer;
   border-radius: 4px;
 }
+.consent-group {
+  background-color: #f0f4ff;
+  border-left: 4px solid #4a90e2;
+  padding: 1rem;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  border-radius: 4px;
+  color: #2c3e50;
+  font-family: 'Lato', sans-serif;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
 
 /* ============================= */
 /* Action Buttons                */

@@ -162,27 +162,27 @@ def delete_listing(id):
 def send_message():
     if 'user_id' not in session:
         return jsonify({'error': 'Please login first'}), 401
-        
+
     sender_id = session['user_id']
     receiver_id = request.form.get('receiver_id')
     item_id = request.form.get('item_id')
     content = request.form.get('content')
-    
+
     if not all([receiver_id, item_id, content]):
         return jsonify({'error': 'Missing required fields'}), 400
-        
+
     conn = get_db()
     cursor = conn.cursor()
-    
+
     try:
         cursor.execute("""
-            INSERT INTO messages 
+            INSERT INTO messages
             (sender_id, receiver_id, item_id, content, sent_at, is_read)
             VALUES (%s, %s, %s, %s, NOW(), 0)
         """, (sender_id, receiver_id, item_id, content))
         conn.commit()
         return jsonify({'success': True})
     except Exception as e:
-        return jsonify({'error': str(e)}), 500
+        return jsonify({'error': 'Database error: ' + str(e)}), 500
     finally:
         cursor.close()
