@@ -11,10 +11,10 @@ def product_detail(product_id):
     cursor = conn.cursor(dictionary=True)
     cursor.execute("""
         SELECT
-            i.*,
-            u.id   AS seller_id,
-            u.email AS seller_email,
-            c.name AS category_name
+          i.*,
+          c.name  AS category_name,
+          u.email AS seller_email,
+            u.id    AS seller_id
         FROM items i
         LEFT JOIN users u ON i.user_id = u.id
         LEFT JOIN categories c ON i.category_id = c.id

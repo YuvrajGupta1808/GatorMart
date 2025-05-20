@@ -55,7 +55,7 @@ h1, h2, h3, h4, h5, h6 {
   padding-right: 2rem;
 }
 
-.thumbnail-list {
+/* .thumbnail-list {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -73,7 +73,7 @@ h1, h2, h3, h4, h5, h6 {
 .thumbnail-list img:hover,
 .thumbnail-list img.active {
   border-color: #febd69;
-}
+} */
 
 /* Make the main image fill the entire left column */
 .main-image {
@@ -90,7 +90,6 @@ h1, h2, h3, h4, h5, h6 {
 .product-info {
   display: flex;
   flex-direction: column;
-  margin-left: 3rem;
 }
 
 .product-info h2 {
@@ -107,13 +106,14 @@ h1, h2, h3, h4, h5, h6 {
 .product-info .description {
   font-size: 1.1rem;
   line-height: 1.6;
-  /* margin-bottom: 1rem; */
+  padding: 1rem;
   color: #555;
 }
 
 .details-list {
   list-style: none;
-  padding-left: 0;
+  padding-left: 1rem;
+  padding-right: 1rem;
 }
 .details-list li {
   font-size: 1rem;
@@ -162,9 +162,10 @@ h1, h2, h3, h4, h5, h6 {
   padding: 0.75rem;
   background-color: #febd69;
   border: none;
-  border-radius: 4px;
+  border-radius: 8px;
   font-size: 1rem;
   font-family: 'Roboto', sans-serif;
+  font-weight: 600;
   color: #222;
   cursor: pointer;
   transition: background-color 0.3s ease, transform 0.1s ease;
@@ -210,6 +211,68 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: 4px;
   font-size: 0.9rem;
   color: #a85d00;
+}
+
+/* hide the old label in case it’s still in your markup */
+.meeting-label {
+  display: none;
+}
+
+/*────────────────────────────────────────
+  Sleek meeting‐place dropdown
+────────────────────────────────────────*/
+.meeting-control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+/* Style the <select> */
+.meeting-control select {
+  flex: 1;
+  padding: 0.75rem 2.5rem 0.75rem 1rem;
+  font-size: 1rem;
+  color: #555;
+  background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  appearance: none;              /* remove default arrow */
+  background-image: url("data:image/svg+xml;charset=UTF-8,\<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23888' viewBox='0 0 24 24'>\<path d='M7 10l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
+  transition: border-color 0.2s;
+}
+.meeting-control select:focus {
+  border-color: var(--clr-accent);
+  outline: none;
+}
+
+/* Gray placeholder until user selects */
+.meeting-control select:invalid {
+  color: #888;
+}
+
+/* Once an option is selected, show it in normal text */
+.meeting-control select option {
+  color: #000;
+}
+
+/* View Map link */
+.meeting-map-link {
+  white-space: nowrap;
+  font-size: 0.9rem;
+  color: var(--clr-accent);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+}
+.meeting-map-link .fa {
+  margin-left: 0.2rem;
+}
+.meeting-map-link:hover {
+  text-decoration: underline;
 }
 
 /* ============================= */

@@ -42,6 +42,7 @@ def dashboard():
           i.image_path     AS item_image,
           m.content,
           m.sent_at,
+          m.meeting_place,
           m.is_read
         FROM messages m
         JOIN users  sender ON m.sender_id = sender.id
@@ -140,23 +141,41 @@ def create_listing():
         categories=categories
     )
 
-@dashboard_bp.route('/delete_listing/<int:id>')
+@dashboard_bp.route("/delete_listing/<int:id>", methods=["POST"])
 def delete_listing(id):
-    if 'user_id' not in session:
-        return redirect(url_for('auth.login'))
-        
+    user_id = session.get("user_id")
+    if not user_id:
+        return redirect(url_for("login"))
+
     conn = get_db()
     cursor = conn.cursor()
-    
-    cursor.execute("""
-        DELETE FROM items 
-        WHERE id = %s AND user_id = %s
-    """, (id, session['user_id']))
-    
-    conn.commit()
+    try:
+        # 1) delete all messages tied to this item (no more FK constraint)
+        cursor.execute(
+            "DELETE FROM messages WHERE item_id = %s",
+            (id,)
+        )
+
+        # 2) delete the item itself (only if it belongs to the current user)
+        cursor.execute(
+            "DELETE FROM items WHERE id = %s AND user_id = %s",
+            (id, user_id)
+        )
+        deleted = cursor.rowcount
+
+        conn.commit()
+
+    except Exception as e:
+        conn.rollback()
+        cursor.close()
+        # log e if you have logging
+        return jsonify(success=False, error="db_error"), 500
+
     cursor.close()
-    
-    return redirect(url_for('dashboard.dashboard'))
+    if deleted == 0:
+        return jsonify(success=False, error="not_found"), 404
+
+    return jsonify({"success": True})
 
 @dashboard_bp.route('/send_message', methods=['POST'])
 def send_message():
@@ -167,8 +186,10 @@ def send_message():
     receiver_id = request.form.get('receiver_id')
     item_id = request.form.get('item_id')
     content = request.form.get('content')
+    meeting_place = request.form.get('meeting_place')
 
-    if not all([receiver_id, item_id, content]):
+
+    if not all([receiver_id, item_id, content, meeting_place]):
         return jsonify({'error': 'Missing required fields'}), 400
 
     conn = get_db()
@@ -177,9 +198,9 @@ def send_message():
     try:
         cursor.execute("""
             INSERT INTO messages
-            (sender_id, receiver_id, item_id, content, sent_at, is_read)
-            VALUES (%s, %s, %s, %s, NOW(), 0)
-        """, (sender_id, receiver_id, item_id, content))
+            (sender_id, receiver_id, item_id, content, meeting_place, sent_at, is_read)
+            VALUES (%s, %s, %s, %s, %s, NOW(), 0)
+        """, (sender_id, receiver_id, item_id, content, meeting_place))
         conn.commit()
         return jsonify({'success': True})
     except Exception as e:

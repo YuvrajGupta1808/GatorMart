@@ -1,85 +1,93 @@
-@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Roboto:wght@300;400;500&display=swap');
-
+/* ============================= */
+/* Base Reset & Font Styling     */
+/* ============================= */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-:root {
-    --bg-color: #f4f4f4;
-    --text-color: #333;
-    --heading-color: #666;
-    --white: #fff;
-    --black: #000;
-    --gray-light: #ddd;
-    --transition-speed: 0.3s;
-    --font-heading: 'Lato', sans-serif;
-    --font-body: 'Roboto', sans-serif;
+html, body {
+  background-color: #f5f6f8;
+  color: #333;
+  font-family: 'Lato', sans-serif;
+  min-height: 100vh;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
-body {
-    font-family: var(--font-body);
-    background: var(--bg-color);
-    color: var(--text-color);
-    height: 55vw;
-    display: flex;
-    flex-direction: column;
+/* Headings */
+.right-section h1, h2, h3, h4, h5, h6 {
+  font-family: 'Roboto', sans-serif;
+  color: #222;
 }
 
+/* ============================= */
+/* Main Content Layout           */
+/* ============================= */
 .container {
-    display: flex;
-    width: 100%;
-    height: 55vw;
-    background: var(--white);
+    padding: 2rem 6%;
+    flex: 1; /* take remaining space */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+    margin: 0 auto;
+    min-height: 100%;
+    max-width: 90%;
 }
 
-/* --[Left Section - Profile Image]-- */
+/* ============================= */
+/* Left Column: Profile Image    */
+/* ============================= */
 .left-section {
-    flex: 1.2;
-    height: 55vw;
-    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* flex: 0; */
+    /* overflow: hidden; */
 }
 
 .profile-image {
     width: 100%;
-    height: 55vw;
+    max-width: 100%;
     object-fit: cover;
+    border-radius: 8px;
 }
 
-/* --[Right Section - Content]-- */
+/* ============================= */
+/* Right Column: About Content   */
+/* ============================= */
 .right-section {
-    flex: 1;
-    padding: 2vw;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    height: 55vw;
+    padding: 1rem;
+    justify-content: flex-start;
+    height: 100%;
 }
+
+/* .right-section h1, h2, h3, h4, h5, h6 {
+    font-family: 'Roboto', sans-serif;
+} */
 
 /*               HEADINGS                */
-h1 {
-    font-size:inherit;
+.right-section h1 {
+    font-size: 1.5rem;
     margin: 0;
     font-weight: bold;
-    color: var(--black);
 }
-
-h2 {
-    font-size: inherit;
+.right-section h2 {
+    font-size: 1rem;
     font-weight: 500;
-    color: var(--heading-color);
-    margin-bottom: 15px;
+    /* margin-bottom: 1rem; */
 }
-
-h3 {
-    font-size: inherit;
-    line-height: 1.6;
-    color: var(--white);
+.right-section h3 {
+    font-size: 1rem;
+    font-weight: 550;
 }
-
-p {
-    font-size: inherit;
+.right-section p {
+    font-size: 1rem;
     line-height: 1.6;
     color: #444;
 }
@@ -88,85 +96,72 @@ p {
     position: absolute;
     top: 20px;
     right: 30px;
-    font-size:inherit;
+    font-size: 1rem;
     text-decoration: none;
-    color: #000000;
-    transition: 0.3s;
-    font-family: var(--font-button);
+    color: #222;
+    transition: color 0.3s;
     font-weight: 600;
 }
-
 .back-button:hover {
     color: #4c4f52;
 }
 
-/* 🎯 Website Button */
 .btn {
-    background: var(--black);
-    color: var(--white) !important;  
-    padding: 15px 20px;
+    background-color: #febd69;
+    color: #fff; 
+    padding: 0.75rem;
     border-radius: 8px;
     display: inline-block;
     text-decoration: none;
-    font-size: inherit;
+    font-size: 1rem;
     text-align: center;
     width: 50%;
-    transition: var(--transition-speed);
-    font-family: var(--font-button);
-    font-weight: 600;
-    border: 2px solid var(--black);
+    transition: background-color 0.3s ease;
 }
-
 /* ✨ Hover Effect */
 .btn:hover {
-    background: #3b3838;
-    border: 2px solid var(--black);
+    background: #e9ae60;
+    border: 2px;
 }
 
-/*             SOCIAL ICONS              */
+/* ============================= */
+/* Social Icons                  */
+/* ============================= */
 .social-icons {
-    margin-top: 3vw;
+    margin-top: 2vw;
     display: flex;
     gap: 2vw;
 }
-
 .social-icons img {
     width: 5vw;
     transition: var(--transition-speed);
+    border-radius: 8px;
 }
-
 .social-icons img:hover {
     transform: scale(1.1);
 }
-/* Responsive Design */
-@media (max-width: 900px) {
-    body {
-        height: auto;
-    }
 
+/* ============================= */
+/* Responsive Design             */
+/* ============================= */
+@media (max-width: 992px) {
     .container {
+        display: flex;
         flex-direction: column;
-        height: auto;
     }
 
-    .left-section {
-        height: auto;
+    .left-section,
+    .right-section {
+        width: 100%;
     }
 
     .profile-image {
-        height: auto;
-    }
-
-    .right-section {
-        height: auto;
-        padding: 10px;
-    }
-
-    h1, h2, h3, p, .back-button, .btn {
-        font-size: inherit; /* Maintain text size */
+        width: 100%;
+        max-width: 350px;
+        margin: 0 auto;
     }
 
     .social-icons img {
-        width: 10vw; /* Adjust icon size for smaller screens */
+        width: 10vw;
     }
 }

@@ -40,8 +40,29 @@
           <input type="hidden" name="receiver_id" value="{{ product.seller_id }}">
           <input type="hidden" name="item_id" value="{{ product.id }}">
 
-          <textarea name="content" rows="3" placeholder="Write your message to the seller..." required></textarea>
+          <textarea name="content" rows="5" placeholder="Write your message to the seller..." required></textarea>
           <br><br>
+          <!-- ─────── Meeting Place Dropdown ─────── -->
+          <div class="meeting-control">
+            <select name="meeting_place" id="meeting_place" required>
+              <option value="" disabled selected>Select a location…</option>
+              <option>J. Paul Leonard Library</option>
+              <option>Cesar Chavez Student Center</option>
+              <option>Dining Commons</option>
+              <option>Humanities Building</option>
+              <option>Campus Quad (Outside Science Building)</option>
+            </select>
+            <a
+              href="https://maps.sfsu.edu"
+              target="_blank"
+              rel="noopener"
+              class="meeting-map-link"
+            >
+              View Map&nbsp;<i class="fa fa-external-link"></i>
+            </a>
+          </div>
+          <!-- ─────────────────────────────────────── -->
+
           <button type="submit" class="message-btn">Send Message</button>
           <p id="messageStatus" class="status-message"></p>
         </form>

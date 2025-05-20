@@ -1,229 +1,173 @@
+/*=============================================
+=            Color & Spacing Variables         =
+=============================================*/
 :root {
-  --deep-blue: #231161;
-  --gold: #C99700;
-  --pale-gold: #E9D597;
-  --purple: #463077;
+  /* Colors */
+  --color-primary:    #231161;   /* Deep Blue */
+  --color-secondary:  #C99700;   /* Gold */
+  --color-secondary-light: #E9D597; /* Pale Gold */
+  --color-accent:     #463077;   /* Purple */
+  --color-bg:         #f5f6f8;
+  --color-surface:    #ffffff;
+  --color-gray-light: #f8f8f8;
+  --color-gray:       #cccccc;
+  --color-text:       #333333;
+  --color-danger:     #e53e3e;
+
+  /* Spacing */
+  --space-xs: 0.4rem;
+  --space-sm: 0.8rem;
+  --space-md: 1.6rem;
+  --space-lg: 2.4rem;
+
+  /* Borders & Transitions */
+  --radius: 0.5rem;
+  --transition: 0.2s ease-in-out;
 }
 
-body {
-  font-family: 'Lato', sans-serif;
-  background: #f5f6f8;
-  color: #333;
+/*=============================================
+=               Global Resets                  =
+=============================================*/
+* {
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Roboto', sans-serif;
-}
-
-.dashboard-container {
-  display: flex;
-  flex-grow: 1;
-  min-height: calc(100vh - 100px);
-  gap: 2rem;
-  align-items: flex-start;
-  justify-content: space-between;
-}
-
-.sidebar {
-  min-height: calc(100vh - 80px);
-}
-
-.profile-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.profile-header {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  margin-bottom: 2rem;
-}
-
-.profile-image {
-  width: 150px;
-  height: 150px;
-  overflow: hidden;
-  border-radius: 50%;
-  border: 2px solid var(--gold);
-}
-
-.profile-image img {
+html, body {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-}
-
-.profile-name h2 {
-  font-size: 2rem;
-  color: var(--deep-blue);
-  font-weight: 700;
-}
-
-/* Listings as product grid */
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 2rem;
-}
-
-.product-card {
-  background: #fff;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  will-change: transform;
-  position: relative;
-}
-
-.product-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-}
-
-.product-image {
-  position: relative;
-  padding: 1rem;
-  background-color: #f8f8f8;
-  text-align: center;
-}
-
-.product-image img {
-  max-width: 100%;
-  height: 140px;
-  object-fit: contain;
-}
-
-.card-text {
-  padding: 1rem;
-}
-
-.card-text h3 {
-  font-size: 1rem;
-  margin-bottom: 0.5rem;
-  color: #333;
-}
-
-.card-text .price {
-  font-size: 1rem;
-  font-weight: bold;
-  color: var(--gold);
-}
-
-.dashboard-wrapper {
-  padding: 2rem;
+  min-height: 100%;
   font-family: 'Lato', sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
 }
 
+/*=============================================
+=             Dashboard Wrapper               =
+=============================================*/
+.dashboard-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-sm);
+}
+
+/*---------------------------------------------
+  Header & Create Button
+---------------------------------------------*/
 .dashboard-header {
   display: flex;
   justify-content: flex-end;
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-md);
 }
 
-.profile-avatar img {
-  width: 60px;
-  height: 60px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 2px solid var(--deep-blue);
+/* new wrapper: tabs + create button on one line */
+.dashboard-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
 }
 
-/* Tab Buttons */
+
+/* punchy “Create Listing” */
+.create-listing-btn {
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-secondary);
+  color: var(--color-surface);
+  font-weight: 600;
+  border-radius: var(--radius);
+  text-decoration: none;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.create-listing-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+/*=============================================
+=                   Tabs                      =
+=============================================*/
+/* Container styling */
 .dashboard-tabs {
   display: flex;
-  gap: 1rem;
-  margin-bottom: 1rem;
+  background-color: var(--color-gray-light);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--color-gray);
 }
 
+/* Individual tab buttons */
 .dash-tab {
-  padding: 0.6rem 1.2rem;
-  background-color: var(--deep-blue);
-  color: white;
+  flex: 1;
+  padding: var(--space-sm) var(--space-lg);
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--color-primary);
+  background: transparent;
   border: none;
-  border-radius: 4px;
   cursor: pointer;
+  transition: background var(--transition), color var(--transition);
 }
 
+/* Separator line between tabs */
+.dash-tab + .dash-tab {
+  border-left: 1px solid var(--color-gray);
+}
+
+/* Hover on inactive tabs */
+.dash-tab:not(.active):hover {
+  background-color: var(--color-surface);
+}
+
+/* Active tab styling */
 .dash-tab.active {
-  background-color: var(--gold);
-  color: var(--deep-blue);
+  background-color: var(--color-surface);
+  color: var(--color-secondary);
+  box-shadow: inset 0 -3px 0 var(--color-secondary);
+  position: relative;
+  z-index: 1;
 }
 
-/* Tab Content */
+/*=============================================
+=                 Tab Content                 =
+=============================================*/
 .tab-content {
   display: none;
 }
-
 .tab-content.active {
   display: block;
 }
 
-/* Message List */
+/*=============================================
+=               Message List                  =
+=============================================*/
 .message-list {
   list-style: none;
-  padding: 0;
-  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
 }
 
 .message-item {
-  border-bottom: 1px solid #ccc;
-  padding: 20px;
-  background-color: #fff;
-  border-radius: 6px;
-  margin-bottom: 16px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  background-color: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  padding: var(--space-md);
+  transition: transform var(--transition), box-shadow var(--transition);
+  position: relative;
 }
-
-.message-details {
-  background: #f9f9f9;
-  padding: 16px;
-  border-radius: 5px;
-  font-size: 0.95rem;
-}
-
 .message-item:hover {
-  background-color: #f0f0f0;
-}
-
-.message-summary {
-  font-weight: bold;
-}
-
-
-.close-msg {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  border: none;
-  background: transparent;
-  font-size: 16px;
-  cursor: pointer;
-  color: #999;
-}
-
-/* Delete Button */
-.delete-btn {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  font-size: 16px;
-  color: red;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
 }
 
 .message-flex {
   display: flex;
-  gap: 1.5rem;
+  gap: var(--space-md);
   align-items: flex-start;
 }
 
@@ -231,27 +175,93 @@ h1, h2, h3, h4, h5, h6 {
   width: 100px;
   height: 100px;
   object-fit: cover;
-  border: 2px solid var(--pale-gold);
-  border-radius: 4px;
-}
-.create-listing-btn {
-  padding: 0.6rem 1.2rem;
-  background-color: var(--gold);
-  color: white;
-  font-weight: bold;
-  border-radius: 4px;
-  text-decoration: none;
-  font-size: 0.95rem;
-  transition: background-color 0.3s ease;
+  border: 2px solid var(--color-secondary-light);
+  border-radius: var(--radius);
 }
 
-.create-listing-btn:hover {
-  background-color: #b38700;
-}
-.delete-btn:hover {
-  color: darkred;
+.message-details {
+  flex: 1;
 }
 
-.delete-btn .fa-trash {
-  pointer-events: none;
+/*=============================================
+=               Product Grid                  =
+=============================================*/
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-lg);
+}
+
+.product-card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: transform var(--transition), box-shadow var(--transition);
+  overflow: hidden;
+  position: relative;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+/*---------------------------------------------
+  Product Image & Delete Button
+---------------------------------------------*/
+.product-image {
+  background-color: var(--color-gray-light);
+  text-align: center;
+  padding: var(--space-md);
+  position: relative;
+}
+
+.product-image img {
+  max-width: 100%;
+  height: 160px;
+  object-fit: contain;
+}
+
+.delete-btn {
+  position: absolute;
+  top: var(--space-xs);
+  right: var(--space-xs);
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  color: var(--color-danger);
+  opacity: 0;
+  transition: opacity var(--transition);
+  cursor: pointer;
+}
+.product-card:hover .delete-btn {
+  opacity: 1;
+}
+
+/*---------------------------------------------
+  Card Text
+---------------------------------------------*/
+.card-text {
+  padding: var(--space-md);
+  text-align: center;
+}
+
+.card-text h3 {
+  font-size: 1rem;
+  margin-bottom: var(--space-xs);
+  color: var(--color-primary);
+}
+
+.card-text .price {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+}
+
+/*=============================================
+=                  Empty States               =
+=============================================*/
+.empty {
+  padding: var(--space-md);
+  text-align: center;
+  color: #333333;
 }
