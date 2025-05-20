@@ -10,21 +10,19 @@
 </head>
 <body>
   {% include 'navbar.html' %}
-
   <main class="product-detail-page">
     <div class="product-container">
-
       <!-- Left: Image Gallery -->
       <section class="image-gallery">
-        <div class="thumbnail-list">
-          <!-- your thumbnails -->
+        <!-- your thumbnails -->
+        <!-- <div class="thumbnail-list">
           <img src="{{ url_for('static', filename='IMAGES/thumb1.jpg') }}" alt="">
           <img src="{{ url_for('static', filename='IMAGES/thumb2.jpg') }}" alt="">
           <img src="{{ url_for('static', filename='IMAGES/thumb3.jpg') }}" alt="">
           <img src="{{ url_for('static', filename='IMAGES/thumb4.jpg') }}" alt="">
-        </div>
+        </div> -->
         <img src="{{ url_for('static', filename=product.image_path) }}"
-             alt="{{ product.title }}" class="main-image">
+          alt="{{ product.title }}" class="main-image">
       </section>
 
       <!-- Center: Product Info -->
@@ -44,23 +42,20 @@
           <div class="seller-email">{{ product.seller_email }}</div>
         </div>
         <!-- Post back to the same URL -->
-            <form method="POST"
-                  action="{{ url_for('product.product_detail', product_id=product.id) }}">
-              <button type="submit" class="message-btn">
-                Send Message
-              </button>
-            </form>
-  
-            {% if show_warning %}
-              <div class="login-warning">
-                Please log in or register to send a message.
-              </div>
-            {% endif %}
+        <form method="POST"
+          action="{{ url_for('product.product_detail', product_id=product.id) }}">
+          <button type="submit" class="message-btn">
+            Send Message
+          </button>
+        </form>
+        {% if show_warning %}
+        <div class="login-warning">
+          Please log in or register to send a message.
+        </div>
+        {% endif %}
       </section>
-
     </div>
   </main>
-
   {% include 'footer.html' %}
 </body>
 </html>

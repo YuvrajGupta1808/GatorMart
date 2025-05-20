@@ -32,6 +32,7 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   flex-direction: column;
   justify-content: stretch;
+  padding-top: 10vh;
 }
 
 /* ============================= */
@@ -39,11 +40,12 @@ h1, h2, h3, h4, h5, h6 {
 /* ============================= */
 .product-container {
   display: grid;
-  grid-template-columns: 1fr 1.2fr 0.8fr;
+  grid-template-columns: 1.2fr 1.2fr 0.8fr;
   gap: 2rem;
   align-items: start;
   min-height: 100%;
   max-width: 90%;
+  margin: 0 auto;
 }
 
 /* ============================= */
@@ -51,11 +53,9 @@ h1, h2, h3, h4, h5, h6 {
 /* ============================= */
 .image-gallery {
   display: flex;
-  gap: 1rem;
-  padding-right: 2rem;
 }
 
-.thumbnail-list {
+/* .thumbnail-list {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -73,7 +73,7 @@ h1, h2, h3, h4, h5, h6 {
 .thumbnail-list img:hover,
 .thumbnail-list img.active {
   border-color: #febd69;
-}
+} */
 
 /* Make the main image fill the entire left column */
 .main-image {
@@ -81,7 +81,7 @@ h1, h2, h3, h4, h5, h6 {
   aspect-ratio: 1/1;
   object-fit: contain;
   background-color: #fafafa;
-  border-radius: 4px;
+  border-radius: 8px;
 }
 
 /* ============================= */
@@ -90,30 +90,29 @@ h1, h2, h3, h4, h5, h6 {
 .product-info {
   display: flex;
   flex-direction: column;
-  margin-left: 3rem;
+  /* margin-left: 3rem; */
 }
-
 .product-info h2 {
   font-size: 2rem;
   margin-bottom: 0.5rem;
-  border-bottom: 1px solid #eee;
-  padding-bottom: 0.5rem;
+  padding: 1rem;
+  border-bottom: 1px solid #ddd;
   align-self: stretch;
 }
-
 .product-info, .seller-info {
   align-self: stretch; /* makes children stretch vertically */
 }
 .product-info .description {
   font-size: 1.1rem;
   line-height: 1.6;
-  /* margin-bottom: 1rem; */
+  padding: 1rem;
   color: #555;
 }
 
 .details-list {
   list-style: none;
-  padding-left: 0;
+  padding-left: 1rem;
+  padding-right: 1rem;
 }
 .details-list li {
   font-size: 1rem;
@@ -143,12 +142,10 @@ h1, h2, h3, h4, h5, h6 {
   flex-direction: column;
   gap: 0.25rem;
 }
-
 .price-email .price {
   font-size: 2rem;
   font-weight: 700;
 }
-
 .price-email .seller-email {
   font-size: 0.9rem;
   color: #777;
@@ -162,9 +159,10 @@ h1, h2, h3, h4, h5, h6 {
   padding: 0.75rem;
   background-color: #febd69;
   border: none;
-  border-radius: 4px;
+  border-radius: 8px;
   font-size: 1rem;
   font-family: 'Roboto', sans-serif;
+  font-weight: 600;
   color: #222;
   cursor: pointer;
   transition: background-color 0.3s ease, transform 0.1s ease;
