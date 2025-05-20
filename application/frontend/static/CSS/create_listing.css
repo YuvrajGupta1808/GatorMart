@@ -19,8 +19,8 @@ html, body {
 /* ============================= */
 .main-panel {
   max-width: 1200px;   /* was 800px */
-  width: 90%;          /* fluid fallback */
-  margin: 3rem auto;
+  width: 100%;          /* fluid fallback */
+  margin: 0 auto;
   padding: 2rem;
   border-radius: 6px;
 }
@@ -29,7 +29,6 @@ html, body {
   font-family: 'Roboto', sans-serif;
   font-size: 1.75rem;
   text-align: left;
-  margin-bottom: 1.5rem;
   color: #222;
 }
 
@@ -59,7 +58,6 @@ html, body {
 }
 
 .field-group label {
-  margin-bottom: 0.4rem;
   font-weight: 600;
   font-size: 0.95rem;
   color: #444;
@@ -105,6 +103,19 @@ html, body {
   cursor: pointer;
   border-radius: 4px;
 }
+.consent-group {
+  background-color: #f0f4ff;
+  border-left: 4px solid #4a90e2;
+  padding: 1rem;
+  font-size: 0.95rem;
+  border-radius: 4px;
+  color: #2c3e50;
+  font-family: 'Lato', sans-serif;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
 
 /* ============================= */
 /* Action Buttons                */
@@ -113,7 +124,6 @@ html, body {
   grid-column: 1 / -1;
   display: flex;
   gap: 1rem;
-  margin-top: 2rem;
 }
 
 /* base button style */
@@ -126,17 +136,18 @@ html, body {
   cursor: pointer;
   transition: background .2s, color .2s, transform .1s;
   text-align: center;
+  font-weight: bold;
 }
 
 /* Post button */
 .submit-btn {
-  background: #333;
-  color: #fff;
+  background: #febd69;
+  color: #222;
   border: none;
 }
 
 .submit-btn:hover {
-  background: #444;
+  background: #e9ae60;
   transform: translateY(-1px);
 }
 
@@ -155,12 +166,57 @@ html, body {
 /* ============================= */
 /* Responsive Adjustments        */
 /* ============================= */
-@media (max-width: 800px) {
+@media (max-width: 1024px) {
+  /* Tablet: switch to two-column layout */
+  .listing-form {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  /* Remove before-pseudo on tablet/mobile */
+  .listing-form::before {
+    display: none;
+  }
+
+  /* Make .full-width fields easier to scan */
+  .field-group.full-width {
+    padding-top: 1rem;
+    border-top: 1px solid #ddd;
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Mobile: single-column stack */
   .listing-form {
     grid-template-columns: 1fr;
+    gap: 2rem;
+    width: 90%;
+    margin: 0 auto;           /* center the grid itself */
   }
-  
-  .listing-form::before {
-    display: none;  /* remove separator on small screens */
+
+  /* Enlarge touch targets */
+  .field-group input,
+  .field-group select,
+  .field-group textarea {
+    font-size: 1.1rem;
+    padding: 1rem;
+    width: 90%;
+    margin: 0 auto;           /* center each field */
+    display: block;           /* ensure margin auto works */
+  }
+
+  /* Stack & center action buttons */
+  .action-buttons {
+    flex-direction: column;
+    align-items: center;      /* center the column of buttons */
+    gap: 1rem;
+  }
+  .action-buttons .submit-btn,
+  .action-buttons .cancel-btn {
+    width: 90%;
+    padding: 1rem;
+    margin: 0 auto;           /* center each button */
   }
 }

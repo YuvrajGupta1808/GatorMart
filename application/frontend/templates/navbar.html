@@ -2,7 +2,7 @@
   <header>
     <div class="header-container">
         <div class="title-section">
-            <h3>Software Engineering Class SFSU Spring 2025 CSC648-03 | Team 5</h3>
+            <h3>SFSU Software Engineering Class - Spring 2025 [ CSC648-03 | Team 5 ]</h3>
         </div>
 
         <div class="mobile">
@@ -50,7 +50,20 @@
         <!-- Account / Dashboard -->
         <a href="{{ url_for('main.index') }}">About</a>
         <a href="{{ url_for('dashboard.create_listing') }}">Sell</a>
-        <a href="{{ url_for('dashboard.dashboard') }}">Dashboard</a>
+          <!-- Dashboard dropdown -->
+          <div class="dashboard-dropdown">
+          <div class="dashboard-icon">
+                    <a href="{{ url_for('dashboard.dashboard') }}">Dashboard</a>
+          </div>
+            <div class="dashboard-menu">
+                {% if session.user_id %}
+                    <a href="{{ url_for('auth.logout') }}">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('auth.login') }}">Login</a>
+                    <a href="{{ url_for('auth.register') }}">Register</a>
+                {% endif %}
+            </div>
+          </div>
       </div>
     </div>
   </header>

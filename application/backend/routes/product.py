@@ -14,7 +14,8 @@ def product_detail(product_id):
         SELECT
           i.*,
           c.name  AS category_name,
-          u.email AS seller_email
+          u.email AS seller_email,
+            u.id    AS seller_id
         FROM items i
         LEFT JOIN categories c ON i.category_id = c.id
         LEFT JOIN users      u ON i.user_id     = u.id

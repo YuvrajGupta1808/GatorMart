@@ -1,39 +1,31 @@
-/* 🎨 Import Lato & Roboto Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Roboto:wght@300;400;500&display=swap');
-
-/* 🎯 General Styles */
-body {
-    font-family: 'Roboto', sans-serif; /* Roboto for body text */
-    background: #f4f4f4;
-    color: #333;
-    text-align: center;
+/* ============================= */
+/* Base Reset & Font Styling     */
+/* ============================= */
+* {
     margin: 0;
     padding: 0;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
+    box-sizing: border-box;
 }
 
-/* 🎯 Title Styling */
-.title {
-    margin-top: 20px;
+html, body {
+  background-color: #f5f6f8;
+  color: #333;
+  font-family: 'Lato', sans-serif;
+  min-height: 100vh;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
-.title h3 {
-    font-size: inherit;
-    font-family: 'Lato', sans-serif; /* Lato for headings */
-    font-weight: 700;
-    color: #000;
-    margin-bottom: 15px;
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Roboto', sans-serif;
+  color: #222;
 }
 
-.title h2 {
-    font-size: inherit;
-    font-family: 'Lato', sans-serif; /* Lato for subheadings */
-    font-weight: 500;
-    color: #666;
-    margin-bottom: 15px;
-}
+/* ============================= */
+/* Main Content Layout           */
+/* ============================= */
 
 /* 📌 Team Section - Perfect Center Alignment */
 .team-container {
@@ -42,10 +34,11 @@ body {
     align-items: center;
     justify-content: center; /* Centers vertically */
     gap: 2vw;               /* Vertical gap between rows */
-    width: 100%;
-    max-width: 1200px;
+    /* width: 100%; */
+    max-width: 90%;
     margin: 0 auto;          /* Centers horizontally */
     text-align: center;
+    flex: 1;
 }
 
 /* ➤ Row: Default (use for both 3 or 2 members) */
@@ -73,7 +66,7 @@ body {
     color: #000;
     font-size: inherit;
     font-family: 'Roboto', sans-serif; /* Roboto for member names */
-    font-weight: 500;
+    font-weight: 550;
     transition: transform 0.3s ease-in-out;
 }
 
@@ -95,8 +88,8 @@ body {
 p {
     font-family: 'Roboto', sans-serif;
     font-size: inherit;
-    color: #444;
-    line-height: 1.6;
+    color: #333;
+    line-height: 2;
 }
 
 /* 📱 Responsive Design for Small Screens */
