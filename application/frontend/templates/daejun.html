@@ -1,40 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Me</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/about.css') }}">
-    <link rel="preconnect" href="https://fonts.googleapis.com"> 
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> 
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Me</title>
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700|Lato:400,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='CSS/about.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
+
 <body>
   {% include 'navbar.html' %}
   <div class="container">
     <!-- Left Section -->
     <div class="left-section">
-        <img src="{{ url_for('static', filename='IMAGES/daejun.jpeg') }}" alt="Profile Image" class="profile-image">
+      <img src="{{ url_for('static', filename='IMAGES/daejun.jpeg') }}" alt="Profile Image" class="profile-image">
     </div>
 
     <!-- Right Section -->
     <div class="right-section">
-      <a href="{{ url_for('main.home') }}" class="back-button">← Back</a>
+      <a href="{{ url_for('main.index') }}" class="back-button">← Back</a>
       <h1>Dae'juan Graham</h1>
-        <h2>Backend Lead</h2>
-        <!-- 
+      <h2>Backend Lead</h2>
+      <!-- 
         <a href="#" class="btn">Visit My Website</a>-->
-        <p><br>Hi! I’m Daejuan Graham, a Computer Science student at San Francisco State University with a strong passion for coding, problem-solving, and continuous learning. I specialize in Python and Java, with experience in JavaScript, HTML, CSS, and C/C++. I enjoy building user-friendly websites, diving into backend development, and tackling system-level programming challenges. Always eager to collaborate and grow, I’m excited to contribute to impactful projects. Feel free to check out my work on GitHub or connect with me—let’s create something great together!</p>
-        <br>
-        <!-- Social Icons -->
-        <div class="social-icons">
-            <a href="https://www.linkedin.com/in/dae-juan-graham-62a584225"><img src="{{ url_for('static', filename='IMAGES/LinkedIn.png') }}" alt="LinkedIn"></a>
-            <a href="https://github.com/dgdagreat"><img src="{{ url_for('static', filename='IMAGES/github.jpeg') }}" alt="Github"></a>
-            <a href="mailto:daejuan.graham@yahoo.com"><img src="{{ url_for('static', filename='IMAGES/email.png') }}" alt="Email"></a>
-        </div>
+      <p><br>Hi! I’m Daejuan Graham, a Computer Science student at San Francisco State University with a strong passion
+        for coding, problem-solving, and continuous learning. I specialize in Python and Java, with experience in
+        JavaScript, HTML, CSS, and C/C++. I enjoy building user-friendly websites, diving into backend development, and
+        tackling system-level programming challenges. Always eager to collaborate and grow, I’m excited to contribute to
+        impactful projects. Feel free to check out my work on GitHub or connect with me—let’s create something great
+        together!</p>
+      <br>
+      <!-- Social Icons -->
+      <div class="social-icons">
+        <a href="https://www.linkedin.com/in/dae-juan-graham-62a584225"><img
+            src="{{ url_for('static', filename='IMAGES/LinkedIn.png') }}" alt="LinkedIn"></a>
+        <a href="https://github.com/dgdagreat"><img src="{{ url_for('static', filename='IMAGES/github.jpeg') }}"
+            alt="Github"></a>
+        <a href="mailto:daejuan.graham@yahoo.com"><img src="{{ url_for('static', filename='IMAGES/email.png') }}"
+            alt="Email"></a>
+      </div>
     </div>
-</div>
-{% include 'footer.html' %}
+  </div>
+  {% include 'footer.html' %}
 </body>
+
 </html>
