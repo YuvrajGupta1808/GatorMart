@@ -1,41 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Team Members</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/index.css') }}">
-    <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Team Members</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='CSS/index.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body>
   {% include 'navbar.html' %}
-    <br><br><br><br>
-        <div class="team-container">
-          <div class="team-row">
-            <a href="{{ url_for('team.yuvraj') }}" class="member">
-                <img src="{{ url_for('static', filename='IMAGES/yuvraj.png') }}" alt="Yuvraj Gupta">
-                <p>Yuvraj Gupta</p>
-            </a>
-            <a href="{{ url_for('team.daejun') }}" class="member">
-                <img src="{{ url_for('static', filename='IMAGES/daejun.jpeg') }}" alt="Dae'juan Graham">
-                <p>Dae'juan Graham</p>
-            </a>
-            <a href="{{ url_for('team.felix') }}" class="member">
-                <img src="{{ url_for('static', filename='IMAGES/felix.jpg') }}" alt="Felix-James Okugbe">
-                <p>Felix-James Okugbe</p>
-            </a>
-          </div>
-          <div class="team-row two-members">
-            <a href="{{ url_for('team.ivan') }}" class="member">
-              <img src="{{ url_for('static', filename='IMAGES/ivan.png') }}" alt="Member 5">
-              <p>Ivan Wu</p>
-            </a>
-            <a href="{{ url_for('team.kenderick') }}" class="member">
-                <img src="{{ url_for('static', filename='IMAGES/kenderick.png') }}" alt="kenderick Zhang">
-                <p>Kenderick Zhang</p>
-            </a>
-          </div>
-        </div>
-        {% include 'footer.html' %}
+  <br><br><br><br>
+    <div class="team-container">
+      <div class="team-row">
+        <a href="{{ url_for('team.yuvraj') }}" class="member">
+          <img src="{{ url_for('static', filename='IMAGES/yuvraj.png') }}" alt="Yuvraj Gupta">
+          <p>Yuvraj Gupta</p>
+        </a>
+        <a href="{{ url_for('team.daejun') }}" class="member">
+          <img src="{{ url_for('static', filename='IMAGES/daejun.jpeg') }}" alt="Dae'juan Graham">
+          <p>Dae'juan Graham</p>
+        </a>
+        <a href="{{ url_for('team.felix') }}" class="member">
+          <img src="{{ url_for('static', filename='IMAGES/felix.jpg') }}" alt="Felix-James Okugbe">
+          <p>Felix-James Okugbe</p>
+        </a>
+      </div>
+      <div class="team-row two-members">
+        <a href="{{ url_for('team.ivan') }}" class="member">
+          <img src="{{ url_for('static', filename='IMAGES/ivan.png') }}" alt="Member 5">
+          <p>Ivan Wu</p>
+        </a>
+        <a href="{{ url_for('team.kenderick') }}" class="member">
+          <img src="{{ url_for('static', filename='IMAGES/kenderick.png') }}" alt="kenderick Zhang">
+          <p>Kenderick Zhang</p>
+        </a>
+      </div>
+    </div>
+  {% include 'footer.html' %}
 </body>
 </html>
