@@ -4,16 +4,12 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>Dashboard</title>
-  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700|Lato:400,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="stylesheet" href="{{ url_for('static', filename='CSS/navbar.css') }}">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700|Lato:400,700&display=swap" rel="stylesheet">  
   <link rel="stylesheet" href="{{ url_for('static', filename='CSS/dashboard.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='CSS/sidepanel.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
 <body>
-
   {% include 'navbar.html' %}
-
   <div class="dashboard-wrapper">
     <!-- Tab Buttons -->
     <div class="dashboard-tabs">
@@ -68,7 +64,6 @@
         <p class="empty">You have no active listings.</p>
       {% endif %}
     </div>
-
   </div>
 
   {% include 'footer.html' %}

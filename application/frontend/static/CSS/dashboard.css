@@ -1,18 +1,24 @@
 :root {
   --deep-blue: #231161;
-  --gold: #C99700;
+  --gold: #febd69;;
   --pale-gold: #E9D597;
   --purple: #463077;
 }
 
-body {
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
   font-family: 'Lato', sans-serif;
   background: #f5f6f8;
   color: #333;
-  margin: 0;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  height: 100%;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -38,66 +44,79 @@ footer {
   border-top: 1px solid #ddd;
 }
 
-
 /* Listings as product grid */
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 2rem;
+  max-width: 72vw;  /* or any width you prefer */
+  margin: 0 auto;
+  gap: 2.2vh;
 }
 
 .product-card {
-  background: #fff;
+  background-color: #e7e7e7;
   border: 1px solid #ddd;
-  border-radius: 6px;
+  border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.05);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   will-change: transform;
   position: relative;
 }
-
 .product-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
 }
-
 .product-image {
   position: relative;
-  padding: 1rem;
-  background-color: #f8f8f8;
   text-align: center;
 }
-
-.product-image img {
-  max-width: 100%;
-  height: 140px;
+.product-card img {
+  display: block;
+  aspect-ratio: 1/1;
+  background-color: #fff;
+  margin: 0 auto;
+  width: 100%;
+  height: 72%;
   object-fit: contain;
+  border-radius: 8px;
 }
-
 .card-text {
   padding: 1rem;
 }
-
 .card-text h3 {
   font-size: 1rem;
-  margin-bottom: 0.5rem;
-  color: #333;
+  color: #666;
 }
-
 .card-text .price {
-  font-size: 1rem;
+  font-size: 1.2rem;
   font-weight: bold;
-  color: var(--gold);
+  color: #222;
 }
 
+.product-area {
+  display: flex;
+  flex-direction: column; /* Sort section on top, product grid below */
+  gap: 1rem;
+}
+
+.info-bar {
+  display: flex;
+  justify-content: space-between; /* Distribute space evenly between children */
+  align-items: center; /* Vertically center the items */
+  padding: 0.5vh 1vh; /* Adjust padding as needed */
+}
 .dashboard-wrapper {
-  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  /* padding: 2rem; */
   font-family: 'Lato', sans-serif;
+  padding: 1rem 6%;
 }
-
 .dashboard-header {
   display: flex;
   justify-content: flex-end;
+  padding: 0.5vh 1vh;
   margin-bottom: 1rem;
 }
 
@@ -109,32 +128,37 @@ footer {
   border: 2px solid var(--deep-blue);
 }
 
+
 /* Tab Buttons */
 .dashboard-tabs {
   display: flex;
   gap: 1rem;
   margin-bottom: 1rem;
 }
-
 .dash-tab {
   padding: 0.6rem 1.2rem;
-  background-color: var(--deep-blue);
+  background-color: var(--purple);
   color: white;
+  font-weight: 600;
   border: none;
   border-radius: 4px;
   cursor: pointer;
 }
-
+.dash-tab:hover {
+  background-color: var(--deep-blue);
+}
 .dash-tab.active {
   background-color: var(--gold);
-  color: var(--deep-blue);
+  color: #222;
+}
+.dash-tab.active:hover {
+  background: #e9ae60;
 }
 
 /* Tab Content */
 .tab-content {
   display: none;
 }
-
 .tab-content.active {
   display: block;
 }
@@ -144,29 +168,24 @@ footer {
   list-style: none;
   padding: 0;
 }
-
 .message-item {
   border-bottom: 1px solid #ccc;
   padding: 10px;
   cursor: pointer;
   position: relative;
 }
-
 .message-item:hover {
   background-color: #f0f0f0;
 }
-
 .message-summary {
   font-weight: bold;
 }
-
 .message-details {
   margin-top: 10px;
   background: #f9f9f9;
   padding: 10px;
   border-radius: 5px;
 }
-
 .close-msg {
   position: absolute;
   top: 10px;
@@ -189,11 +208,52 @@ footer {
   font-size: 16px;
   color: red;
 }
-
 .delete-btn:hover {
   color: darkred;
 }
-
 .delete-btn .fa-trash {
   pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .dashboard-wrapper {
+    padding: 1rem;
+  }
+
+  .dashboard-tabs {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-image img {
+    height: 100px;
+  }
+
+  .dash-tab {
+    font-size: 0.9rem;
+    padding: 0.5rem;
+  }
+
+  .card-text h3 {
+    font-size: 0.95rem;
+  }
+
+  .card-text .price {
+    font-size: 0.95rem;
+  }
+
+  .delete-btn {
+    top: 4px;
+    right: 4px;
+    font-size: 14px;
+  }
+
+  .profile-avatar img {
+    width: 50px;
+    height: 50px;
+  }
 }
