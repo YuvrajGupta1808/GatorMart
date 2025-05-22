@@ -16,7 +16,7 @@ def home():
       FROM items
       JOIN categories ON items.category_id = categories.id
     """
-    filters = []
+    filters = ["items.islive = '1'"]
     params  = []
 
     if category_filter != "all":

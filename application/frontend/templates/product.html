@@ -1,11 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GSG0KGBLM0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-GSG0KGBLM0');
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>{{ product.title }} – Gator Mart</title>
   <link href="https://fonts.googleapis.com/css?family=Roboto:400,700|Lato:400,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='CSS/product.css') }}">
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+  />
 </head>
 <body>
   {% include 'navbar.html' %}
@@ -15,13 +28,6 @@
 
       <!-- Left: Image Gallery -->
       <section class="image-gallery">
-        <div class="thumbnail-list">
-          <!-- your thumbnails -->
-          <img src="{{ url_for('static', filename='IMAGES/thumb1.jpg') }}" alt="">
-          <img src="{{ url_for('static', filename='IMAGES/thumb2.jpg') }}" alt="">
-          <img src="{{ url_for('static', filename='IMAGES/thumb3.jpg') }}" alt="">
-          <img src="{{ url_for('static', filename='IMAGES/thumb4.jpg') }}" alt="">
-        </div>
         <img src="{{ url_for('static', filename=product.image_path) }}"
              alt="{{ product.title }}" class="main-image">
       </section>
@@ -42,109 +48,41 @@
           <div class="price">${{ "%.2f"|format(product.price) }}</div>
           <div class="seller-email">{{ product.seller_email }}</div>
         </div>
-        
         {% if session.user_id %}
-            {% if session.user_id != product.seller_id %}
-                <form method="POST" class="message-form" id="messageForm">
-                    <div class="message-input-container">
-                        <textarea 
-                            name="message" 
-                            placeholder="Hi! I'm interested in your item. Is it still available?" 
-                            required
-                            class="message-input"
-                            maxlength="1000"
-                        ></textarea>
-                        <div class="suggestions">
-                            {% for suggestion in suggestions %}
-                                <div class="suggestion-item" onclick="usesuggestion(this.textContent)">
-                                    {{ suggestion }}
-                                </div>
-                            {% endfor %}
-                        </div>
-                    </div>
-                    <div class="char-counter">1000 characters remaining</div>
-                    <button type="submit" class="message-btn">
-                        <span class="btn-text">Send Message</span>
-                        <div class="btn-loader" style="display: none;">
-                            <div class="spinner"></div>
-                        </div>
-                    </button>
-                    <div class="message-status"></div>
-                </form>
-                <script>
-                    document.getElementById('messageForm').addEventListener('submit', async (e) => {
-                        e.preventDefault();
-                        
-                        const form = e.target;
-                        const button = form.querySelector('.message-btn');
-                        const btnText = button.querySelector('.btn-text');
-                        const btnLoader = button.querySelector('.btn-loader');
-                        const status = form.querySelector('.message-status');
-                        
-                        // Show loading state
-                        button.disabled = true;
-                        btnText.style.display = 'none';
-                        btnLoader.style.display = 'block';
-                        
-                        try {
-                            const response = await fetch(form.action, {
-                                method: 'POST',
-                                body: new FormData(form)
-                            });
-                            
-                            if (response.ok) {
-                                status.textContent = 'Message sent successfully!';
-                                status.className = 'message-status success';
-                                form.reset();
-                                setTimeout(() => {
-                                    window.location.href = "{{ url_for('dashboard.dashboard', active_tab='messages') }}";
-                                }, 1500);
-                            } else {
-                                throw new Error('Failed to send message');
-                            }
-                        } catch (err) {
-                            status.textContent = 'Failed to send message. Please try again.';
-                            status.className = 'message-status error';
-                        } finally {
-                            // Restore button state
-                            button.disabled = false;
-                            btnText.style.display = 'block';
-                            btnLoader.style.display = 'none';
-                        }
-                    });
+        <form id="messageForm">
+          <input type="hidden" name="receiver_id" value="{{ product.seller_id }}">
+          <input type="hidden" name="item_id" value="{{ product.id }}">
 
-                    // Character counter
-                    const textarea = document.querySelector('.message-input');
-                    const counter = document.querySelector('.char-counter');
-                    const maxLength = textarea.getAttribute('maxlength');
+          <textarea name="content" rows="5" placeholder="Write your message to the seller..." required></textarea>
+          <br><br>
+          <!-- ─────── Meeting Place Dropdown ─────── -->
+          <div class="meeting-control">
+            <select name="meeting_place" id="meeting_place" required>
+              <option value="" disabled selected>Select a location…</option>
+              <option>J. Paul Leonard Library</option>
+              <option>Cesar Chavez Student Center</option>
+              <option>Dining Commons</option>
+              <option>Humanities Building</option>
+              <option>Campus Quad (Outside Science Building)</option>
+            </select>
+            <a
+              href="https://maps.sfsu.edu"
+              target="_blank"
+              rel="noopener"
+              class="meeting-map-link"
+            >
+              View Map&nbsp;<i class="fa fa-external-link"></i>
+            </a>
+          </div>
+          <!-- ─────────────────────────────────────── -->
 
-                    textarea.addEventListener('input', () => {
-                        const remaining = maxLength - textarea.value.length;
-                        counter.textContent = `${remaining} characters remaining`;
-                    });
-
-                    function usesuggestion(text) {
-                        document.querySelector('.message-input').value = text;
-                        document.querySelector('.suggestions').style.display = 'none';
-                    }
-
-                    document.querySelector('.message-input').addEventListener('focus', function() {
-                        document.querySelector('.suggestions').style.display = 'block';
-                    });
-
-                    document.addEventListener('click', function(e) {
-                        if (!e.target.closest('.message-input-container')) {
-                            document.querySelector('.suggestions').style.display = 'none';
-                        }
-                    });
-                </script>
-            {% else %}
-                <div class="own-listing">This is your listing</div>
-            {% endif %}
+          <button type="submit" class="message-btn">Send Message</button>
+          <p id="messageStatus" class="status-message"></p>
+        </form><br><br>
         {% else %}
-            <div class="login-warning">
-                Please <a href="{{ url_for('auth.login') }}">log in</a> to send a message.
-            </div>
+        <div class="login-warning">
+          Please log in or register to send a message.
+        </div>
         {% endif %}
       </section>
 
@@ -152,5 +90,39 @@
   </main>
 
   {% include 'footer.html' %}
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const form = document.getElementById('messageForm');
+      const statusEl = document.getElementById('messageStatus');
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          const formData = new FormData(form);
+
+          fetch('/dashboard/send_message', {
+            method: 'POST',
+            body: formData
+          })
+          .then(response => response.json())
+          .then(data => {
+            if (data.success) {
+              statusEl.textContent = 'Message sent successfully!';
+              statusEl.style.color = 'green';
+              form.reset();
+            } else {
+              statusEl.textContent = data.error || 'Something went wrong.';
+              statusEl.style.color = 'red';
+            }
+          })
+          .catch(err => {
+            statusEl.textContent = 'Server error. Please try again.';
+            statusEl.style.color = 'red';
+          });
+        });
+      }
+    });
+  </script>
 </body>
 </html>

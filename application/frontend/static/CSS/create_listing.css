@@ -2,110 +2,221 @@
 /* Base Reset & Font Styling     */
 /* ============================= */
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-  html, body {
-    background: #f9f9f9;
-    color: #333;
-    font-family: 'Lato', sans-serif;
-    line-height: 1.5;
-  }
-  h1,h2,h3,h4,h5,h6 {
-    font-family: 'Roboto', sans-serif;
-  }
-  
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  background: #f5f6f8;
+  color: #333;
+  font-family: 'Lato', sans-serif;
+  line-height: 1.5;
+}
+
 /* ============================= */
-/* Form Title                    */
+/* Container & Layout            */
 /* ============================= */
+.main-panel {
+  max-width: 1200px;   /* was 800px */
+  width: 100%;          /* fluid fallback */
+  margin: 0 auto;
+  padding: 2rem;
+  border-radius: 6px;
+}
+
 .form-title {
-    margin-bottom: 1.5rem;
-    font-family: 'Roboto', sans-serif;
-    font-size: 1.5rem;
-  }
-  
-  /* ============================= */
-  /* Listing Form Layout           */
-  /* ============================= */
+  font-family: 'Roboto', sans-serif;
+  font-size: 1.75rem;
+  text-align: left;
+  color: #222;
+}
+
+/* ============================= */
+/* Listing Form                  */
+/* ============================= */
+.listing-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  /* no background: sits flush on page */
+}
+
+/* section separator line (beneath title) */
+.listing-form::before {
+  content: "";
+  grid-column: 1 / -1;
+  height: 1px;
+  background: #ddd;
+  margin-bottom: 1rem;
+}
+
+/* label + control grouping */
+.field-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.field-group label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #444;
+}
+
+/* inputs, selects, textarea */
+.field-group input,
+.field-group select,
+.field-group textarea {
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+  background: #fff;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+/* hover & focus states */
+.field-group input:hover,
+.field-group select:hover,
+.field-group textarea:hover {
+  border-color: #888;
+}
+
+.field-group input:focus,
+.field-group select:focus,
+.field-group textarea:focus {
+  outline: none;
+  border-color: #555;
+  box-shadow: 0 0 0 2px rgba(85,85,85,0.1);
+}
+
+/* full-width (description) */
+.field-group.full-width {
+  grid-column: 1 / -1;
+}
+
+/* style file input control */
+.field-group input[type="file"] {
+  padding: 0.4rem;
+  background: #fafafa;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.consent-group {
+  background-color: #f0f4ff;
+  border-left: 4px solid #4a90e2;
+  padding: 1rem;
+  font-size: 0.95rem;
+  border-radius: 4px;
+  color: #2c3e50;
+  font-family: 'Lato', sans-serif;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+/* ============================= */
+/* Action Buttons                */
+/* ============================= */
+.action-buttons {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 1rem;
+}
+
+/* base button style */
+.submit-btn,
+.cancel-btn {
+  flex: 1;
+  padding: 0.75rem;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background .2s, color .2s, transform .1s;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* Post button */
+.submit-btn {
+  background: #febd69;
+  color: #222;
+  border: none;
+}
+
+.submit-btn:hover {
+  background: #e9ae60;
+  transform: translateY(-1px);
+}
+
+/* Cancel button */
+.cancel-btn {
+  background: #fff;
+  border: 1px solid #999;
+  color: #333;
+}
+
+.cancel-btn:hover {
+  background: #f0f0f0;
+  transform: translateY(-1px);
+}
+
+/* ============================= */
+/* Responsive Adjustments        */
+/* ============================= */
+@media (max-width: 1024px) {
+  /* Tablet: switch to two-column layout */
   .listing-form {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   }
-  .field-group {
-    display: flex;
-    flex-direction: column;
+}
+
+@media (max-width: 768px) {
+  /* Remove before-pseudo on tablet/mobile */
+  .listing-form::before {
+    display: none;
   }
+
+  /* Make .full-width fields easier to scan */
   .field-group.full-width {
-    grid-column: 1 / -1;
-  }
-  .field-group label {
-    margin-bottom: 0.5rem;
-    font-weight: 600;
-  }
-  .field-group input,
-  .field-group textarea {
-    padding: 0.75rem;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-family: inherit;
-    font-size: 1rem;
-  }
-  
-  /* ============================= */
-  /* Utility Buttons               */
-  /* ============================= */
-  .button-group {
-    grid-column: 1 / -1;
-    display: flex;
-    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #ddd;
     margin-top: 1rem;
   }
-  .button-group button {
-    flex: 1;
-    padding: 0.75rem;
-    border: 1px solid #666;
-    border-radius: 4px;
-    background: #fff;
-    cursor: pointer;
-    font-size: 0.95rem;
+}
+
+@media (max-width: 600px) {
+  /* Mobile: single-column stack */
+  .listing-form {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    width: 90%;
+    margin: 0 auto;           /* center the grid itself */
   }
-  .button-group button:hover {
-    background: #f0f0f0;
+
+  /* Enlarge touch targets */
+  .field-group input,
+  .field-group select,
+  .field-group textarea {
+    font-size: 1.1rem;
+    padding: 1rem;
+    width: 90%;
+    margin: 0 auto;           /* center each field */
+    display: block;           /* ensure margin auto works */
   }
-  
-  /* ============================= */
-  /* Form Actions                  */
-  /* ============================= */
+
+  /* Stack & center action buttons */
   .action-buttons {
-    grid-column: 1 / -1;
-    display: flex;
+    flex-direction: column;
+    align-items: center;      /* center the column of buttons */
     gap: 1rem;
-    margin-top: 2rem;
   }
-  .submit-btn,
-  .cancel-btn {
-    flex: 1;
-    padding: 0.75rem;
-    border-radius: 4px;
-    text-align: center;
-    text-decoration: none;
-    font-size: 1rem;
+  .action-buttons .submit-btn,
+  .action-buttons .cancel-btn {
+    width: 90%;
+    padding: 1rem;
+    margin: 0 auto;           /* center each button */
   }
-  .submit-btn {
-    background: #333;
-    color: #fff;
-    border: none;
-  }
-  .submit-btn:hover {
-    background: #444;
-  }
-  .cancel-btn {
-    background: transparent;
-    border: 1px solid #666;
-    color: #333;
-  }
-  .cancel-btn:hover {
-    background: #f5f5f5;
-  }
+}
