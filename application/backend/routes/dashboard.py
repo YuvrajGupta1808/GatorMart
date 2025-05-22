@@ -26,6 +26,9 @@ from utils.db import get_db
 UPLOAD_SUBDIR = "itemsimage"
 ALLOWED_EXTS = {"png", "jpg", "jpeg", "gif", "webp", "avif"}
 
+# Define the Blueprint for dashboard routes
+dashboard_bp = Blueprint('dashboard', __name__)
+
 # SQL query templates for better organization
 INSERT_SQL = """
   INSERT INTO items
