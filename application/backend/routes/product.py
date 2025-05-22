@@ -1,15 +1,27 @@
+"""
+Product Management Module
+Author: Dae'juan Graham
+Role: Backend Lead
+Description: Handles product listings, messaging, and item interactions
+Last Modified: May 21, 2025
+"""
+
 from flask import Blueprint, render_template, request, abort, session, redirect, url_for, jsonify
 from utils.db import get_db
 import mysql.connector
 from mysql.connector import Error
 
+# Product blueprint for routing
 product_bp = Blueprint('product', __name__)
 
 @product_bp.route('/product/<int:product_id>', methods=['GET'])
 def product_detail(product_id):
+    """Fetch and display product details with messaging functionality"""
+    # Session check for authenticated users
     if request.method == 'POST' and not session.get('user_id'):
         return redirect(url_for('auth.login'))
         
+    # Database connection and query execution
     conn = get_db()
     cursor = conn.cursor(dictionary=True)
     cursor.execute("""

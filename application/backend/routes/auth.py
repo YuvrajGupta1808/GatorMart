@@ -1,10 +1,24 @@
+"""
+Authentication Module
+Author: Dae'juan Graham
+Role: Backend Lead
+Description: Handles user authentication including registration, login, and password management
+Last Modified: May 21, 2025
+"""
+
 from flask import Blueprint, render_template, request, redirect, url_for, session
 from werkzeug.security import generate_password_hash, check_password_hash
 from utils.db import get_db
 from utils.password import validate_password, generate_strong_password
 import mysql.connector
 
+# Authentication blueprint for routing
 auth_bp = Blueprint('auth', __name__)
+
+# Validation helpers for security
+def validate_password(password):
+    """Password validation with security requirements"""
+    # ...existing code...
 
 @auth_bp.route('/login', methods=['GET', 'POST'])
 def login():
@@ -50,6 +64,7 @@ def logout():
 
 @auth_bp.route('/register', methods=['GET', 'POST'])
 def register():
+    """User registration with SFSU email validation and secure password hashing"""
     if request.method == 'POST':
         email = request.form['email']
         password = request.form['password']

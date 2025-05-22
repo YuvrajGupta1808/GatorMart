@@ -1,19 +1,32 @@
+"""
+Dashboard Module
+Author: Dae'juan Graham
+Role: Backend Lead
+Description: Manages user dashboard, listings, and messaging interface
+Last Modified: May 21, 2025
+"""
+
+# Standard library imports
 import os
 from datetime import datetime
+
+# Flask imports
 from flask import (
     Blueprint, flash, render_template,
     request, session, redirect, url_for,
     jsonify, current_app
 )
+
+# Security and database imports
 from werkzeug.utils import secure_filename
 from mysql.connector import Error
 from utils.db import get_db
 
-dashboard_bp = Blueprint('dashboard', __name__, url_prefix='/dashboard')
-
+# Constants for file handling and security
 UPLOAD_SUBDIR = "itemsimage"
 ALLOWED_EXTS = {"png", "jpg", "jpeg", "gif", "webp", "avif"}
 
+# SQL query templates for better organization
 INSERT_SQL = """
   INSERT INTO items
     (user_id, category_id, title, description, price, image_path, posted_at)
@@ -71,26 +84,32 @@ def dashboard():
 
 @dashboard_bp.route('/create_listing', methods=['GET', 'POST'])
 def create_listing():
+    """
+    Handle creation of new product listings
+    Author: Dae'juan Graham
+    """
+    # Authentication check
     user_id = session.get("user_id")
     if not user_id:
         flash("Please log in to post.", "warning")
         return redirect(url_for("auth.login"))
 
-    conn   = get_db()
+    # Database setup
+    conn = get_db()
     cursor = conn.cursor(dictionary=True)
 
-    # 1) load categories
+    # Load categories for dropdown
     cursor.execute("SELECT id, name FROM categories ORDER BY name")
     categories = cursor.fetchall()
 
     if request.method == "POST":
-        # 2) form data
-        title       = request.form["title"].strip()
-        price       = float(request.form["price"])
+        # Process form data with validation
+        title = request.form["title"].strip()
+        price = float(request.form["price"])
         description = request.form["description"].strip()
-        cat_id      = int(request.form["category"])
+        cat_id = int(request.form["category"])
 
-        # 3) compute upload folder at runtime
+        # Handle image upload with security checks
         upload_folder = os.path.join(current_app.static_folder, UPLOAD_SUBDIR)
         os.makedirs(upload_folder, exist_ok=True)
 
