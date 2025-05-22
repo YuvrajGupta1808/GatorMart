@@ -1,9 +1,10 @@
 """
-Product Management Module
-Author: Dae'juan Graham
-Role: Backend Lead
-Description: Handles product listings, messaging, and item interactions
-Last Modified: May 21, 2025
+File:     product.py
+Project:  Gator Mart Marketplace
+Author:   Yuvraj Gupta, Dae’juan Graham, Felix-James Okugbe, Ivan Wu, Kenderick Zhang
+Course:   Team 5 - CSC648-03 Software Engineering, SFSU Spring 2025
+Purpose:  Defines the product Blueprint with routes for fetching and displaying product details 
+and sorting items.
 """
 
 from flask import Blueprint, render_template, request, abort, session, redirect, url_for, jsonify

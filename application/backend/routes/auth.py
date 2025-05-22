@@ -1,9 +1,10 @@
 """
-Authentication Module
-Author: Dae'juan Graham
-Role: Backend Lead
-Description: Handles user authentication including registration, login, and password management
-Last Modified: May 21, 2025
+File:     auth.py
+Project:  Gator Mart Marketplace
+Author:   Yuvraj Gupta, Dae’juan Graham, Felix-James Okugbe, Ivan Wu, Kenderick Zhang
+Course:   Team 5 - CSC648-03 Software Engineering, SFSU Spring 2025
+Purpose:  Defines the authentication Blueprint with routes for user login, logout, registration, and
+password generation, including SFSU email validation and secure password handling.
 """
 
 from flask import Blueprint, render_template, request, redirect, url_for, session
@@ -15,10 +16,6 @@ import mysql.connector
 # Authentication blueprint for routing
 auth_bp = Blueprint('auth', __name__)
 
-# Validation helpers for security
-def validate_password(password):
-    """Password validation with security requirements"""
-    # ...existing code...
 
 @auth_bp.route('/login', methods=['GET', 'POST'])
 def login():

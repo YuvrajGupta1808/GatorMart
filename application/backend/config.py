@@ -1,3 +1,12 @@
+"""
+File:     config.py
+Project:  Gator Mart Marketplace
+Author:   Yuvraj Gupta, Dae’juan Graham, Felix-James Okugbe, Ivan Wu, Kenderick Zhang
+Course:   Team 5 - CSC648-03 Software Engineering, SFSU Spring 2025
+Purpose:  Loads environment variables and defines configuration settings (SECRET_KEY,
+MAX_CONTENT_LENGTH, DB_CONFIG) for the Flask application.
+"""
+
 import os
 from dotenv import load_dotenv
 

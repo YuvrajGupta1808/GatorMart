@@ -1,4 +1,11 @@
-# app.py
+"""
+File:     app.py
+Project:  Gator Mart Marketplace
+Author:   Yuvraj Gupta, Dae’juan Graham, Felix-James Okugbe, Ivan Wu, Kenderick Zhang
+Course:   Team 5 - CSC648-03 Software Engineering, SFSU Spring 2025
+Purpose:  Defines the Flask application factory, loads configuration, registers Blueprints,
+and sets up database teardown logic.
+"""
 
 import os
 from flask import Flask, g, redirect, url_for, render_template

@@ -1,3 +1,12 @@
+"""
+File:     main.py
+Project:  Gator Mart Marketplace
+Author:   Yuvraj Gupta, Dae’juan Graham, Felix-James Okugbe, Ivan Wu, Kenderick Zhang
+Course:   Team 5 - CSC648-03 Software Engineering, SFSU Spring 2025
+Purpose:  Defines the main Blueprint with routes for the home page (including search and filtering)
+and static about page.
+"""
+
 from flask import Blueprint, render_template, request
 from utils.db import get_db
 

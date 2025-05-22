@@ -1,9 +1,10 @@
 """
-Dashboard Module
-Author: Dae'juan Graham
-Role: Backend Lead
-Description: Manages user dashboard, listings, and messaging interface
-Last Modified: May 21, 2025
+File:     dashboard.py
+Project:  Gator Mart Marketplace
+Author:   Yuvraj Gupta, Dae’juan Graham, Felix-James Okugbe, Ivan Wu, Kenderick Zhang
+Course:   Team 5 - CSC648-03 Software Engineering, SFSU Spring 2025
+Purpose:  Defines the dashboard Blueprint with routes for displaying user messages and listings, and
+handling creation, deletion of listings, and messaging functionality.
 """
 
 # Standard library imports

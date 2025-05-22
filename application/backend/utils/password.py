@@ -1,3 +1,10 @@
+"""
+File:     password.py
+Project:  Gator Mart Marketplace
+Author:   Yuvraj Gupta, Dae’juan Graham, Felix-James Okugbe, Ivan Wu, Kenderick Zhang
+Course:   Team 5 - CSC648-03 Software Engineering, SFSU Spring 2025
+Purpose:  Provides functions to validate password strength and generate strong random passwords.
+"""
 import re
 from random import choice
 import string

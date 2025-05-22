@@ -1,3 +1,11 @@
+"""
+File:     team.py
+Project:  Gator Mart Marketplace
+Author:   Yuvraj Gupta, Dae’juan Graham, Felix-James Okugbe, Ivan Wu, Kenderick Zhang
+Course:   Team 5 - CSC648-03 Software Engineering, SFSU Spring 2025
+Purpose:  Defines the team Blueprint with routes for rendering individual team member pages.
+"""
+
 from flask import Blueprint, render_template
 
 team_bp = Blueprint('team', __name__)
