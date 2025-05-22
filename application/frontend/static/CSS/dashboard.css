@@ -265,3 +265,83 @@ html, body {
   text-align: center;
   color: #333333;
 }
+
+/*=============================================
+=             Responsive Layouts              =
+=============================================*/
+
+@media (max-width: 768px) {
+  .message-flex {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .message-image img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .message-details {
+    text-align: left;
+  }
+
+  .product-image img {
+    height: 140px;
+  }
+
+  .card-text h3 {
+    font-size: 0.95rem;
+  }
+
+  .card-text .price {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 550px) {
+  .dashboard-tabs {
+    flex-direction: column;
+  }
+
+  .dash-tab {
+    width: 100%;
+    border-left: none !important;
+    border-bottom: 1px solid var(--color-gray);
+  }
+
+  .dash-tab:last-child {
+    border-bottom: none;
+  }
+
+  .create-listing-btn {
+    font-size: 0.95rem;
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .message-image img {
+    width: 100%;
+    height: auto;
+  }
+
+  .message-item {
+    padding: var(--space-sm);
+  }
+
+  .card-text {
+    padding: var(--space-sm);
+  }
+
+  .card-text h3,
+  .card-text .price {
+    font-size: 0.9rem;
+  }
+
+  .delete-btn {
+    font-size: 1rem;
+  }
+}

@@ -147,6 +147,10 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 1.3vh;
     margin: 0;
   }
+  .page-title {
+    font-size: 1.5vh;
+    margin: 0;
+  }
   .sort-section label {
     font-size: 1.3vh;
     margin: 0;

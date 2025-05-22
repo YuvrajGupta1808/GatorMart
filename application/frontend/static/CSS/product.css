@@ -8,30 +8,26 @@
 }
 
 html, body {
-  background-color: #f5f6f8;
-  color: #333;
   font-family: 'Lato', sans-serif;
+  background: #f5f6f8;
+  color: #333;
   min-height: 100vh;
-  height: 100%;
   display: flex;
   flex-direction: column;
 }
 
-/* Headings */
+/* Headings in Roboto */
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Roboto', sans-serif;
   color: #222;
 }
 
 /* ============================= */
-/* Full-Width Main Container     */
+/* Main Container                */
 /* ============================= */
 .product-detail-page {
-  padding: 2rem 6%;
-  flex: 1; /* take remaining space */
-  display: flex;
-  flex-direction: column;
-  justify-content: stretch;
+  flex: 1;
+  padding: 2rem 4%;
 }
 
 /* ============================= */
@@ -41,9 +37,9 @@ h1, h2, h3, h4, h5, h6 {
   display: grid;
   grid-template-columns: 1fr 1.2fr 0.8fr;
   gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
   align-items: start;
-  min-height: 100%;
-  max-width: 90%;
 }
 
 /* ============================= */
@@ -51,37 +47,18 @@ h1, h2, h3, h4, h5, h6 {
 /* ============================= */
 .image-gallery {
   display: flex;
-  gap: 1rem;
-  padding-right: 2rem;
+  align-items: center;
+  justify-content: center;
+  padding-right: 1rem;
 }
 
-/* .thumbnail-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.thumbnail-list img {
-  width: 60px;
-  height: 60px;
-  object-fit: cover;
-  border: 2px solid transparent;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: border-color 0.2s ease;
-}
-.thumbnail-list img:hover,
-.thumbnail-list img.active {
-  border-color: #febd69;
-} */
-
-/* Make the main image fill the entire left column */
 .main-image {
   width: 100%;
   aspect-ratio: 1/1;
   object-fit: contain;
-  background-color: #fafafa;
-  border-radius: 4px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
 
 /* ============================= */
@@ -97,34 +74,29 @@ h1, h2, h3, h4, h5, h6 {
   margin-bottom: 0.5rem;
   border-bottom: 1px solid #eee;
   padding-bottom: 0.5rem;
-  align-self: stretch;
 }
 
-.product-info, .seller-info {
-  align-self: stretch; /* makes children stretch vertically */
-}
 .product-info .description {
-  font-size: 1.1rem;
+  padding: 1rem 0;
   line-height: 1.6;
-  padding: 1rem;
   color: #555;
 }
 
 .details-list {
   list-style: none;
   padding-left: 1rem;
-  padding-right: 1rem;
 }
+
 .details-list li {
-  font-size: 1rem;
-  margin-bottom: 0.5rem;
   display: flex;
   align-items: center;
+  margin-bottom: 0.5rem;
 }
+
 .details-list li::before {
-  content: "•";
-  margin-right: 0.5rem;
+  content: '•';
   color: #febd69;
+  margin-right: 0.5rem;
 }
 
 /* ============================= */
@@ -141,7 +113,6 @@ h1, h2, h3, h4, h5, h6 {
 .price-email {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
 }
 
 .price-email .price {
@@ -155,128 +126,103 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ============================= */
-/* Message Button & Warning      */
+/* Message Form                  */
+/* ============================= */
+#messageForm textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  resize: vertical;
+  min-height: 100px;
+  font-family: inherit;
+  line-height: 1.4;
+}
+
+/* ============================= */
+/* Meeting-Place Dropdown        */
+/* ============================= */
+.meeting-control {
+  display: flex;
+  flex-wrap: wrap;       /* allow wrapping */
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.meeting-control select {
+  flex: 1 1 auto;        /* grow & shrink */
+  min-width: 0;          /* allow shrink below content width */
+  max-width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  appearance: none;
+  background: #fff
+    url("data:image/svg+xml;charset=UTF-8,\\<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23888' viewBox='0 0 24 24'>\\<path d='M7 10l5 5 5-5z'/></svg>")
+    no-repeat right 1rem center / 1rem;
+  color: #555;
+}
+
+.meeting-control select:invalid {
+  color: #888;
+}
+
+.meeting-map-link {
+  flex: 0 0 auto;        /* only as big as content */
+  margin-top: 0.5rem;    /* room when wrapping */
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: #0077cc;
+  display: flex;
+  align-items: center;
+}
+
+.meeting-map-link .fa {
+  margin-left: 0.3rem;
+}
+
+/* ============================= */
+/* Send Button & Status Message  */
 /* ============================= */
 .message-btn {
   width: 100%;
   padding: 0.75rem;
-  background-color: #febd69;
+  background: #febd69;
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 1rem;
   font-family: 'Roboto', sans-serif;
   font-weight: 600;
   color: #222;
   cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.1s ease;
+  transition: background-color .2s, transform .1s;
 }
+
 .message-btn:hover {
-  background-color: #e9ae60;
+  background: #e9ae60;
   transform: translateY(-1px);
 }
 
-/* ============================= */
-/* Message Textarea + Status     */
-/* ============================= */
-#messageForm textarea {
-  width: 100%;
-  padding: 0.75rem;
-  font-size: 1rem;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  font-family: 'Lato', sans-serif;
-  resize: vertical;
-  min-height: 80px;
-  line-height: 1.4;
-}
-
-#messageStatus {
+.status-message {
+  margin-top: 0.5rem;
   font-size: 0.9rem;
   font-weight: 500;
-  margin-top: 0.5rem;
 }
 
-#messageStatus.green {
-  color: green;
-}
-
-#messageStatus.red {
-  color: red;
-}
+.status-message.green { color: green; }
+.status-message.red   { color: red; }
 
 .login-warning {
   padding: 0.75rem;
-  background-color: #fff4e5;
+  background: #fff4e5;
   border: 1px solid #ffe0b2;
   border-radius: 4px;
-  font-size: 0.9rem;
   color: #a85d00;
 }
 
-/* hide the old label in case it’s still in your markup */
-.meeting-label {
-  display: none;
-}
-
-/*────────────────────────────────────────
-  Sleek meeting‐place dropdown
-────────────────────────────────────────*/
-.meeting-control {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 1rem 0;
-}
-
-/* Style the <select> */
-.meeting-control select {
-  flex: 1;
-  padding: 0.75rem 2.5rem 0.75rem 1rem;
-  font-size: 1rem;
-  color: #555;
-  background: #fff;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-  appearance: none;              /* remove default arrow */
-  background-image: url("data:image/svg+xml;charset=UTF-8,\<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23888' viewBox='0 0 24 24'>\<path d='M7 10l5 5 5-5z'/></svg>");
-  background-repeat: no-repeat;
-  background-position: right 1rem center;
-  background-size: 1rem;
-  transition: border-color 0.2s;
-}
-.meeting-control select:focus {
-  border-color: var(--clr-accent);
-  outline: none;
-}
-
-/* Gray placeholder until user selects */
-.meeting-control select:invalid {
-  color: #888;
-}
-
-/* Once an option is selected, show it in normal text */
-.meeting-control select option {
-  color: #000;
-}
-
-/* View Map link */
-.meeting-map-link {
-  white-space: nowrap;
-  font-size: 0.9rem;
-  color: var(--clr-accent);
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-}
-.meeting-map-link .fa {
-  margin-left: 0.2rem;
-}
-.meeting-map-link:hover {
-  text-decoration: underline;
-}
-
 /* ============================= */
-/* Responsive Adjustments        */
+/* Tablet Breakpoint             */
 /* ============================= */
 @media (max-width: 992px) {
   .product-container {
@@ -285,25 +231,46 @@ h1, h2, h3, h4, h5, h6 {
   .seller-info {
     border-left: none;
     border-top: 1px solid #eee;
-    margin-top: 1rem;
+    padding-left: 0;
+    margin-top: 1.5rem;
   }
 }
 
+/* ============================= */
+/* Mobile Breakpoint             */
+/* ============================= */
 @media (max-width: 600px) {
   .product-container {
-    display: block;
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem;
   }
-  .image-gallery, .product-info, .seller-info {
-    margin-bottom: 1.5rem;
+  .product-detail-page {
+    padding: 1.5rem 1rem;
   }
+  .image-gallery,
+  .product-info,
   .seller-info {
-    margin-left: 1rem;
+    margin: 0 0.5rem 1.5rem;
   }
   .main-image {
-    width: 100%;
-    max-width: 350px;
-    aspect-ratio: 1/1;
-    display: block;
+    max-width: 100%;
+    height: auto;
     margin: 0 auto;
+  }
+  #messageForm textarea,
+  .meeting-control select,
+  .message-btn {
+    width: 100%;
+    font-size: 1.1rem;
+  }
+    /* Shrink the dropdown & map link wrapper, center it */
+  .meeting-control {
+    margin: 1rem 0.5rem;
+  }
+
+  /* Add side margin under the map link */
+  .meeting-map-link {
+    margin-top: 0.5rem;
+    margin-left: 0.5rem;
   }
 }
