@@ -1,0 +1,73 @@
+/*
+  File:     footer.css
+  Project:  Gator Mart Marketplace
+  Author:   Yuvraj Gupta, Dae’juan Graham, Felix-James Okugbe, Ivan Wu, Kenderick Zhang
+  Course:   Team 5 - CSC648-03 Software Engineering, SFSU Spring 2025
+  Purpose:  Styles for the site footer, including layout, typography, and responsive spacing.
+*/
+
+/* ============================= */
+/* Footer                        */
+/* ============================= */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #fff;
+    border-top: 1px solid #ddd;
+    /* scale padding to viewport height/width */
+    padding: 2vh 4vw;
+    margin-top: 4vh;
+    margin: 0;
+    z-index: 100;  /* sit above other content */
+  }
+  
+  .footer-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2vh; /* spacing between items */
+  }
+  
+  .footer-logo a {
+    font-family: 'Roboto', sans-serif;
+    font-weight: bold;
+    font-size: 2vh; /* scales with viewport */
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .footer-logo a:hover {
+    text-decoration: underline;
+  }
+
+  .footer-logo h2 {
+    font-size: 2vh;                 /* larger text */
+    font-family: 'Roboto', sans-serif;
+    color: #333;
+    margin: 0;
+    line-height: 1.1;
+  }
+  
+  .footer-links {
+    display: flex;
+    align-items: center;
+    gap: 2vw; /* horizontal gap that scales */
+  }
+  
+  .footer-links a {
+    color: #333;
+    text-decoration: none;
+    /* no need for margin-left if using gap */
+    font-size: 1.8vh; /* scales with viewport */
+    padding: 0.5vh 1vw; /* extra touch area */
+    transition: color 0.2s ease;
+  }
+  
+  .footer-links a:hover {
+    color: #000;
+    text-decoration: underline;
+  }
+  

@@ -1,0 +1,23 @@
+<!--
+  File:     footer.html
+  Project:  Gator Mart Marketplace
+  Author:   Yuvraj Gupta, Dae’juan Graham, Felix-James Okugbe, Ivan Wu, Kenderick Zhang
+  Course:   Team 5 - CSC648-03 Software Engineering, SFSU Spring 2025
+  Purpose:  Contains the site footer markup with logo and dummy policy links.
+-->
+  
+<!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-logo">
+        <a href="{{ url_for('main.home') }}">
+          <h2>Gator Mart</h2>
+        </a>
+      </div>
+      <div class="footer-links">
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+  <link rel="stylesheet" href="{{ url_for('static', filename='CSS/footer.css') }}">

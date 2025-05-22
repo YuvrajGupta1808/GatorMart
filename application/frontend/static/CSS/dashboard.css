@@ -1,0 +1,356 @@
+/*
+  File:     dashboard.css
+  Project:  Gator Mart Marketplace
+  Author:   Yuvraj Gupta, Dae’juan Graham, Felix-James Okugbe, Ivan Wu, Kenderick Zhang
+  Course:   Team 5 - CSC648-03 Software Engineering, SFSU Spring 2025
+  Purpose:  Styles for the dashboard page, including layout and styling for tabs, message list,
+  product grid, and responsive behaviors.
+*/
+
+/*=============================================
+=            Color & Spacing Variables         =
+=============================================*/
+:root {
+  /* Colors */
+  --color-primary:    #231161;   /* Deep Blue */
+  --color-secondary:  #C99700;   /* Gold */
+  --color-secondary-light: #E9D597; /* Pale Gold */
+  --color-accent:     #463077;   /* Purple */
+  --color-bg:         #f5f6f8;
+  --color-surface:    #ffffff;
+  --color-gray-light: #f8f8f8;
+  --color-gray:       #cccccc;
+  --color-text:       #333333;
+  --color-danger:     #e53e3e;
+
+  /* Spacing */
+  --space-xs: 0.4rem;
+  --space-sm: 0.8rem;
+  --space-md: 1.6rem;
+  --space-lg: 2.4rem;
+
+  /* Borders & Transitions */
+  --radius: 0.5rem;
+  --transition: 0.2s ease-in-out;
+}
+
+/*=============================================
+=               Global Resets                  =
+=============================================*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  font-family: 'Lato', sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+/*=============================================
+=             Dashboard Wrapper               =
+=============================================*/
+.dashboard-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-sm);
+}
+
+/*---------------------------------------------
+  Header & Create Button
+---------------------------------------------*/
+.dashboard-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--space-md);
+}
+
+/* new wrapper: tabs + create button on one line */
+.dashboard-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+}
+
+
+/* punchy “Create Listing” */
+.create-listing-btn {
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-secondary);
+  color: var(--color-surface);
+  font-weight: 600;
+  border-radius: var(--radius);
+  text-decoration: none;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.create-listing-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+/*=============================================
+=                   Tabs                      =
+=============================================*/
+/* Container styling */
+.dashboard-tabs {
+  display: flex;
+  background-color: var(--color-gray-light);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--color-gray);
+}
+
+/* Individual tab buttons */
+.dash-tab {
+  flex: 1;
+  padding: var(--space-sm) var(--space-lg);
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--color-primary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+
+/* Separator line between tabs */
+.dash-tab + .dash-tab {
+  border-left: 1px solid var(--color-gray);
+}
+
+/* Hover on inactive tabs */
+.dash-tab:not(.active):hover {
+  background-color: var(--color-surface);
+}
+
+/* Active tab styling */
+.dash-tab.active {
+  background-color: var(--color-surface);
+  color: var(--color-secondary);
+  box-shadow: inset 0 -3px 0 var(--color-secondary);
+  position: relative;
+  z-index: 1;
+}
+
+/*=============================================
+=                 Tab Content                 =
+=============================================*/
+.tab-content {
+  display: none;
+}
+.tab-content.active {
+  display: block;
+}
+
+/*=============================================
+=               Message List                  =
+=============================================*/
+.message-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.message-item {
+  background-color: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  padding: var(--space-md);
+  transition: transform var(--transition), box-shadow var(--transition);
+  position: relative;
+}
+.message-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+.message-flex {
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-start;
+}
+
+.message-image img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border: 2px solid var(--color-secondary-light);
+  border-radius: var(--radius);
+}
+
+.message-details {
+  flex: 1;
+}
+
+/*=============================================
+=               Product Grid                  =
+=============================================*/
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-lg);
+}
+
+.product-card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: transform var(--transition), box-shadow var(--transition);
+  overflow: hidden;
+  position: relative;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+/*---------------------------------------------
+  Product Image & Delete Button
+---------------------------------------------*/
+.product-image {
+  background-color: var(--color-gray-light);
+  text-align: center;
+  padding: var(--space-md);
+  position: relative;
+}
+
+.product-image img {
+  max-width: 100%;
+  height: 160px;
+  object-fit: contain;
+}
+
+.delete-btn {
+  position: absolute;
+  top: var(--space-xs);
+  right: var(--space-xs);
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  color: var(--color-danger);
+  opacity: 0;
+  transition: opacity var(--transition);
+  cursor: pointer;
+}
+.product-card:hover .delete-btn {
+  opacity: 1;
+}
+
+/*---------------------------------------------
+  Card Text
+---------------------------------------------*/
+.card-text {
+  padding: var(--space-md);
+  text-align: center;
+}
+
+.card-text h3 {
+  font-size: 1rem;
+  margin-bottom: var(--space-xs);
+  color: var(--color-primary);
+}
+
+.card-text .price {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+}
+
+/*=============================================
+=                  Empty States               =
+=============================================*/
+.empty {
+  padding: var(--space-md);
+  text-align: center;
+  color: #333333;
+}
+
+/*=============================================
+=             Responsive Layouts              =
+=============================================*/
+
+@media (max-width: 768px) {
+  .message-flex {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .message-image img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .message-details {
+    text-align: left;
+  }
+
+  .product-image img {
+    height: 140px;
+  }
+
+  .card-text h3 {
+    font-size: 0.95rem;
+  }
+
+  .card-text .price {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 550px) {
+  .dashboard-tabs {
+    flex-direction: column;
+  }
+
+  .dash-tab {
+    width: 100%;
+    border-left: none !important;
+    border-bottom: 1px solid var(--color-gray);
+  }
+
+  .dash-tab:last-child {
+    border-bottom: none;
+  }
+
+  .create-listing-btn {
+    font-size: 0.95rem;
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .message-image img {
+    width: 100%;
+    height: auto;
+  }
+
+  .message-item {
+    padding: var(--space-sm);
+  }
+
+  .card-text {
+    padding: var(--space-sm);
+  }
+
+  .card-text h3,
+  .card-text .price {
+    font-size: 0.9rem;
+  }
+
+  .delete-btn {
+    font-size: 1rem;
+  }
+}
