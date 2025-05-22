@@ -17,7 +17,7 @@
 |    :---:            |     :---:        |     :---:       |
 | Yuvraj Gupta        | ygupta@sfsu.edu  | YuvrajGupta1808 |
 | Daejun Graham       | dgraham@sfsu.edu | dgdagreat       |
-| Felix-James Okugbe  | fokugbe@sfsu.edu |                 |
+| Felix-James Okugbe  | fokugbe@sfsu.edu | Yehurek         |
 | Ivan Wu             | iwul@sfsu.edu    | iouyp           |
 | Kenderick Zhang     | kzhang@sfsu.edu  | zhangkenderick  |
 
