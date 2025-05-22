@@ -1,128 +1,133 @@
+<!--
+    File:     product.html
+    Project:  Gator Mart Marketplace
+    Authors:  Yuvraj Gupta, Kenderick Zhang, Dae'juan Graham, Ivan Wu, Felix-James Okugbe
+    Course:   Team 5 - CSC648-03 Software Engineering, SFSU Spring 2025
+    Purpose:  Displays individual product details and allows logged-in users to send messages to sellers.
+-->
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-GSG0KGBLM0"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-GSG0KGBLM0');
-</script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>{{ product.title }} – Gator Mart</title>
-  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700|Lato:400,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='CSS/product.css') }}">
-  <link
-  rel="stylesheet"
-  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
-  />
+    <!-- Google analytics (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GSG0KGBLM0"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-GSG0KGBLM0');
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ product.title }} – Gator Mart</title>
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,700|Lato:400,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/product.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
 </head>
+
 <body>
-  {% include 'navbar.html' %}
+    <!-- Include global reusable Navbar -->
+    {% include 'navbar.html' %}
+    <!-- Main Content -->
+    <main class="product-detail-page">
+        <div class="product-container">
+            <!-- Left: Image Gallery -->
+            <section class="image-gallery">
+                <img src="{{ url_for('static', filename=product.image_path) }}" alt="{{ product.title }}"
+                    class="main-image">
+            </section>
 
-  <main class="product-detail-page">
-    <div class="product-container">
+            <!-- Center: Product Info -->
+            <section class="product-info">
+                <h2>{{ product.title }}</h2>
+                <p class="description">{{ product.description }}</p>
+                <ul class="details-list">
+                    <li><strong>Category :&nbsp;</strong> {{ product.category_name }}</li>
+                    <li><strong>Posted :&nbsp;</strong> {{ product.posted_at.strftime('%B %d, %Y') }}</li>
+                </ul>
+            </section>
 
-      <!-- Left: Image Gallery -->
-      <section class="image-gallery">
-        <img src="{{ url_for('static', filename=product.image_path) }}"
-             alt="{{ product.title }}" class="main-image">
-      </section>
-
-      <!-- Center: Product Info -->
-      <section class="product-info">
-        <h2>{{ product.title }}</h2>
-        <p class="description">{{ product.description }}</p>
-        <ul class="details-list">
-          <li><strong>Category :&nbsp;</strong> {{ product.category_name }}</li>
-          <li><strong>Posted :&nbsp;</strong> {{ product.posted_at.strftime('%B %d, %Y') }}</li>
-        </ul>
-      </section>
-
-      <!-- Right: Price & Action -->
-      <section class="seller-info">
-        <div class="price-email">
-          <div class="price">${{ "%.2f"|format(product.price) }}</div>
-          <div class="seller-email">{{ product.seller_email }}</div>
+            <!-- Right: Price & Message form-->
+            <section class="seller-info">
+                <div class="price-email">
+                    <div class="price">${{ "%.2f"|format(product.price) }}</div>
+                    <div class="seller-email">{{ product.seller_email }}</div>
+                </div>
+                <!-- Message form (for logged-in users) -->
+                {% if session.user_id %}
+                <form id="messageForm">
+                    <input type="hidden" name="receiver_id" value="{{ product.seller_id }}">
+                    <input type="hidden" name="item_id" value="{{ product.id }}">
+                    <textarea name="content" rows="5" placeholder="Write your message to the seller..."
+                        required></textarea>
+                    <br><br>
+                    <!-- ─────── Meeting Place Dropdown ─────── -->
+                    <div class="meeting-control">
+                        <select name="meeting_place" id="meeting_place" required>
+                            <option value="" disabled selected>Select a location…</option>
+                            <option>J. Paul Leonard Library</option>
+                            <option>Cesar Chavez Student Center</option>
+                            <option>Dining Commons</option>
+                            <option>Humanities Building</option>
+                            <option>Campus Quad (Outside Science Building)</option>
+                        </select>
+                        <!-- Link to SFSU map -->
+                        <a href="https://maps.sfsu.edu" target="_blank" rel="noopener" class="meeting-map-link">
+                            View Map&nbsp;<i class="fa fa-external-link"></i>
+                        </a>
+                    </div>
+                    <!-- ─────────────────────────────────────── -->
+                     <!-- Submission button -->
+                    <button type="submit" class="message-btn">Send Message</button>
+                    <p id="messageStatus" class="status-message"></p>
+                </form><br><br>
+                {% else %}
+                <!-- Guest User Prompt to log in -->
+                <div class="login-warning">
+                    Please log in or register to send a message.
+                </div>
+                {% endif %}
+            </section>
         </div>
-        {% if session.user_id %}
-        <form id="messageForm">
-          <input type="hidden" name="receiver_id" value="{{ product.seller_id }}">
-          <input type="hidden" name="item_id" value="{{ product.id }}">
+    </main>
 
-          <textarea name="content" rows="5" placeholder="Write your message to the seller..." required></textarea>
-          <br><br>
-          <!-- ─────── Meeting Place Dropdown ─────── -->
-          <div class="meeting-control">
-            <select name="meeting_place" id="meeting_place" required>
-              <option value="" disabled selected>Select a location…</option>
-              <option>J. Paul Leonard Library</option>
-              <option>Cesar Chavez Student Center</option>
-              <option>Dining Commons</option>
-              <option>Humanities Building</option>
-              <option>Campus Quad (Outside Science Building)</option>
-            </select>
-            <a
-              href="https://maps.sfsu.edu"
-              target="_blank"
-              rel="noopener"
-              class="meeting-map-link"
-            >
-              View Map&nbsp;<i class="fa fa-external-link"></i>
-            </a>
-          </div>
-          <!-- ─────────────────────────────────────── -->
+    <!-- Include reusable global Footer -->
+    {% include 'footer.html' %}
+    <!-- JavaScript: Handle Form Submission -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.getElementById('messageForm');
+            const statusEl = document.getElementById('messageStatus');
 
-          <button type="submit" class="message-btn">Send Message</button>
-          <p id="messageStatus" class="status-message"></p>
-        </form><br><br>
-        {% else %}
-        <div class="login-warning">
-          Please log in or register to send a message.
-        </div>
-        {% endif %}
-      </section>
-
-    </div>
-  </main>
-
-  {% include 'footer.html' %}
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      const form = document.getElementById('messageForm');
-      const statusEl = document.getElementById('messageStatus');
-
-      if (form) {
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-
-          const formData = new FormData(form);
-
-          fetch('/dashboard/send_message', {
-            method: 'POST',
-            body: formData
-          })
-          .then(response => response.json())
-          .then(data => {
-            if (data.success) {
-              statusEl.textContent = 'Message sent successfully!';
-              statusEl.style.color = 'green';
-              form.reset();
-            } else {
-              statusEl.textContent = data.error || 'Something went wrong.';
-              statusEl.style.color = 'red';
+            // Form submit handler
+            if (form) {
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const formData = new FormData(form);
+                    fetch('/dashboard/send_message', {
+                        method: 'POST',
+                        body: formData
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                        // Success feedback
+                            if (data.success) {
+                                statusEl.textContent = 'Message sent successfully!';
+                                statusEl.style.color = 'green';
+                                form.reset();
+                            } else { // Server-side error feedback
+                                statusEl.textContent = data.error || 'Something went wrong.';
+                                statusEl.style.color = 'red';
+                            }
+                        })
+                        // Network/server error feedback
+                        .catch(err => {
+                            statusEl.textContent = 'Server error. Please try again.';
+                            statusEl.style.color = 'red';
+                        });
+                });
             }
-          })
-          .catch(err => {
-            statusEl.textContent = 'Server error. Please try again.';
-            statusEl.style.color = 'red';
-          });
         });
-      }
-    });
-  </script>
+    </script>
 </body>
 </html>
